@@ -1,6 +1,10 @@
 ---
+import HeroPages from "@/components/HeroPages.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import Collapsible from "@/components/ui/Collapsible.astro";
+import TUOButton from "@/components/ui/TUOButton.astro";
+import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
-import { Image } from "astro:assets";
 
 export const props: PageProps = {
   title: "UKK",
@@ -11,93 +15,135 @@ export const props: PageProps = {
 };
 ---
 
-<article>
-  <h1>Usein kysytyt kysymykset</h1>
+<Layout>
+  <main>
+    <HeroPages title="Usein kysytyt kysymykset" />
 
-  <h3>UKK</h3>
+    <section class="mx-5 py-10 lg:mx-20">
+      <div class="mx-auto max-w-4xl">
+        <h2 class="mb-6 text-center">UKK</h2>
+        <div class="flex flex-col gap-4">
+          <Collapsible
+            group="ukk"
+            title="Myin lippuni, mutta en voi lähettää sitä Kide.appin kautta, mikä avuksi?">
+            <p class="mb-3">
+              Mikäli kyseessä on jäsenlippu, lähetä lipun tiedot, oma nimesi sekä ostajan nimi
+              meille sähköpostilla osoitteeseen
+              <a
+                href="mailto:tapahtumat@opiskelijakunta.net"
+                class="text-tuo-yellow font-semibold underline">
+                tapahtumat@opiskelijakunta.net
+              </a>
+              . Mikäli lipussa on esimerkiksi ruokavalinta, ostaja ei pysty sitä vaihtamaan. Mikäli
+              kyseessä on ei-jäsenlippu, ilmoita asiasta meille. Lipun uuden ostajan tulee
+              tapahtumapäivänä tulla TUO Loungeen tai muuhun info/ongelmatapaukset -merkittyyn
+              paikkaan, jotta lipun saa käytettyä.
+            </p>
+            <p>
+              Ei-jäsenlippu on suurimmassa osassa tapahtumia mahdollista siirtää toiselle
+              käyttäjälle Kide.appissa, mutta mikäli tämä ei onnistu, ilmoitathan meille
+              osoitteeseen
+              <a
+                href="mailto:tapahtumat@opiskelijakunta.net"
+                class="text-tuo-yellow font-semibold underline">
+                tapahtumat@opiskelijakunta.net
+              </a>
+              .
+            </p>
+          </Collapsible>
 
-  <p>
-    <strong>Q: Myin lippuni, mutta en voi lähettää sitäKide.appinkautta, mikä avuksi?</strong>
-  </p><p>
-    <strong>A:</strong>Mikäli kyseessä on jäsenlippu, lähetä lipun tiedot, oma nimesi sekä ostajan
-    nimi meille sähköpostilla osoitteeseen<a href="mailto:tapahtumat@opiskelijakunta.net">
-      tapahtumat@opiskelijakunta.net
-    </a>
-    . Mikäli lipussa on esimerkiksi ruokavalinta, ostaja ei pysty sitä vaihtamaan. Mikäli kyseessä on
-    ei-jäsenlippu, ilmoita asiasta meille. Lipun uuden ostajan tulee tapahtumapäivänä tulla TUO Loungeen
-    tai muuhun info/ongelmatapaukset -merkittyyn paikkaan, jotta lipun saa käytettyä. &nbsp;
-  </p><p>
-    Ei-jäsenlippu on suurimmassa osassa tapahtumia mahdollista siirtää toiselle käyttäjälle
-    Kide.appissa, mutta mikäli tämä ei onnistu, ilmoitathan meille osoitteeseen
-    <a href="mailto:tapahtumat@opiskelijakunta.net">tapahtumat@opiskelijakunta.net</a>.
-  </p>
-  <p>
-    <strong>Q: Voinko myydä jäsenlippuni ei-jäsenelle?</strong>
-  </p>
-  <p>
-    <strong>A:</strong>
+          <Collapsible group="ukk" title="Voinko myydä jäsenlippuni ei-jäsenelle?">
+            <p>
+              Tottakai! Tällöin ostaja maksaa erotuksen lipunvaihdossa. Lipun ostajan tulee
+              tapahtumapäivänä tulla TUO Loungeen tai muuhun info/ongelmatapaukset -merkittyyn
+              paikkaan, jotta lipun saa käytettyä. Mikäli jäsen ostaa ei-jäsen-lipun, erotusta ei
+              hyvitetä TUOn toimesta.
+            </p>
+          </Collapsible>
 
-    Tottakai! Tällöin ostaja maksaa erotuksen lipunvaihdossa.Lipun ostajan tulee tapahtumapäivänä
-    tulla TUOLoungeen tai muuhun info/ongelmatapaukset -merkittyyn paikkaan, jotta lipun saa
-    käytettyä. Mikäli jäsen ostaaei-jäsen-lipun, erotusta ei hyvitetäTUOntoimesta.
-  </p><p>
-    <strong>Q: Voiko kaverini käyttää lippuni, jos en itse ehdi lipunvaihtoon?</strong>
-  </p><p>
-    <strong>A:</strong>
+          <Collapsible
+            group="ukk"
+            title="Voiko kaverini käyttää lippuni, jos en itse ehdi lipunvaihtoon?">
+            <p>
+              Kyllä voi! Mikäli lippua ei voi lähettää Kide.appin kautta, tarvitsemme sinulta
+              kirjallisen ilmoituksen siitä, että kaverisi saa käyttää lippusi. Ilmoituksen voi
+              lähettää ennakkoon osoitteeseen
+              <a
+                href="mailto:tapahtumat@opiskelijakunta.net"
+                target="_blank"
+                rel="noreferrer noopener"
+                class="text-tuo-yellow font-semibold underline">
+                tapahtumat@opiskelijakunta.net
+              </a>
+              . Vaihtoehtoisesti kaverisi voi ottaa sinut puheluyhteydellä lipunvaihtoon, jossa
+              meidän on kuultava sinun antavan kaverillesi luvan lunastaa lippusi.
+            </p>
+          </Collapsible>
 
-    Kyllä voi! Mikäli lippua ei voi lähettää Kide.appin kautta, tarvitsemme sinulta kirjallisen
-    ilmoituksen siitä, että kaverisi saa käyttää lippusi. Ilmoituksen voi lähettää ennakkoon
-    osoitteeseen
+          <Collapsible group="ukk" title="Voinko hakea lippuni vielä lipunvaihdon jälkeen?">
+            <p>
+              Tavallisesti et, mutta esimerkiksi approtapahtumissa saattaa olla poikkeuksia.
+              Jatkorannekkeita pystyy tavallisesti noutamaan vielä kartanvaihdosta. Landerundilla
+              lipunvaihtoajasta ei jousteta. Ajantasaisimman tiedon saat Instagramistamme
+              <a
+                href="https://www.instagram.com/opiskelijakunta_tuo/"
+                target="_blank"
+                rel="noreferrer noopener"
+                class="text-tuo-yellow font-semibold underline">
+                @opiskelijakunta_tuo
+              </a>
+              .
+            </p>
+          </Collapsible>
 
-    <a href="mailto:tapahtumat@opiskelijakunta.net" target="_blank" rel="noreferrer noopener">
-      tapahtumat@opiskelijakunta.net
-    </a>
-    . Vaihtoehtoisesti kaverisi voi ottaa sinut puheluyhteydellä lipunvaihtoon, jossa meidän on kuultava
-    sinun antavan kaverillesi luvan lunastaa lippusi.
-  </p><p>
-    <strong>Q: Voinko hakea lippuni vielä lipunvaihdon jälkeen?</strong>
-  </p><p>
-    <strong>A:</strong>
+          <Collapsible
+            group="ukk"
+            title="Hukkasin merkkini, saanko uuden? En ehtinyt hakemaan merkkiäni, mitä teen?">
+            <p>
+              Opiskelijakunta TUO pyrkii tilaamaan merkkejä lipunmyyntimäärän mukaan. Merkkejä saa
+              siis vain yhden per lippu. Mikäli et ehtinyt hakemaan merkkiä, voimme järjestää
+              erillisen noutoajan tapahtumaa seuraavalla viikolla TUO Loungeen.
+            </p>
+          </Collapsible>
 
-    Tavallisesti et, mutta esimerkiksi approtapahtumissa saattaa olla poikkeuksia. Jatkorannekkeita
-    pystyy tavallisesti noutamaan vielä kartanvaihdosta. Landerundilla lipunvaihtoajasta ei
-    jousteta. Ajantasaisimman tiedon saat I nstagramistamme
-    <a href="https://www.instagram.com/opiskelijakunta_tuo/">@opiskelijakunta_tuo</a>.
-  </p><p>
-    <strong>Q: Hukkasin merkkini, saanko uuden? En ehtinyt hakemaan merkkiäni, mitä teen?</strong>
-  </p><p>
-    <strong>A:</strong>
+          <Collapsible group="ukk" title="Hukkasin approkarttani, saanko uuden?">
+            <p>
+              Approlippuun sisältyy yksi kartta. Mikäli kartta katoaa tai hajoaa, sitä ei korvata.
+            </p>
+          </Collapsible>
 
-    Opiskelijakunta TUO pyrkii tilaamaan merkkejä lipunmyyntimäärän mukaan. Merkkejä saa siis vain
-    yhden per lippu. Mikäli et ehtinyt hakemaan merkkiä, voimme järjestää erillisen noutoajan
-    tapahtumaa seuraavalla viikolla TUO Loungeen.
-  </p><p>
-    <strong>Q: Hukkasinapprokarttani, saanko uuden?</strong>
-  </p><p>
-    <strong>A:</strong>
+          <Collapsible
+            group="ukk"
+            title="En pääsekään tapahtumaan, johon ostin lipun. Voinko palauttaa lippuni?">
+            <p>
+              TUO ei hyvitä käyttämättä jääneitä lippuja eikä ostettua lippua voi palauttaa. Mikäli
+              et pääse tapahtumaan, suosittelemme myymään lipun eteenpäin.
+            </p>
+          </Collapsible>
+        </div>
+      </div>
+    </section>
 
-    Approlippuun sisältyyyksi kartta. Mikäli kartta katoaa tai hajoaa, sitä ei korvata.
-  </p><p>
-    <strong>Q: En pääsekään tapahtumaan, johon ostin lipun. Voinko palauttaa lippuni?</strong>
-  </p><p>
-    <strong>A:</strong>
-
-    TUO ei hyvitä käyttämättä jääneitä lippuja eikä ostettua lippua voi palauttaa. Mikäli et pääse
-    tapahtumaan, suosittelemme myymään lipun eteenpäin.
-  </p><p></p><p>
-    Jos sinulla on hyviä kysymyksiä tai ideoita, mitä tällä sivulla pitäisi kertoa, voit laittaa
-    niitä tulemaan <a href="mailto:tuo@opiskelijakunta.net">tuo@opiskelijakunta.net</a>. Laita
-    viestin otsikoksi ”UKK kysymykset”.
-  </p>
-
-  <Image
-    decoding="async"
-    width="800"
-    height="400"
-    src="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min.jpg"
-    alt=""
-    title="Nimetön suunn.malli (7)-min"
-    srcset="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min.jpg 800w, https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min-480x240.jpg 480w"
-    sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 800px, 100vw"
-  />
-</article>
+    <HeroSection
+      title="Jäikö jotain kysyttävää?"
+      img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min.jpg"
+      alt="Usein kysytyt kysymykset">
+      <p>
+        Jos sinulla on hyviä kysymyksiä tai ideoita, mitä tällä sivulla pitäisi kertoa, voit laittaa
+        niitä tulemaan osoitteeseen
+        <a
+          href="mailto:tuo@opiskelijakunta.net"
+          class="text-tuo-blue hover:text-tuo-dark-blue font-semibold underline">
+          tuo@opiskelijakunta.net
+        </a>
+        . Laita viestin otsikoksi ”UKK kysymykset”.
+      </p>
+      <div class="pt-2">
+        <TUOButton
+          link="mailto:tuo@opiskelijakunta.net?subject=UKK%20kysymykset"
+          text="Ota yhteyttä"
+        />
+      </div>
+    </HeroSection>
+  </main>
+</Layout>
