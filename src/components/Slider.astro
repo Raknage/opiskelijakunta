@@ -42,48 +42,42 @@ const { size } = Astro.props;
 ---
 
 <div>
-  <section
-    class="group no-scrollbar flex h-full w-full touch-pan-x overflow-x-auto py-10 select-none md:overflow-hidden">
-    <div
-      class="animate-infinite-scroll flex h-full min-w-full shrink-0 items-center justify-around group-hover:[animation-play-state:paused]">
-      {
-        items.map((item) => (
-          <a
-            href={item.href}
-            class="shadow-tuo-xl/30 mx-4 flex h-full shrink-0 items-center rounded-2xl sm:mx-6">
-            <Image
-              height={size}
-              width={size}
-              decoding="async"
-              src={item.src}
-              alt={item.alt}
-              class="h-full w-auto rounded-2xl object-contain"
-            />
-          </a>
-        ))
-      }
+  <section class="group no-scrollbar flex h-full w-full touch-pan-x overflow-x-auto py-10 select-none md:overflow-hidden">
+    <div class="animate-infinite-scroll flex h-full min-w-full shrink-0 items-center justify-around group-hover:[animation-play-state:paused]">
+      {items.map((item) => (
+        <a
+          href={item.href}
+          class="shadow-tuo-xl/30 mx-4 flex h-full shrink-0 items-center rounded-2xl sm:mx-6">
+          <Image
+            height={size}
+            width={size}
+            decoding="async"
+            src={item.src}
+            alt={item.alt}
+            class="h-full w-auto rounded-2xl object-contain"
+          />
+        </a>
+      ))}
     </div>
 
     <div
       class="animate-infinite-scroll flex h-full min-w-full shrink-0 items-center justify-around group-hover:[animation-play-state:paused]"
       aria-hidden="true">
-      {
-        items.map((item) => (
-          <a
-            href={item.href}
-            class="shadow-tuo-xl/30 mx-4 flex h-full shrink-0 items-center rounded-2xl sm:mx-6"
-            tabindex="-1">
-            <Image
-              height={size}
-              width={size}
-              decoding="async"
-              src={item.src}
-              alt={item.alt}
-              class="h-full w-auto rounded-2xl object-contain"
-            />
-          </a>
-        ))
-      }
+      {items.map((item) => (
+        <a
+          href={item.href}
+          class="shadow-tuo-xl/30 mx-4 flex h-full shrink-0 items-center rounded-2xl sm:mx-6"
+          tabindex="-1">
+          <Image
+            height={size}
+            width={size}
+            decoding="async"
+            src={item.src}
+            alt={item.alt}
+            class="h-full w-auto rounded-2xl object-contain"
+          />
+        </a>
+      ))}
     </div>
   </section>
 </div>
