@@ -36,6 +36,7 @@
     "@graphql-codegen/cli": "^7.4.6",
     "@graphql-codegen/typescript": "^6.1.2",
     "@tailwindcss/typography": "^0.5.20",
+    "cf": "^1.2.0",
     "prettier": "3.9.5",
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "0.8.1",
