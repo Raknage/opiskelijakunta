@@ -1,4 +1,7 @@
 ---
+import { CircleCheckBig } from "@lucide/astro";
+import { Image } from "astro:assets";
+
 import Carousel from "@/components/Carousel.astro";
 import HeroPages from "@/components/HeroPages.astro";
 import HeroSection from "@/components/HeroSection.astro";
@@ -6,8 +9,6 @@ import PageNav from "@/components/PageNav.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
-import { CircleCheckBig } from "@lucide/astro";
-import { Image } from "astro:assets";
 
 export const props: PageProps = {
   title: "Jäsenyys",
@@ -37,12 +38,14 @@ export const props: PageProps = {
         Opiskelijakunta TUO ei olisi mitään ilman sen jäseniä ja heidän ajatuksiaan sekä ideoita
         minkälainen on Suomen paras yhteisö. Haluamme olla luomassa yhdessä parasta yhteisöä meille
         kaikille, mutta tarvitsemme juuri sinua avuksi. Oletko valmis tulemaan mukaan?
-      </p><p>
+      </p>
+      <p>
         Yhteisön kehittämiseen osallistuvat niin jäsenemme, edustajistomme, hallituksemme kuin
         henkilökuntamme. Haluamme kaikki olla omalta osaltamme luomassa opiskelijan parempaa
         huomista ja hyvinvoivaa yhteisöä meille kaikille. Toivottavasti sinäkin lähdet mukaan
         luomaan entistä parempaa yhteisöä.
-      </p><p>
+      </p>
+      <p>
         Olemme aktiivisesti mukana OPKU+ yhteistyössä luomassa uusia etuja, palveluita sekä
         toimintaa paremman opiskelijaelämän tueksi. Uskomme, että opiskelijoiden asioiden
         parantaminen etenee yhteistyöllä. Jäsenenämme pääset osaksi tätäkin yhteistyötä sekä
@@ -51,29 +54,24 @@ export const props: PageProps = {
       <h4 class="pb-2.5 text-lg font-black uppercase">Liity jäseneksi tästä</h4>
     </HeroSection>
 
-    <section
-      class="border-tuo-yellow rounded-tuo shadow-tuo-md isolate m-auto my-8 w-fit max-w-9/10 border-t-18 bg-white tracking-wider">
+    <section class="border-tuo-yellow rounded-tuo shadow-tuo-md isolate m-auto my-8 w-fit max-w-9/10 border-t-18 bg-white tracking-wider">
       <div class="grid sm:grid-cols-2 lg:grid-cols-4">
-        <div
-          class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
+        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
           <p class="text-tuo-blue text-[70px]">1600+</p>
           <h3 class="font-bold uppercase">Jäseniä</h3>
         </div>
 
-        <div
-          class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
+        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
           <p class="text-tuo-blue text-[70px]">10</p>
           <h3 class="font-bold uppercase">Omia tapahtumia</h3>
         </div>
 
-        <div
-          class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
+        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
           <p class="text-tuo-blue text-[70px]">1000+</p>
           <h3 class="font-bold uppercase">Etuja</h3>
         </div>
 
-        <div
-          class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
+        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
           <p class="text-tuo-blue text-[70px]">25+</p>
           <h3 class="font-bold uppercase">Muita alennettuja tapahtumia</h3>
         </div>
@@ -88,24 +86,29 @@ export const props: PageProps = {
         Jäsenenä saat eksklusiivisia vaihtuvia etuja sekä alennusta TUO Loungen tuotteista, kuten
         haalarimerkeistä ja Turku AMK-brändituotteista. TUOn jäsenet saavat myös merkittäviä
         alennuksia tapahtumistamme.
-      </p><p>
+      </p>
+      <p>
         Jäsenenämme saat lisäksi ASK-, Helga-, HUMAKO-, Laureamko-, METKA-, JAMKO- ja
         O’Diako-opiskelijakuntien tuotteet sekä tapahtumat edullisempaan jäsenhintaan. Jos
         esimerkiksi haluat osallistua kyseisten opiskelijakuntien tapahtumiin, niin muista hyödyntää
         jäsenetusi.
-      </p><p>
+      </p>
+      <p>
         TUOlta saat myös henkilökohtaista neuvontaa ja apua opiskelun ongelmatilanteissa. TUOn
         asiantuntijat sekä häirintäyhdyshenkilöt ovat jäseniemmekin käytössä opiskeluun liittyvien
         haasteiden ratkaisemisessa. Voit myös kääntyä oikeusaputoimikunnan puoleen esimerkiksi
         vuokrasopimuksen teon kanssa.
-      </p><p>
-        TUO-jäsenyys tarkoittaa siis tätä ja paljon muuta. Voit liittyä jäseneksi <a
+      </p>
+      <p>
+        TUO-jäsenyys tarkoittaa siis tätä ja paljon muuta. Voit liittyä jäseneksi{" "}
+        <a
           href="https://kide.app/fi/memberships/32252127-03f1-4d1e-abdf-9755cdd5e849"
           target="_blank"
           rel="noopener"
           class="text-tuo-yellow">
           tästä
-        </a>!
+        </a>
+        !
       </p>
     </HeroSection>
 
@@ -203,20 +206,22 @@ export const props: PageProps = {
     </section>
 
     <HeroSection
-      title"Jäsenyyden
-      ehdot"
+      title="Jäsenyyden ehdot"
       img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min.jpg">
       <p>
         <em>
           Opiskelijakunta TUOn jäsenistä ja jäsenyyden ehdoista on säädetty Turun
-          ammattikorkeakoulun opiskelijakunta – TUOn säännöissä, jotka löytyvät <a
+          ammattikorkeakoulun opiskelijakunta – TUOn säännöissä, jotka löytyvät{" "}
+          <a
             href="https://drive.google.com/drive/folders/1SEF2-BdoH69qyV8FtQBjdjrWZJWuvBKM?usp=sharing"
             target="_blank"
             rel="noopener">
             materiaalipankista
-          </a>.
+          </a>
+          .
         </em>
-      </p><p>
+      </p>
+      <p>
         Opiskelijakunta TUOn jäseniksi voivat liittyä Turun ammattikorkeakoulussa tutkintoon
         johtavassa koulutuksessa opiskelevat läsnäoleviksi ilmoittautuneet opiskelijat.
         Opiskelijakunnan jäseniksi voivat liittyä myös seuraavat Turun ammattikorkeakoulun
@@ -232,26 +237,34 @@ export const props: PageProps = {
         <p>
           Jäsenet hyväksytään opiskelijakunnan hallituksen toimesta ehdollisesti jäseniksi siihen
           saakka kunnes opiskelija on tehnyt HAKA-tunnistautumisen.&nbsp;
-        </p><p>
+        </p>
+        <p>
           Opiskelijakuntaan voivat kuulua varsinaisina jäseninä ammattikorkeakoulun tutkintoon
           johtavassa koulutuksessa olevat opiskelijat. Opiskelijakunta voi hyväksyä varsinaisiksi
           jäsenikseen myös muita ammattikorkeakoulun opiskelijoita. Opiskelijakunnan jäsenen on
           oltava läsnäoleva opiskelija. Jäsenet hyväksytään opiskelijakunnan hallituksen toimesta
           ehdollisesti jäseniksi siihen saakka kunnes opiskelija on tehnyt HAKA-tunnistautumisen.
-        </p><p>
-          Syksyisin:<br />HAKA-tunnistautumisen takarajana sama päivä, jolloin vahvistetaan
-          äänioikeudelliset jäsenet opiskelijakunnan edustajistovaaleihin. Kyseinen päivä
-          ilmoitetaan opiskelijakunnan sosiaalisen median kanavissa sekä kotisivuilla viimeistään
-          kuukautta ennen kyseistä päivämäärää. Tämän päivän jälkeen opiskelijalla on vielä
-          mahdollisuus tehdä tunnistautuminen ilman äänioikeuden saamista vaaleihin joukukuun
-          ensimmäiseen päivään saakka. Joulukuun toisena päivänä kaikki ei HAKA-tunnistautumista
-          tehneet jäsenet poistetaan rekisteristä ja rahoja ei palauteta.
-        </p><p>&nbsp;</p><p>
-          Keväisin:&nbsp;<br />HAKA-tunnistautumisen takarajan päivä ilmoitetaan opiskelijakunnan
-          sosiaalisessa mediassa ja kotisivuilla kolmesti ennen määräaikaa kerran kuukaudessa.
-          Ensimmäinen ilmoitus tehdään joulukuussa ensimmäisen kerran. Takaraja koskee ennen vuotta
-          2025 ostettuja jäsenyyksiä. Takarajan jälkeen ei HAKA-tunnistautuneet jäsenet poistetaan
-          rekisteristä ja rahoja ei palauteta opiskelijalle.
+        </p>
+        <p>
+          Syksyisin:
+          <br />
+          HAKA-tunnistautumisen takarajana sama päivä, jolloin vahvistetaan äänioikeudelliset
+          jäsenet opiskelijakunnan edustajistovaaleihin. Kyseinen päivä ilmoitetaan opiskelijakunnan
+          sosiaalisen median kanavissa sekä kotisivuilla viimeistään kuukautta ennen kyseistä
+          päivämäärää. Tämän päivän jälkeen opiskelijalla on vielä mahdollisuus tehdä
+          tunnistautuminen ilman äänioikeuden saamista vaaleihin joukukuun ensimmäiseen päivään
+          saakka. Joulukuun toisena päivänä kaikki ei HAKA-tunnistautumista tehneet jäsenet
+          poistetaan rekisteristä ja rahoja ei palauteta.
+        </p>
+        <p>&nbsp;</p>
+        <p>
+          Keväisin:&nbsp;
+          <br />
+          HAKA-tunnistautumisen takarajan päivä ilmoitetaan opiskelijakunnan sosiaalisessa mediassa
+          ja kotisivuilla kolmesti ennen määräaikaa kerran kuukaudessa. Ensimmäinen ilmoitus tehdään
+          joulukuussa ensimmäisen kerran. Takaraja koskee ennen vuotta 2025 ostettuja jäsenyyksiä.
+          Takarajan jälkeen ei HAKA-tunnistautuneet jäsenet poistetaan rekisteristä ja rahoja ei
+          palauteta opiskelijalle.
         </p>
       </Collapsible>
       <Collapsible title="Opiskelijakunnan jäsenyydestä eroaminen" group="ehdot">
@@ -259,16 +272,19 @@ export const props: PageProps = {
           Opiskelijakunnan jäsenyydestä voi erota ilmoittamalla siitä opiskelijakunnalle ja
           täyttämällä Jäsenyydestä eroaminen –lomakkeen. Lomake löytyy nettisivujen
           materiaalipankista.
-        </p><p>
+        </p>
+        <p>
           Jäsenmaksua ei palauteta, mikäli jäsenyyden ehdot edelleen täyttyvät: käyttämätön
           jäsenmaksu voidaan palauttaa vain silloin, mikäli opiskelija on eronnut Turun
           ammattikorkeakoulusta tai valmistunut. Opiskelijakunta perii kaikista maksupalautuksista
           kymmenen euron käsittelymaksun.
-        </p><p>
+        </p>
+        <p>
           Jäsenmaksupalautus lasketaan kunkin vuoden jäsenmaksujen ja muiden kulujen mukaisesti.
           Syksystä 2023 pienin palautettava jäsenmaksu tulee vastaamaan suurinta mahdollista
           jäsenmaksun määrää (90€).&nbsp;
-        </p><p>
+        </p>
+        <p>
           Opiskelijakunnna jäsenyydestä eroamisesta sekä jäsenmaksun palautuksesta on säädetty Turun
           ammattikorkeakoulun opiskelijakunta – TUOn Johto- ja hallintosäännössä, joka löytyy
           nettisivujen materiaalipankista.
