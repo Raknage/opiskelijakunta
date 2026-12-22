@@ -1,12 +1,13 @@
 ---
+import { Image } from "astro:assets";
+
+import Carousel from "@/components/Carousel.astro";
 import HeroPages from "@/components/HeroPages.astro";
+import PageNav from "@/components/PageNav.astro";
+import RecentBlogs from "@/components/RecentBlogs.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
 import Layout from "@/layouts/Layout.astro";
-import RecentBlogs from "@/components/RecentBlogs.astro";
-import Carousel from "@/components/Carousel.astro";
 import type { PageProps } from "@/schemas";
-import { Image } from "astro:assets";
-import PageNav from "@/components/PageNav.astro";
 
 export const props: PageProps = {
   title: "Ajankohtaista",
@@ -39,17 +40,20 @@ export const props: PageProps = {
             keskiviikkona 5.11.2025. Varsinaisen vaalipäivän lisäksi järjestetään ennakkoäänestys
             sähköisenä äänestyksenä. Ennakkoäänestyksen ajankohta on 27.10.2025 alkaen klo 00.00 ja
             päättyy 4.11.2025 klo 23:59.
-          </p><p>
+          </p>
+          <p>
             Vaaleissa valitaan kaksikymmentäyksi (21) jäsentä ja enintään viisitoista (15)
             varajäsentä opiskelijakunta TUOn edustajistoon. Varsinainen äänestyspäivä on keskiviikko
             5.11.2025, äänestyspisteet ovat Turun ammattikorkeakoululla EduCityn, Lemminkäisenkadun,
             Linnankadun sekä Salon toimipisteissä. Varsinaisen vaalipäivän äänestysaika on klo
             10-13.
-          </p><p>
+          </p>
+          <p>
             Vaalikelpoisia ovat kaikki Turun ammattikorkeakoulun opiskelijakunta - TUOn jäsenmaksun
             maksaneet jäsenet, joiden jäsenmaksu on maksettu sekä HAKA-tunnistautuminen on
             suoritettu viimeistään 17.10.2025 klo 12.00 mennessä.
-          </p><p>
+          </p>
+          <p>
             Äänestysoikeus on kaikilla Turun ammattikorkeakoulun opiskelijakunta - TUOn jäsenmaksun
             maksaneilla. Jäsenmaksun tulee olla maksettuna 4.11.2025 klo 23.59 mennessä.
           </p>
@@ -57,61 +61,137 @@ export const props: PageProps = {
         <div class="grid w-full grid-cols-1 gap-4 object-cover lg:w-1/2">
           <h5>Löydät ehdokkaat ja heidän vaalinumeronsa listoittain alta.</h5>
           <Collapsible title="Tradenomivaikuttajat">
-            <p>Listalla on vaalirengas Tekniikan Taitajien kanssa.</p><p>
-              Listanvetäjä: Kitisak Paanmongkhon<br />sähköposti <a
-                href="mailto:kitisak.paanmongkhon@gmail.com"
-                target="_blank"
-                rel="noopener">
+            <p>Listalla on vaalirengas Tekniikan Taitajien kanssa.</p>
+            <p>
+              Listanvetäjä: Kitisak Paanmongkhon
+              <br />
+              sähköposti{" "}
+              <a href="mailto:kitisak.paanmongkhon@gmail.com" target="_blank" rel="noopener">
                 kitisak.paanmongkhon@gmail.com
               </a>
-            </p><p>
-              Ehdokkaat ja heidän vaalinumeronsa:<br />2. Saku Boman<br />3. Arvi Takala<br />4.
-              Kitisak Paanmongkhon<br />5. Miska Risku
+            </p>
+            <p>
+              Ehdokkaat ja heidän vaalinumeronsa:
+              <br />
+              2. Saku Boman
+              <br />
+              3. Arvi Takala
+              <br />
+              4. Kitisak Paanmongkhon
+              <br />
+              5. Miska Risku
             </p>
           </Collapsible>
           <Collapsible title="Tekniikan Taitajat">
-            <p>Listalla on vaalirengas Tradenomivaikuttajien kanssa.</p><p>
+            <p>Listalla on vaalirengas Tradenomivaikuttajien kanssa.</p>
+            <p>
               Listanvetäjä: Artturi Lunnas
-              <br />sähköposti <a href="mailto:a.lunnas93@gmail.com" target="_blank" rel="noopener">
+              <br />
+              sähköposti{" "}
+              <a href="mailto:a.lunnas93@gmail.com" target="_blank" rel="noopener">
                 a.lunnas93@gmail.com
               </a>
               <p>
-                Ehdokkaat ja heidän vaalinumeronsa:<br />6. Sisu Jäntti<br />7. Juuso Käkönen<br
-                />8. Sara Sandberg<br />9. Artturi Lunnas<br />10. Eetu Äikäs<br />11. Roope Autio<br
-                />12. Iuri Gonçalves<br />13. Toni Saari
+                Ehdokkaat ja heidän vaalinumeronsa:
+                <br />
+                6. Sisu Jäntti
+                <br />
+                7. Juuso Käkönen
+                <br />
+                8. Sara Sandberg
+                <br />
+                9. Artturi Lunnas
+                <br />
+                10. Eetu Äikäs
+                <br />
+                11. Roope Autio
+                <br />
+                12. Iuri Gonçalves
+                <br />
+                13. Toni Saari
               </p>
             </p>
           </Collapsible>
 
           <Collapsible title="Kohtuuden Ystävät">
-            <p>Listalla on vaalirengas TUOn Tovereiden kanssa.</p><p>
-              Listanvetäjä: Petteri Alatalo<br />sähköposti <a
-                href="mailto:petteri.alatalo@edu.turkuamk.fi"
-                target="_blank"
-                rel="noopener">
+            <p>Listalla on vaalirengas TUOn Tovereiden kanssa.</p>
+            <p>
+              Listanvetäjä: Petteri Alatalo
+              <br />
+              sähköposti{" "}
+              <a href="mailto:petteri.alatalo@edu.turkuamk.fi" target="_blank" rel="noopener">
                 petteri.alatalo@edu.turkuamk.fi
               </a>
-            </p><p>
-              Ehdokkaat ja heidän vaalinumeronsa:<br />14. Aapo Pihlaja<br />15. Aino Nousiainen<br
-              />16. Oki Hellberg<br />17. Joosa Siltanen<br />18. Matias Sandberg<br />19. Petteri
-              Alatalo<br />20. Joni Rothström<br />21. Jori Jokinen
+            </p>
+            <p>
+              Ehdokkaat ja heidän vaalinumeronsa:
+              <br />
+              14. Aapo Pihlaja
+              <br />
+              15. Aino Nousiainen
+              <br />
+              16. Oki Hellberg
+              <br />
+              17. Joosa Siltanen
+              <br />
+              18. Matias Sandberg
+              <br />
+              19. Petteri Alatalo
+              <br />
+              20. Joni Rothström
+              <br />
+              21. Jori Jokinen
             </p>
           </Collapsible>
           <Collapsible title="TUOn Toverit">
-            <p>Listalla on vaalirengas Kohtuuden Ystävien kanssa.</p><p>
-              Listanvetäjä: Olga Hellman<br />sähköposti <a
-                href="mailto:olga.hellman@edu.turkuamk.fi"
-                target="_blank"
-                rel="noopener">
+            <p>Listalla on vaalirengas Kohtuuden Ystävien kanssa.</p>
+            <p>
+              Listanvetäjä: Olga Hellman
+              <br />
+              sähköposti{" "}
+              <a href="mailto:olga.hellman@edu.turkuamk.fi" target="_blank" rel="noopener">
                 olga.hellman@edu.turkuamk.fi
               </a>
-            </p><p>Ehdokkaat ja heidän vaalinumeronsa:</p><p>
-              22. Alex Luotonen<br />23. Samu Saarimäki<br />24. Santeri Salonen<br />25. Jesse Mäki<br
-              />26. Olga Hellman<br />27. Johanna Vilén<br />28. Amanda Majuri<br />29. Mika
-              Kankkunen<br />30. Maria Rostedt<br />31. Niilo Tähti<br />32. Oona Kaarmela<br />33.
-              Duy Nguyen<br />34. Sampo Kurttila<br />35. Aada Uhlgren<br />36. Toni Haila<br />37.
-              Stiina Yläkoski<br />38. Ville Soikkeli<br />39. Pyry Tolvanen<br />40. Milla
-              Mesiranta
+            </p>
+            <p>Ehdokkaat ja heidän vaalinumeronsa:</p>
+            <p>
+              22. Alex Luotonen
+              <br />
+              23. Samu Saarimäki
+              <br />
+              24. Santeri Salonen
+              <br />
+              25. Jesse Mäki
+              <br />
+              26. Olga Hellman
+              <br />
+              27. Johanna Vilén
+              <br />
+              28. Amanda Majuri
+              <br />
+              29. Mika Kankkunen
+              <br />
+              30. Maria Rostedt
+              <br />
+              31. Niilo Tähti
+              <br />
+              32. Oona Kaarmela
+              <br />
+              33. Duy Nguyen
+              <br />
+              34. Sampo Kurttila
+              <br />
+              35. Aada Uhlgren
+              <br />
+              36. Toni Haila
+              <br />
+              37. Stiina Yläkoski
+              <br />
+              38. Ville Soikkeli
+              <br />
+              39. Pyry Tolvanen
+              <br />
+              40. Milla Mesiranta
             </p>
           </Collapsible>
         </div>
@@ -136,11 +216,13 @@ export const props: PageProps = {
               lähteä kuka vain aloittavanmielinen. Tule mukaan kokemaan aloitustapahtuman,
               keltanokkavalan, rastikierroksen ja approjen yhdistelmä! Ilta saatetaan päätökseen
               jatkoilla Fygasissa.
-            </p><p>
+            </p>
+            <p>
               Keltanokkavalansa jo vannoneille on vaihtoehtona myös Punanenäbileet eli PNB! PNB:hen
               sisältyy TUOppiapprokierros ja jatkot, halutessaan Punanenät voivat osallistua myös
               Keltanokkien aloitustapahtumaan.
-            </p><p>Lipunmyynti tapahtuu Kide.appissa, sieltä löydät tarkemman tapahtumainfon!</p>
+            </p>
+            <p>Lipunmyynti tapahtuu Kide.appissa, sieltä löydät tarkemman tapahtumainfon!</p>
           </Collapsible>
         </div>
         <div class="rounded-tuo shadow-tuo-md overflow-hidden lg:w-1/3">

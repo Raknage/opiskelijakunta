@@ -55,6 +55,6 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[astro]": {
-    "editor.defaultFormatter": "astro-build.astro-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   }
 }

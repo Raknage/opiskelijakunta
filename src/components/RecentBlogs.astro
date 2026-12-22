@@ -11,11 +11,9 @@ const posts = (await getCollection("posts"))
 
 <section class="bg-tuo-bg flex w-full flex-col items-center py-4">
   <div class="mx-auto grid w-11/12 max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
-    {
-      posts.map((post) => {
-        return <BlogCard {...post} />;
-      })
-    }
+    {posts.map((post) => {
+      return <BlogCard {...post} />;
+    })}
   </div>
 
   <div class="mt-4 grid place-content-center">

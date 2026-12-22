@@ -6,6 +6,4 @@ interface Props {
 const { date } = Astro.props;
 ---
 
-<time datetime={date.toISOString()}>
-  {date.toLocaleDateString("fi-fi")}
-</time>
+<time datetime={date.toISOString()}>{date.toLocaleDateString("fi-fi")}</time>

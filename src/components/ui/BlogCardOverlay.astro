@@ -1,9 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import { type CollectionEntry } from "astro:content";
-import FormattedDate from "../FormattedDate.astro";
 
 import FallbackImage from "@/assets/blog-placeholder-1.jpg";
+
+import FormattedDate from "../FormattedDate.astro";
 
 type Props = CollectionEntry<"posts">;
 
@@ -22,9 +23,7 @@ const post = Astro.props;
       inferSize={true}
     />
 
-    <div
-      class="from-tuo-blue via-tuo-blue col-start-1 row-start-1 h-full w-full bg-linear-to-t to-transparent">
-    </div>
+    <div class="from-tuo-blue via-tuo-blue col-start-1 row-start-1 h-full w-full bg-linear-to-t to-transparent"></div>
 
     <div class="z-10 col-start-1 row-start-1 flex flex-col justify-end gap-2 self-end p-6">
       <h4 class="text-tuo-yellow text-xl leading-tight font-bold">{post.data.title}</h4>

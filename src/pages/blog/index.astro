@@ -1,9 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+
 import BaseHead from "../../components/BaseHead.astro";
-import TUOFooter from "../../components/TUOFooter.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
+import TUOFooter from "../../components/TUOFooter.astro";
 import Header from "../../components/TUOHeader.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
 
@@ -22,26 +23,19 @@ const posts = (await getCollection("posts")).sort(
     <main>
       <section>
         <ul>
-          {
-            posts.map((post) => (
-              <li>
-                <a href={`/blog/${post.data.slug}/`}>
-                  {post.data.featuredImage && (
-                    <Image
-                      width={720}
-                      height={360}
-                      src={post.data.featuredImage.node.guid}
-                      alt=""
-                    />
-                  )}{" "}
-                  <h4 class="title">{post.data.title}</h4>
-                  <p class="date">
-                    <FormattedDate date={post.data.date} />
-                  </p>
-                </a>
-              </li>
-            ))
-          }
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.data.slug}/`}>
+                {post.data.featuredImage && (
+                  <Image width={720} height={360} src={post.data.featuredImage.node.guid} alt="" />
+                )}{" "}
+                <h4 class="title">{post.data.title}</h4>
+                <p class="date">
+                  <FormattedDate date={post.data.date} />
+                </p>
+              </a>
+            </li>
+          ))}
         </ul>
       </section>
     </main>
