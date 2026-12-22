@@ -1,13 +1,14 @@
 ---
-import type { PageProps } from "@/schemas";
 import { getEntry } from "astro:content";
-import Layout from "@/layouts/Layout.astro";
+
 import HeroPages from "@/components/HeroPages.astro";
-import PageNav from "@/components/PageNav.astro";
 import HeroSection from "@/components/HeroSection.astro";
+import PageNav from "@/components/PageNav.astro";
+import PartnerGallery from "@/components/PartnerGallery.astro";
 import PersonGallery from "@/components/PersonGallery.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
-import PartnerGallery from "@/components/PartnerGallery.astro";
+import Layout from "@/layouts/Layout.astro";
+import type { PageProps } from "@/schemas";
 
 const hallitus = await getEntry("people", "hallitus");
 if (!hallitus) {
@@ -78,8 +79,10 @@ export const props: PageProps = {
         <p>
           Opiskelijakunnan strategia ohjaa toimintaa useammalle vuodelle. Strategia ohjaa kaikkea
           toimintaa opiskelijakunnassa.
-        </p><p>
-          Opiskelijakunnan strategian löydät <a
+        </p>
+        <p>
+          Opiskelijakunnan strategian löydät{" "}
+          <a
             href="https://drive.google.com/file/d/1kaxYQDjE1ld2hR7-TN2nRncl9Wd2h6R2/view?usp=sharing"
             class="text-tuo-yellow"
             target="_blank"
@@ -92,8 +95,10 @@ export const props: PageProps = {
         <p>
           Opiskelijakunnan säännöt ohjaavat toimintaa ja pitävät sisällään mm. edustajiston ja
           hallituksen toimintaa.
-        </p><p>
-          Opiskelijakunnan säännöt löydät <a
+        </p>
+        <p>
+          Opiskelijakunnan säännöt löydät{" "}
+          <a
             href="https://drive.google.com/file/d/1LN4-HF7AEFq2PsKbzaFPqrK_C8ygZ3cR/view?usp=sharing"
             class="text-tuo-yellow"
             target="_blank"
@@ -107,8 +112,10 @@ export const props: PageProps = {
         <p>
           Opiskelijakunnan johto- ja hallintosääntö tarkentaa sääntöjä ja keskittyy enemmän
           käytännön asioihin.
-        </p><p>
-          Opiskelijakunnan johto- ja hallintosäännön löydät <a
+        </p>
+        <p>
+          Opiskelijakunnan johto- ja hallintosäännön löydät{" "}
+          <a
             href="https://drive.google.com/file/d/1-nnWPP8BSFVG6sETnKlSJv5HpavTYRcA/view?usp=sharing"
             class="text-tuo-yellow"
             target="_blank"
@@ -131,7 +138,8 @@ export const props: PageProps = {
         päättävissä tärkeissä pöydissä kuin erilaisissa opiskelijatapahtumissa ja vapaamuotoisissa
         tilaisuuksissa. Hallituksen jäsenet toimivat tiiviissä yhteistyössä opiskelijakunnan
         henkilöstön kanssa opiskelijan paremman huomisen eteen.
-      </p><p>
+      </p>
+      <p>
         Hallituksen jäsenet ovat täällä koko yhteisöä varten. Voit aina ottaa yhteyttä meihin tai
         ottaa käytävällä hihasta kiinni. Olemme täällä juuri sinua varten.
       </p>
@@ -148,7 +156,8 @@ export const props: PageProps = {
         kanssa. Henkilöstön jäsenet toimivat hallituksen tukena toteuttamassa edustajiston
         hyväksymää toimintasuunnitelmaa. Kaikki henkilöstön jäsenet auttavat niin
         opiskelijaedustajia, edustajistoa kuin kaikkia yhteisömme jäseniä.
-      </p><p>
+      </p>
+      <p>
         Meidät tavoitat eripäivinä TUO Loungesta tai sitten suosittelemme ottamaan yhteyttä
         sähköpostilla. Aina kun näet meidät käytävillä kävelemässä, niin ota hihasta kiinni, jos
         haluat jutella. Olemme täällä kaikkien yhteisön jäsenten tukena sekä apuna tilanteessa kuin
@@ -164,16 +173,19 @@ export const props: PageProps = {
         vuodessa. Edustajisto valitaan vaalilla syksyisin ja sen toimikausi on kalenterivuosi.
         Jokaisella opiskelijakunnan jäsenellä on mahdollisuus sekä asettua ehdolle että äänestää
         edustajistovaaleissa.
-      </p><p>
+      </p>
+      <p>
         Edustajisto päättää toimintasuunnitelmasta ja talousarviosta, hyväksyy toimintakertomuksen
         ja tilinpäätöksen, määrittelee jäsenmaksun suuruuden sekä päättää mahdollisista
         sääntömuutoksista. Lisäksi edustajisto mm. valitsee TUOn hallituksen ja opiskelijaedustajat
         Turun ammattikorkeakoulun hallitukseen ja opintotukilautakuntaan.
-      </p><p>
+      </p>
+      <p>
         Ryhmäpuheenjohtajan tehtävä on edistää tiedonkulkua edustajiston puheenjohtajiston ja oman
         ryhmänsä välillä. Ryhmäpuheenjohtaja voi myös johtaa ryhmänsä toimintaa järjestämällä
         ryhmätapaamisia, joissa päätettävistä asioista käydään keskustelua ryhmän kesken.
-      </p><p>
+      </p>
+      <p>
         Opiskelijakunnan ohjesääntöjen mukaan edustajiston puheenjohtaja on opiskelijakunnan
         puheenjohtaja. Edustajiston sihteerinä toimii opiskelijakunnan toiminnanjohtaja.
       </p>
@@ -184,27 +196,68 @@ export const props: PageProps = {
       <Collapsible title="Tekniikan Taitajat">
         <h5></h5>
 
-        <p>Varsinaiset jäsenet:</p><p>
-          Oona Kaarmela<br />Eetu Pärssinen<br />Sara Sandberg<br />Roope Autio<br />Anniina Mattila
+        <p>Varsinaiset jäsenet:</p>
+        <p>
+          Oona Kaarmela
+          <br />
+          Eetu Pärssinen
+          <br />
+          Sara Sandberg
+          <br />
+          Roope Autio
+          <br />
+          Anniina Mattila
         </p>
       </Collapsible>
       <Collapsible title="Tradenomivaikuttajat">
-        <p>Varsinaiset jäsenet:</p><p>
-          Iitu Kuusrainen<br />Miska Risku<br />Henri Tran<br />Kitisak Paanmongkhon<br />Hannah
-          Nurmi<br />Roosa Mustonen<br />Juulia Tuomenharju<br />Minna Lielahti<br />Elli Nikula
+        <p>Varsinaiset jäsenet:</p>
+        <p>
+          Iitu Kuusrainen
+          <br />
+          Miska Risku
+          <br />
+          Henri Tran
+          <br />
+          Kitisak Paanmongkhon
+          <br />
+          Hannah Nurmi
+          <br />
+          Roosa Mustonen
+          <br />
+          Juulia Tuomenharju
+          <br />
+          Minna Lielahti
+          <br />
+          Elli Nikula
         </p>
       </Collapsible>
       <Collapsible title="TUTA-lista">
-        <p>Varsinaiset jäsenet:</p><p>Pyry Murtoniemi<br />Tuomas Mäkelä</p>
+        <p>Varsinaiset jäsenet:</p>
+        <p>
+          Pyry Murtoniemi
+          <br />
+          Tuomas Mäkelä
+        </p>
       </Collapsible>
       <Collapsible title="Punavihreälista">
-        <p>Varsinaiset jäsenet:</p><p>Milla Mesiranta</p>
+        <p>Varsinaiset jäsenet:</p>
+        <p>Milla Mesiranta</p>
       </Collapsible>
       <Collapsible title="SOTE-lista">
-        <p>Varsinaiset jäsenet:</p><p>Jesse Mäki<br />Aamu Keinänen</p>
+        <p>Varsinaiset jäsenet:</p>
+        <p>
+          Jesse Mäki
+          <br />
+          Aamu Keinänen
+        </p>
       </Collapsible>
       <Collapsible title="Taideakatemia">
-        <p>Varsinaiset jäsenet:</p><p>Heta Lääkkö<br />Veikko Peräkorpi</p>
+        <p>Varsinaiset jäsenet:</p>
+        <p>
+          Heta Lääkkö
+          <br />
+          Veikko Peräkorpi
+        </p>
       </Collapsible>
     </section>
 
@@ -217,12 +270,14 @@ export const props: PageProps = {
         Turun ammattikorkeakoulussa toimii eri koulutusalojen opiskelijoita varten myös monia
         koulutusalayhdistyksiä. Koulutusalayhdistykset valvovat opiskelijoiden etuja
         koulutusalakohtaisesti yhdessä TUOn kanssa.
-      </p><p>
+      </p>
+      <p>
         Koulutusalayhdistyksillä voi olla edunvalvonta-, koulutuspoliittisia ja sosiaalipoliittisia
         vastaavia, jotka edustavat omaa alaa opettajankokouksissa, keräävät opiskelijoilta
         palautetta, osallistuvat TUOn edunvalvontatapaamisiin ja tuovat palautetta
         koulutusohjelmalta opiskelijoille.
-      </p><p>
+      </p>
+      <p>
         Koulutusalayhdistyksien lisäksi TUOn kumppaniyhdistykseksi voivat hakea yhdistykset, joilla
         on jäseninä Turun ammattikorkeakoulun opiskelijoita. Lisää voit lukea materiaalipankin
         kumppaniyhdistysohjesäännöstä.

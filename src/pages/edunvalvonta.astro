@@ -1,4 +1,6 @@
 ---
+import { getEntry } from "astro:content";
+
 import Accordion from "@/components/Accordion.astro";
 import HeroPages from "@/components/HeroPages.astro";
 import HeroSection from "@/components/HeroSection.astro";
@@ -7,7 +9,6 @@ import PersonGallery from "@/components/PersonGallery.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
-import { getEntry } from "astro:content";
 
 export const props: PageProps = {
   title: "Edunvalvonta",
@@ -44,39 +45,36 @@ if (!hairintayhdyshenkilo) {
         tuoda opiskelijoiden ääni kuuluviin ammattikorkeakoulussa ja kaupunkien päätöksenteossa –
         Salossa ja Turussa. TUO on uskonnollisesti ja poliittisesti sitoutumaton sekä
         ammattiyhdistyksistä riippumaton.
-      </p><p>
+      </p>
+      <p>
         Voit kääntyä TUOn puoleen aina, kun sinulla on opintoihin liittyvä ongelma tai kysymys.
         Opiskelijakunnan vaikuttamisen asiantuntija voi esimerkiksi olla mukana selvittämässä
         ristiriitatilanteita, parantamassa koulutuksen laatua koulutusohjelmassa sekä toimia
         opiskelijoiden ja koulun henkilöstön välisenä viestinviejänä. Vaikuttamisen asiantuntijat
         käsittelevät luottamuksellisesti yhteydenotot.
-      </p><p>
-        Ota yhteyttä sähköpostitse <a
-          href="mailto:edunvalvonta@opiskelijakunta.net"
-          target="_blank"
-          rel="noopener">
+      </p>
+      <p>
+        Ota yhteyttä sähköpostitse{" "}
+        <a href="mailto:edunvalvonta@opiskelijakunta.net" target="_blank" rel="noopener">
           edunvalvonta@opiskelijakunta.net
-        </a>.
+        </a>
+        .
       </p>
     </HeroSection>
 
-    <section
-      class="border-tuo-yellow rounded-tuo shadow-tuo-md isolate m-auto my-8 w-fit max-w-9/10 border-t-18 bg-white tracking-wider">
+    <section class="border-tuo-yellow rounded-tuo shadow-tuo-md isolate m-auto my-8 w-fit max-w-9/10 border-t-18 bg-white tracking-wider">
       <div class="grid md:grid-cols-3">
-        <div
-          class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
+        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
           <p class="text-tuo-blue text-[70px]">20+</p>
           <h3 class="font-bold uppercase">yhteydenottoja vuodessa</h3>
         </div>
 
-        <div
-          class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
+        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
           <p class="text-tuo-blue text-[70px]">15+</p>
           <h3 class="font-bold uppercase">Häirintäilmoituksia vuodessa</h3>
         </div>
 
-        <div
-          class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
+        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
           <p class="text-tuo-blue text-[70px]">5+</p>
           <h3 class="font-bold uppercase">Kannanotot ja lausunnot vuodessa</h3>
         </div>
@@ -90,7 +88,8 @@ if (!hairintayhdyshenkilo) {
           olla yhteydessä häirityn etnisyyteen, seksuaalisuuteen, varallisuuteen, uskontoon,
           fyysisiin ominaisuuksiin tai sukupuoleen. Häirinnän piiriin luetaan&nbsp;myös
           korkeakoulukiusaaminen ja syrjintä.
-        </p><p>
+        </p>
+        <p>
           Jokaisella opiskelijalla on oikeus tasa-arvoiseen kohteluun&nbsp;ja&nbsp;fyysiseen
           sekä&nbsp;psyykkiseen koskemattomuuteen&nbsp;korkeakoulussa. Yhdenvertaisuuslain nojalla
           opiskelijoita ei saa erotella toisistaan heidän ominaisuuksiinsa perustuen. Sukupuolten
@@ -105,13 +104,16 @@ if (!hairintayhdyshenkilo) {
           eteenpäin viemiseen. Kaikki keskustelut ovat luottamuksellisia eikä niistä tehdä
           muistiinpanoja. Ainoan poikkeuksen muodostavat tilanteet, joissa opiskelijaan itseensä tai
           muuhun korkeakouluyhteisöön kohdistuu väkivallan uhka.
-        </p><p>
-          Voit ottaa yhteyttä häirintäyhdyshenkilöihin <a
+        </p>
+        <p>
+          Voit ottaa yhteyttä häirintäyhdyshenkilöihin{" "}
+          <a
             href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hrwyq_ISOEuyYsV3WYLiQeSDfQ7wFmlOh7GmSyEnwitUMlFJVFFCQVo5UUI3S0tGUENPR0Y5QjBPTi4u"
             target="_blank"
             rel="noopener">
             lomakkeen kautta
-          </a> tai sähköpostitse.
+          </a>{" "}
+          tai sähköpostitse.
         </p>
       </div>
       <div slot="left" class="">
@@ -139,18 +141,30 @@ if (!hairintayhdyshenkilo) {
     <Accordion>
       <Collapsible title="Turku AMK:n sisäiset">
         <p>
-          <strong>Tutkintolautakunta<br /></strong>Marko Grönlund
+          <strong>
+            Tutkintolautakunta
+            <br />
+          </strong>
+          Marko Grönlund
         </p>
         <p>
-          <strong>Opintoasioiden lautakunta<br /></strong>Juulia Santanen<strong>
+          <strong>
+            Opintoasioiden lautakunta
             <br />
-          </strong>Vara: Marko Grönlund
+          </strong>
+          Juulia Santanen
+          <strong>
+            <br />
+          </strong>
+          Vara: Marko Grönlund
         </p>
         <p>
           <strong>Turun ammattikorkeakoulun OY:n hallitus</strong>
           <br />
           Opiskelijaedustaja Cia Lehtola
-          <br />Turun AMK Oy:n hallitus<br />
+          <br />
+          Turun AMK Oy:n hallitus
+          <br />
           <a href="mailto:cia.lehtola@edu.turkuamk.fi">cia.lehtola@edu.turkuamk.fi</a>
         </p>
       </Collapsible>
@@ -160,12 +174,17 @@ if (!hairintayhdyshenkilo) {
         </p>
         <p>Roosa Koli</p>
         <p>
-          <strong>Maakunnan yhteistyöryhmä (MYR)*</strong><br />Toni Saari
+          <strong>Maakunnan yhteistyöryhmä (MYR)*</strong>
+          <br />
+          Toni Saari
         </p>
         <p>* Varsinainen edustaja valitaan TUOsta joka toinen vuosi</p>
       </Collapsible>
       <Collapsible title="YTHS">
-        <p><b>YTHS valtuuskunnan jäsen</b></p><p>Marko Grönlund</p>
+        <p>
+          <b>YTHS valtuuskunnan jäsen</b>
+        </p>
+        <p>Marko Grönlund</p>
       </Collapsible>
     </Accordion>
 
@@ -178,8 +197,8 @@ if (!hairintayhdyshenkilo) {
         hallituksen jäsenten kanssa. Opiskelijakunnalla on vakiintunut tapahtumien kirjo, mutta myös
         uusia ja raikkaita ideoita kaivataan! Aktiivitoimintaan voit osallistua omalla haluamallasi
         panoksella. Jos haluat mukaan, heitä sähköpostilla
-        <strong>tuo@opiskelijakunta.net</strong>ja liity<a
-          href="https://chat.whatsapp.com/EWKs4FqlalK9txTomM4L5Z">
+        <strong>tuo@opiskelijakunta.net</strong>ja liity
+        <a href="https://chat.whatsapp.com/EWKs4FqlalK9txTomM4L5Z">
           TUO-yhteisön WhatsApp-ryhmään.
         </a>
       </p>
@@ -193,11 +212,13 @@ if (!hairintayhdyshenkilo) {
             henkilöstön välillä. Vastaavan yksi tärkeimmistä tehtävistä on kuunnella käytäviltä
             kuuluvia haasteita koulutukseen liittyen tai muuhun toimintaan ja kerätä niin ylös,
             jotta niitä voi kokouksissa nostaa käsiteltäväksi.
-          </p><p>
+          </p>
+          <p>
             Sektorin sisällä on kuukausittainen tapaaminen yhdessä koulun edustajan ja
             johtoryhmävastaavien kanssa, tämän lisäksi vastaavat pääsevät osallistumaan sektorinsa
             johtoryhmän tapaamisiin kaksi kertaa vuodessa.
-          </p><p>
+          </p>
+          <p>
             Opiskelijakunta kouluttaa kaikki johtoryhmävastaavat sekä tukee ja auttaa heitä
             toiminnassa koko vuoden. Muutetaan asioita yhdessä!&nbsp;
           </p>
@@ -207,50 +228,49 @@ if (!hairintayhdyshenkilo) {
             <ul>
               <li>
                 Degree programme in International Business (1 paikka): Enrique Romero Valderrama
-              </li><li>
+              </li>
+              <li>
                 Degree programme in Information and Communications Technology (1 paikka): Artturi
                 Lunnas
               </li>
-              <li>Liiketalous, Turku (1 paikka): Henna Kääntö</li><li>
-                Myyntityö (1 paikka): Paikka auki!
-              </li><li>Liiketoiminnan logistiikka (1 paikka): Tony Paldan</li><li>
-                Tietojenkäsittely (1 paikka): Iitu Kuusrainen
-              </li><li>Tieto- ja viestintätekniikka (1 paikka): Sara Sandberg</li><li>
-                Ajoneuvo- ja kuljetustekniikka (1 paikka): Roope Autio
-              </li><li>Energia- ja ympäristötekniikka (1 paikka): Oona Kaarmela</li><li>
-                Konetekniikka (1 paikka): Petteri Alatalo
-              </li><li>Sähkö- ja automaatiotekniikka (1 paikka): Eetu Pärssinen</li><li>
-                Prosessi- ja materiaalitekniikka (1 paikka): Linda Aholainen
-              </li><li>Rakennus- ja yhdyskuntatekniikka (1 paikka): Paikka auki!</li><li>
-                Tuotantotalous (1 paikka): Tuomas Mäkelä
-              </li><li>
-                Rakennus- ja yhdyskuntatekniikka, rakennusmestari (1 paikka): Josefina Satto
-              </li><li>Finassipalvelut (1 paikka):&nbsp; Henri Tran</li><li>
-                Rakennusarkkitehti (1 paikka): Mio Luukkonen
-              </li><li>Taloushallinto (1 paikka): Miska Risku</li><li>
-                Matkailu ja wellness liiketoimintana (1 paikka): Juulia Tuomenharju
-              </li>
+              <li>Liiketalous, Turku (1 paikka): Henna Kääntö</li>
+              <li>Myyntityö (1 paikka): Paikka auki!</li>
+              <li>Liiketoiminnan logistiikka (1 paikka): Tony Paldan</li>
+              <li>Tietojenkäsittely (1 paikka): Iitu Kuusrainen</li>
+              <li>Tieto- ja viestintätekniikka (1 paikka): Sara Sandberg</li>
+              <li>Ajoneuvo- ja kuljetustekniikka (1 paikka): Roope Autio</li>
+              <li>Energia- ja ympäristötekniikka (1 paikka): Oona Kaarmela</li>
+              <li>Konetekniikka (1 paikka): Petteri Alatalo</li>
+              <li>Sähkö- ja automaatiotekniikka (1 paikka): Eetu Pärssinen</li>
+              <li>Prosessi- ja materiaalitekniikka (1 paikka): Linda Aholainen</li>
+              <li>Rakennus- ja yhdyskuntatekniikka (1 paikka): Paikka auki!</li>
+              <li>Tuotantotalous (1 paikka): Tuomas Mäkelä</li>
+              <li>Rakennus- ja yhdyskuntatekniikka, rakennusmestari (1 paikka): Josefina Satto</li>
+              <li>Finassipalvelut (1 paikka):&nbsp; Henri Tran</li>
+              <li>Rakennusarkkitehti (1 paikka): Mio Luukkonen</li>
+              <li>Taloushallinto (1 paikka): Miska Risku</li>
+              <li>Matkailu ja wellness liiketoimintana (1 paikka): Juulia Tuomenharju</li>
             </ul>
             <p>
-              Laita viestiä avoimista paikoista <a href="mailto:edunvalvonta@opiskelijakunta.net">
-                edunvalvonta@opiskelijakunta.net
-              </a>, niin sinusta voi tulla seuraava opiskelijoiden supersankari!
+              Laita viestiä avoimista paikoista{" "}
+              <a href="mailto:edunvalvonta@opiskelijakunta.net">edunvalvonta@opiskelijakunta.net</a>
+              , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
             </p>
           </Collapsible>
           <Collapsible group="jory" title="Terveys ja hyvinvointi">
             <ul>
-              <li>Hammasteknikko / Suuhygienisti (1 paikka): Paikka auki!</li><li>
-                Bioanalyytikko / Röntgenhoitaja (1 paikka): Paikka auki!
-              </li><li>Fysioterapeutti / Toimintaterapeutti (1 paikka): Paikka auki!</li><li>
-                Sosiaalikasvatus (1 paikka): Rosa Hynynen
-              </li><li>Terveydenhoitaja / Kätilö / Ensihoitaja (1 paikka): Paikka auki!</li><li>
-                Sairaanhoitaja, Turku &amp; Salo (2 paikkaa): Jesse Mäki, yksi paikka auki!
-              </li><li>Master School (1 paikka): Paikka auki!</li>
+              <li>Hammasteknikko / Suuhygienisti (1 paikka): Paikka auki!</li>
+              <li>Bioanalyytikko / Röntgenhoitaja (1 paikka): Paikka auki!</li>
+              <li>Fysioterapeutti / Toimintaterapeutti (1 paikka): Paikka auki!</li>
+              <li>Sosiaalikasvatus (1 paikka): Rosa Hynynen</li>
+              <li>Terveydenhoitaja / Kätilö / Ensihoitaja (1 paikka): Paikka auki!</li>
+              <li>Sairaanhoitaja, Turku &amp; Salo (2 paikkaa): Jesse Mäki, yksi paikka auki!</li>
+              <li>Master School (1 paikka): Paikka auki!</li>
             </ul>
             <p>
-              Laita viestiä avoimista paikoista <a href="mailto:edunvalvonta@opiskelijakunta.net">
-                edunvalvonta@opiskelijakunta.net
-              </a>, niin sinusta voi tulla seuraava opiskelijoiden supersankari!
+              Laita viestiä avoimista paikoista{" "}
+              <a href="mailto:edunvalvonta@opiskelijakunta.net">edunvalvonta@opiskelijakunta.net</a>
+              , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
             </p>
           </Collapsible>
           <Collapsible group="jory" title="Taideakatemia">
@@ -258,19 +278,21 @@ if (!hairintayhdyshenkilo) {
               <li>
                 Kuvataide (kuvataide 1 paikka, valokuva 1 paikka, animaatio 1 paikka): yhteensä 3
                 paikkaa: Paikka auki!
-              </li><li>
+              </li>
+              <li>
                 Media-ala (elokuva 1 paikka, journalismi 1 paikka, mainonnan suunnittelu 1 paikka,
                 tuotanto ja projektihallinta 1 paikka): yhteensä 4 paikkaa: Santeri Rautiainen,
                 kolme paikkaa auki!
-              </li><li>
+              </li>
+              <li>
                 Esittävät taiteet (musiikki 1 paikka, tanssi 1 paikka, sirkus 1 paikka, teatteri 1
                 paikka): yhteensä 4 paikkaa: Jasmin Anttila kolme p aikkaa auki!
               </li>
             </ul>
             <p>
-              Laita viestiä avoimista paikoista <a href="mailto:edunvalvonta@opiskelijakunta.net">
-                edunvalvonta@opiskelijakunta.net
-              </a>, niin sinusta voi tulla seuraava opiskelijoiden supersankari!
+              Laita viestiä avoimista paikoista{" "}
+              <a href="mailto:edunvalvonta@opiskelijakunta.net">edunvalvonta@opiskelijakunta.net</a>
+              , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
             </p>
           </Collapsible>
         </div>
