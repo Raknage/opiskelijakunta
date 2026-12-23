@@ -40,7 +40,7 @@
 }
 
 @media (prefers-contrast: more) {
-  :root:not([data-theme="default"]) {
+  :root:not([data-theme="default"]):not([data-theme="dark"]) {
     color-scheme: light;
     --theme-surface: #f7f9fa;
     --theme-surface-elevated: #ffffff;

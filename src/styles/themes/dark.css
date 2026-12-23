@@ -1,0 +1,88 @@
+/* Dark TUO brand theme (derived from original TUO brand colors) */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces (deep cyan-tinted slate) */
+  --theme-surface: #0b161a;
+  --theme-surface-elevated: #112228;
+  --theme-surface-subtle: #162b33;
+
+  /* Text */
+  --theme-ink: #d4e4e8;
+  --theme-ink-strong: #f2f8fa;
+  --theme-ink-muted: #93b0b8;
+
+  /* Borders & focus */
+  --theme-border: #1e3b44;
+  --theme-border-strong: #2d5663;
+  --theme-ring: #00c2de;
+
+  /* Brand & accents (rooted in TUO #00aec7 / #007a8b / #ffd900 / #aa0061) */
+  --theme-brand: #005c69;
+  --theme-brand-hover: #004550;
+  --theme-brand-ink: #f2f8fa;
+  --theme-brand-accent: #ffd900;
+
+  /* Headings & links on dark surfaces */
+  --theme-heading: #00c2de;
+  --theme-link: #00c2de;
+  --theme-link-hover: #4ad9ee;
+
+  --theme-accent: #ffd900;
+  --theme-accent-ink: #0b161a;
+  --theme-secondary: #c21875;
+
+  /* Elevation */
+  --theme-shadow-md: 0 4px 10px -1px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 174 199 / 0.14);
+  --theme-shadow-lg: 0 10px 20px -3px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(0 174 199 / 0.18);
+  --theme-shadow-xl: 0 20px 30px -5px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(0 174 199 / 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="default"]):not([data-theme="accessible"]) {
+    color-scheme: dark;
+    --theme-surface: #0b161a;
+    --theme-surface-elevated: #112228;
+    --theme-surface-subtle: #162b33;
+    --theme-ink: #d4e4e8;
+    --theme-ink-strong: #f2f8fa;
+    --theme-ink-muted: #93b0b8;
+    --theme-border: #1e3b44;
+    --theme-border-strong: #2d5663;
+    --theme-ring: #00c2de;
+    --theme-brand: #005c69;
+    --theme-brand-hover: #004550;
+    --theme-brand-ink: #f2f8fa;
+    --theme-brand-accent: #ffd900;
+    --theme-heading: #00c2de;
+    --theme-link: #00c2de;
+    --theme-link-hover: #4ad9ee;
+    --theme-accent: #ffd900;
+    --theme-accent-ink: #0b161a;
+    --theme-secondary: #c21875;
+    --theme-shadow-md: 0 4px 10px -1px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 174 199 / 0.14);
+    --theme-shadow-lg: 0 10px 20px -3px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(0 174 199 / 0.18);
+    --theme-shadow-xl: 0 20px 30px -5px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(0 174 199 / 0.22);
+  }
+}
+
+/* Adapt Tailwind Typography prose tokens for dark surfaces */
+:root[data-theme="dark"] .prose {
+  --tw-prose-body: var(--theme-ink);
+  --tw-prose-headings: var(--theme-heading);
+  --tw-prose-lead: var(--theme-ink);
+  --tw-prose-links: var(--theme-link);
+  --tw-prose-bold: var(--theme-ink-strong);
+  --tw-prose-counters: var(--theme-ink-muted);
+  --tw-prose-bullets: var(--theme-heading);
+  --tw-prose-hr: var(--theme-border);
+  --tw-prose-quotes: var(--theme-ink-strong);
+  --tw-prose-quote-borders: var(--theme-accent);
+  --tw-prose-captions: var(--theme-ink-muted);
+  --tw-prose-code: var(--theme-ink-strong);
+  --tw-prose-pre-code: var(--theme-ink-strong);
+  --tw-prose-pre-bg: var(--theme-surface);
+  --tw-prose-th-borders: var(--theme-border-strong);
+  --tw-prose-td-borders: var(--theme-border);
+}

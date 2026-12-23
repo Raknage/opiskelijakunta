@@ -33,15 +33,23 @@ const { title, description, image = FallbackImage } = Astro.props;
     try {
       const stored = localStorage.getItem("tuo-theme");
       const prefersMore = window.matchMedia("(prefers-contrast: more)").matches;
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       const theme =
-        stored === "accessible" || stored === "default"
+        stored === "accessible" || stored === "dark" || stored === "default"
           ? stored
           : prefersMore
             ? "accessible"
-            : "default";
+            : prefersDark
+              ? "dark"
+              : "default";
       document.documentElement.dataset.theme = theme;
+      const themeColors = {
+        default: "#00AEC7",
+        dark: "#005C69",
+        accessible: "#005260",
+      };
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", theme === "accessible" ? "#005260" : "#00AEC7");
+      if (meta) meta.setAttribute("content", themeColors[theme]);
     } catch {
       // Ignore storage errors
     }

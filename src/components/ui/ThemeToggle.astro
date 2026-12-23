@@ -1,5 +1,5 @@
 ---
-import { Contrast } from "@lucide/astro";
+import { Contrast, Moon, Sun } from "@lucide/astro";
 
 interface Props {
   variant?: "desktop" | "mobile";
@@ -12,29 +12,61 @@ const { variant = "desktop", class: className = "" } = Astro.props;
 <button
   type="button"
   data-theme-toggle
-  aria-pressed="false"
-  aria-label="Korkea kontrasti"
-  title="Vaihda korkeakontrastiseen teemaan"
+  data-active-theme="default"
+  aria-label="Teema: Vaalea – vaihda tummaan teemaan"
+  title="Teema: Vaalea – vaihda tummaan teemaan"
   class:list={[
-    "rounded-control border-brand-accent/70 text-brand-ink hover:bg-brand-hover hover:text-brand-accent aria-pressed:bg-accent aria-pressed:text-accent-ink aria-pressed:border-accent inline-flex cursor-pointer items-center gap-2 border text-sm font-bold tracking-wide uppercase transition-colors",
+    "rounded-control border-brand-accent/70 text-brand-ink hover:bg-brand-hover hover:text-brand-accent data-[active-theme=accessible]:bg-accent data-[active-theme=accessible]:text-accent-ink data-[active-theme=accessible]:border-accent data-[active-theme=dark]:bg-brand-hover data-[active-theme=dark]:text-brand-accent data-[active-theme=dark]:border-brand-accent inline-flex cursor-pointer items-center gap-2 border text-sm font-bold tracking-wide uppercase transition-colors",
     variant === "desktop" ? "px-3 py-1.5" : "w-full justify-center px-4 py-3",
     className,
   ]}>
-  <Contrast size={18} aria-hidden="true" />
-  <span data-theme-toggle-label>Kontrasti</span>
+  <Sun size={18} aria-hidden="true" data-theme-icon="default" />
+  <Moon size={18} aria-hidden="true" data-theme-icon="dark" class="hidden" />
+  <Contrast size={18} aria-hidden="true" data-theme-icon="accessible" class="hidden" />
+  <span data-theme-toggle-label>Vaalea</span>
 </button>
 
 <script>
   const STORAGE_KEY = "tuo-theme";
-  const THEME_COLORS = {
-    default: "#00AEC7",
-    accessible: "#005260",
-  } as const;
+  const THEMES = ["default", "dark", "accessible"] as const;
+  type ThemeName = (typeof THEMES)[number];
 
-  type ThemeName = keyof typeof THEME_COLORS;
+  const THEME_META: Record<
+    ThemeName,
+    { color: string; label: string; ariaLabel: string; title: string }
+  > = {
+    default: {
+      color: "#00AEC7",
+      label: "Vaalea",
+      ariaLabel: "Teema: Vaalea – vaihda tummaan teemaan",
+      title: "Teema: Vaalea – vaihda tummaan teemaan",
+    },
+    dark: {
+      color: "#005C69",
+      label: "Tumma",
+      ariaLabel: "Teema: Tumma – vaihda korkeakontrastiseen teemaan",
+      title: "Teema: Tumma – vaihda korkeakontrastiseen teemaan",
+    },
+    accessible: {
+      color: "#005260",
+      label: "Kontrasti",
+      ariaLabel: "Teema: Korkea kontrasti – vaihda vaaleaan teemaan",
+      title: "Teema: Korkea kontrasti – vaihda vaaleaan teemaan",
+    },
+  };
+
+  function isThemeName(value: string | undefined): value is ThemeName {
+    return value === "default" || value === "dark" || value === "accessible";
+  }
 
   function getActiveTheme(): ThemeName {
-    return document.documentElement.dataset.theme === "accessible" ? "accessible" : "default";
+    const current = document.documentElement.dataset.theme;
+    return isThemeName(current) ? current : "default";
+  }
+
+  function getNextTheme(current: ThemeName): ThemeName {
+    const idx = THEMES.indexOf(current);
+    return THEMES[(idx + 1) % THEMES.length] ?? "default";
   }
 
   function applyTheme(theme: ThemeName, persist = false) {
@@ -48,24 +80,25 @@ const { variant = "desktop", class: className = "" } = Astro.props;
       }
     }
 
+    const config = THEME_META[theme];
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", THEME_COLORS[theme]);
+      meta.setAttribute("content", config.color);
     }
 
-    const isAccessible = theme === "accessible";
     document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(isAccessible));
-      btn.setAttribute(
-        "aria-label",
-        isAccessible ? "Vaihda oletusteemaan" : "Vaihda korkeakontrastiseen teemaan",
-      );
-      btn.setAttribute(
-        "title",
-        isAccessible
-          ? "Korkea kontrasti päällä – vaihda oletusteemaan"
-          : "Ota korkea kontrasti käyttöön",
-      );
+      btn.dataset.activeTheme = theme;
+      btn.setAttribute("aria-label", config.ariaLabel);
+      btn.setAttribute("title", config.title);
+
+      const labelEl = btn.querySelector("[data-theme-toggle-label]");
+      if (labelEl) {
+        labelEl.textContent = config.label;
+      }
+
+      btn.querySelectorAll<SVGElement>("[data-theme-icon]").forEach((icon) => {
+        icon.classList.toggle("hidden", icon.dataset.themeIcon !== theme);
+      });
     });
   }
 
@@ -76,8 +109,7 @@ const { variant = "desktop", class: className = "" } = Astro.props;
       if (btn.dataset.themeBound === "true") return;
       btn.dataset.themeBound = "true";
       btn.addEventListener("click", () => {
-        const next: ThemeName = getActiveTheme() === "accessible" ? "default" : "accessible";
-        applyTheme(next, true);
+        applyTheme(getNextTheme(getActiveTheme()), true);
       });
     });
   }
