@@ -14,24 +14,214 @@ const { title, group, open = false, class: className = "" } = Astro.props;
 ---
 
 <details
+  data-collapsible
+  data-collapsible-group={group || undefined}
   name={group || undefined}
   open={open || undefined}
-  class:list={[
-    "group rounded-card bg-brand grid w-full grid-rows-[auto_0fr] self-start overflow-hidden transition-[grid-template-rows] duration-300 ease-out open:grid-rows-[auto_1fr]",
-    className,
-  ]}>
+  class:list={["group rounded-card bg-brand w-full self-start overflow-hidden", className]}>
   <summary class="text-brand-accent flex cursor-pointer list-none items-center justify-between p-4 font-semibold select-none hover:opacity-95 [&::-webkit-details-marker]:hidden">
     <h4 class="text-brand-accent m-0 text-base font-semibold">{title}</h4>
 
-    <div class="text-brand bg-surface-elevated ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm">
-      <Plus class="h-5 w-5 group-open:hidden" aria-hidden="true" />
-      <Minus class="hidden h-5 w-5 group-open:block" aria-hidden="true" />
+    <div class="text-brand bg-surface-elevated relative ml-4 flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm">
+      <span class="collapsible-icon collapsible-icon-plus absolute flex items-center justify-center">
+        <Plus class="h-5 w-5" aria-hidden="true" />
+      </span>
+      <span class="collapsible-icon collapsible-icon-minus absolute flex items-center justify-center">
+        <Minus class="h-5 w-5" aria-hidden="true" />
+      </span>
     </div>
   </summary>
 
-  <div class="overflow-hidden">
-    <div class="border-accent text-brand-ink border-t p-4 text-sm leading-relaxed *:first:mt-0 *:last:mb-0">
-      <slot />
-    </div>
+  <div
+    data-collapsible-content
+    class="border-accent text-brand-ink border-t p-4 text-sm leading-relaxed *:first:mt-0 *:last:mb-0">
+    <slot />
   </div>
 </details>
+
+<style>
+  .collapsible-icon {
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease;
+  }
+
+  .collapsible-icon-minus {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.75);
+  }
+
+  details[open]:not([data-collapsible-state="closing"]) .collapsible-icon-plus {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.75);
+  }
+
+  details[open]:not([data-collapsible-state="closing"]) .collapsible-icon-minus {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collapsible-icon {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const DURATION_MS = 280;
+  const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+  type CollapsibleController = {
+    close: () => void;
+  };
+
+  const controllers = new WeakMap<HTMLDetailsElement, CollapsibleController>();
+
+  function prefersReducedMotion(): boolean {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function getVerticalExtras(el: HTMLElement): number {
+    const style = getComputedStyle(el);
+    return (
+      Number.parseFloat(style.paddingTop) +
+      Number.parseFloat(style.paddingBottom) +
+      Number.parseFloat(style.borderTopWidth) +
+      Number.parseFloat(style.borderBottomWidth)
+    );
+  }
+
+  function bindCollapsible(details: HTMLDetailsElement): void {
+    if (controllers.has(details)) return;
+
+    const summary = details.querySelector<HTMLElement>(":scope > summary");
+    const content = details.querySelector<HTMLElement>(":scope > [data-collapsible-content]");
+    if (!summary || !content) return;
+
+    const group = details.dataset.collapsibleGroup;
+    let state: "idle" | "opening" | "closing" = "idle";
+    let heightAnimation: Animation | null = null;
+    let contentAnimation: Animation | null = null;
+
+    const cancelAnimations = () => {
+      heightAnimation?.cancel();
+      contentAnimation?.cancel();
+      heightAnimation = null;
+      contentAnimation = null;
+    };
+
+    const close = () => {
+      if (!details.open || state === "closing") return;
+
+      const startHeight = details.getBoundingClientRect().height;
+      const computedOpacity = Number.parseFloat(getComputedStyle(content).opacity);
+      const startOpacity = Number.isNaN(computedOpacity) ? 1 : computedOpacity;
+      const endHeight = summary.getBoundingClientRect().height + getVerticalExtras(details);
+
+      cancelAnimations();
+
+      if (group) {
+        details.removeAttribute("name");
+      }
+
+      state = "closing";
+      details.dataset.collapsibleState = "closing";
+
+      const currentHeightAnim = details.animate(
+        { height: [`${startHeight}px`, `${endHeight}px`] },
+        { duration: DURATION_MS, easing: EASING, fill: "forwards" },
+      );
+      const currentContentAnim = content.animate(
+        { opacity: [startOpacity, 0] },
+        { duration: DURATION_MS, easing: EASING, fill: "forwards" },
+      );
+
+      heightAnimation = currentHeightAnim;
+      contentAnimation = currentContentAnim;
+
+      currentHeightAnim.onfinish = () => {
+        if (heightAnimation !== currentHeightAnim) return;
+        details.open = false;
+        if (group) {
+          details.setAttribute("name", group);
+        }
+        currentHeightAnim.cancel();
+        currentContentAnim.cancel();
+        heightAnimation = null;
+        contentAnimation = null;
+        state = "idle";
+        delete details.dataset.collapsibleState;
+      };
+    };
+
+    const open = () => {
+      if (state === "opening" || (details.open && state === "idle")) return;
+
+      if (group) {
+        document.querySelectorAll<HTMLDetailsElement>("[data-collapsible]").forEach((other) => {
+          if (other !== details && other.dataset.collapsibleGroup === group) {
+            controllers.get(other)?.close();
+          }
+        });
+      }
+
+      const wasClosed = !details.open;
+      const startHeight = details.getBoundingClientRect().height;
+      const computedOpacity = Number.parseFloat(getComputedStyle(content).opacity);
+      const startOpacity = wasClosed ? 0 : Number.isNaN(computedOpacity) ? 0 : computedOpacity;
+
+      cancelAnimations();
+
+      if (group && !details.hasAttribute("name")) {
+        details.setAttribute("name", group);
+      }
+
+      details.open = true;
+      const endHeight = details.getBoundingClientRect().height;
+
+      state = "opening";
+      details.dataset.collapsibleState = "opening";
+
+      const currentHeightAnim = details.animate(
+        { height: [`${startHeight}px`, `${endHeight}px`] },
+        { duration: DURATION_MS, easing: EASING },
+      );
+      const currentContentAnim = content.animate(
+        { opacity: [startOpacity, 1] },
+        { duration: DURATION_MS, easing: EASING },
+      );
+
+      heightAnimation = currentHeightAnim;
+      contentAnimation = currentContentAnim;
+
+      currentHeightAnim.onfinish = () => {
+        if (heightAnimation !== currentHeightAnim) return;
+        heightAnimation = null;
+        contentAnimation = null;
+        state = "idle";
+        delete details.dataset.collapsibleState;
+      };
+    };
+
+    controllers.set(details, { close });
+
+    summary.addEventListener("click", (event) => {
+      if (prefersReducedMotion()) return;
+      event.preventDefault();
+
+      if (state === "closing" || !details.open) {
+        open();
+      } else {
+        close();
+      }
+    });
+  }
+
+  function initCollapsibles(): void {
+    document.querySelectorAll<HTMLDetailsElement>("[data-collapsible]").forEach(bindCollapsible);
+  }
+
+  initCollapsibles();
+  document.addEventListener("astro:after-swap", initCollapsibles);
+</script>
