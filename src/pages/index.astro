@@ -56,44 +56,44 @@ const partnerSlides = [
     <Hero variant="home" title="Luomassa parempaa opiskelijaelämää" />
 
     <Panel overlap class="tracking-wider">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4">
-        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+      <div class="grid gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="row-span-4 grid grid-rows-subgrid place-items-center px-8 py-6 text-center lg:py-8">
           <IconBadge class="mb-2">
             <Heart size={44} />
           </IconBadge>
           <h5 class="text-lg font-black uppercase">Opiskelijakunta</h5>
-          <p>Yhdessä parempaa opiskelijaelämää</p>
-          <Button href="/opiskelijakunta" class="mt-2">Lue lisää</Button>
+          <p class="self-start">Yhdessä parempaa opiskelijaelämää</p>
+          <Button href="/opiskelijakunta" class="mt-2 self-end">Lue lisää</Button>
         </div>
 
-        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+        <div class="row-span-4 grid grid-rows-subgrid place-items-center px-8 py-6 text-center lg:py-8">
           <IconBadge class="mb-2">
             <Star size={44} />
           </IconBadge>
           <h5 class="text-lg font-black uppercase">Liity jäseneksi</h5>
-          <p>Tule osaksi yhteisöämme!</p>
-          <Button href="/jasenyys" class="mt-2">Lue lisää</Button>
+          <p class="self-start">Tule osaksi yhteisöämme!</p>
+          <Button href="/jasenyys" class="mt-2 self-end">Lue lisää</Button>
         </div>
 
-        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+        <div class="row-span-4 grid grid-rows-subgrid place-items-center px-8 py-6 text-center lg:py-8">
           <IconBadge class="mb-2">
             <Coffee size={44} />
           </IconBadge>
           <h5 class="text-lg font-black uppercase">TUO lounge</h5>
-          <p>Yhteisömme kohtaamispaikka</p>
-          <Button href="/palvelut" class="mt-2">Lue lisää</Button>
+          <p class="self-start">Yhteisömme kohtaamispaikka</p>
+          <Button href="/palvelut" class="mt-2 self-end">Lue lisää</Button>
         </div>
 
-        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+        <div class="row-span-4 grid grid-rows-subgrid place-items-center px-8 py-6 text-center lg:py-8">
           <IconBadge class="mb-2">
             <ShoppingCart size={44} />
           </IconBadge>
           <h5 class="text-lg font-black uppercase">Verkkokauppa</h5>
-          <p>Osaksi yhteisöä kotisohvalta</p>
+          <p class="self-start">Osaksi yhteisöä kotisohvalta</p>
           <Button
             href="https://kide.app/community/b7ba5770-37be-47e6-bafa-d0dd10fc520e/products"
             target="_blank"
-            class="mt-2">
+            class="mt-2 self-end">
             Lue lisää
           </Button>
         </div>

@@ -14,8 +14,9 @@ const { people, partners, contained = true, class: className = "" } = Astro.prop
 
 <div
   class:list={[
-    "flex flex-row flex-wrap justify-center gap-x-10 gap-y-6",
-    contained && "mx-auto w-11/12 max-w-7xl py-10",
+    contained
+      ? "mx-auto flex w-11/12 max-w-7xl flex-wrap justify-center gap-x-10 gap-y-6 py-10"
+      : "grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2",
     className,
   ]}>
   {people &&
