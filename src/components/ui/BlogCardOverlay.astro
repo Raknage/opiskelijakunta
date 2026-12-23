@@ -13,7 +13,7 @@ const post = Astro.props;
 
 <a
   href={`blogi/${post.data.slug}`}
-  class="group shadow-tuo-dark-blue bg-tuo-blue relative m-4 overflow-hidden rounded-md text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+  class="group tuo-card hover:shadow-tuo-lg relative m-4 overflow-hidden duration-300 hover:-translate-y-0.5">
   <div class="grid grid-cols-1 grid-rows-1">
     <Image
       class="col-start-1 row-start-1 mb-30 h-80 w-full object-cover"
@@ -23,13 +23,13 @@ const post = Astro.props;
       inferSize={true}
     />
 
-    <div class="from-tuo-blue via-tuo-blue col-start-1 row-start-1 h-full w-full bg-linear-to-t to-transparent"></div>
+    <div class="from-brand via-brand col-start-1 row-start-1 h-full w-full bg-linear-to-t to-transparent"></div>
 
     <div class="z-10 col-start-1 row-start-1 flex flex-col justify-end gap-2 self-end p-6">
-      <h4 class="text-tuo-yellow text-xl leading-tight font-bold">{post.data.title}</h4>
+      <h4 class="text-brand-accent text-xl leading-tight font-bold">{post.data.title}</h4>
       <FormattedDate date={post.data.date} />
-      <p class="line-clamp-2 text-sm text-gray-200">{post.data.content}</p>
-      <p class="text-tuo-yellow font-bold transition-transform group-hover:translate-x-1">
+      <p class="text-brand-ink/85 line-clamp-2 text-sm">{post.data.content}</p>
+      <p class="text-brand-accent font-bold transition-transform group-hover:translate-x-1">
         Lue lisää →
       </p>
     </div>

@@ -1,69 +1,98 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@import "./tokens.css";
+@import "./themes/default.css";
+@import "./themes/accessible.css";
+
+/* Map Tailwind utilities to runtime CSS variables so themes switch dynamically */
 @theme inline {
-  --font-open-sans: var(--font-open-sans);
-  --font-lato: var(--font-lato);
-  --font-bobby-jones: var(--font-bobby-jones);
-  --font-montserrat: var(--font-montserrat);
-  --font-mano-negra: var(--font-mano-negra);
+  /* Semantic surfaces */
+  --color-surface: var(--theme-surface);
+  --color-surface-elevated: var(--theme-surface-elevated);
+  --color-surface-subtle: var(--theme-surface-subtle);
 
-  --font-sans: var(--font-lato), var(--font-open-sans), "Open Sans", Arial, Helvetica, sans-serif;
-  --font-heading: var(--font-bobby-jones), var(--font-lato);
+  /* Semantic text */
+  --color-ink: var(--theme-ink);
+  --color-ink-strong: var(--theme-ink-strong);
+  --color-ink-muted: var(--theme-ink-muted);
 
-  --color-tuo-blue: #00aec7;
-  --color-tuo-yellow: #ffd900;
-  --color-tuo-red: #aa0061;
-  --color-tuo-dark-blue: #007a8b;
+  /* Semantic borders & focus */
+  --color-border: var(--theme-border);
+  --color-border-strong: var(--theme-border-strong);
+  --color-ring: var(--theme-ring);
 
-  --shadow-tuo-md: 0 4px 6px -1px rgba(0, 122, 139, 0.2), 0 2px 4px -2px rgba(0, 122, 139, 0.2);
-  --shadow-tuo-lg: 0 10px 15px -3px rgb(0 122 139 / 0.5), 0 4px 6px -4px rgb(0 122 139 / 0.3);
-  --shadow-tuo-xl: 0 20px 25px -5px rgb(0 122 139 / 0.7), 0 8px 10px -6px rgb(0 122 139 / 0.7);
-  --radius-tuo: var(--radius-xl);
+  /* Semantic brand & accents */
+  --color-brand: var(--theme-brand);
+  --color-brand-hover: var(--theme-brand-hover);
+  --color-brand-ink: var(--theme-brand-ink);
+  --color-brand-accent: var(--theme-brand-accent);
 
-  --animate-infinite-scroll: infinite-scroll 60s linear infinite;
+  --color-heading: var(--theme-heading);
+  --color-link: var(--theme-link);
+  --color-link-hover: var(--theme-link-hover);
 
-  @keyframes infinite-scroll {
-    from {
-      transform: translateX(0%);
-    }
+  --color-accent: var(--theme-accent);
+  --color-accent-ink: var(--theme-accent-ink);
+  --color-secondary: var(--theme-secondary);
 
-    to {
-      transform: translateX(-100%);
-    }
-  }
+  /* Legacy TUO aliases (automatically adapt when theme switches) */
+  --color-tuo-bg: var(--theme-surface);
+  --color-tuo-blue: var(--theme-brand);
+  --color-tuo-dark-blue: var(--theme-brand-hover);
+  --color-tuo-yellow: var(--theme-accent);
+  --color-tuo-red: var(--theme-secondary);
+
+  /* Elevation */
+  --shadow-tuo-md: var(--theme-shadow-md);
+  --shadow-tuo-lg: var(--theme-shadow-lg);
+  --shadow-tuo-xl: var(--theme-shadow-xl);
 }
 
+/* Reusable site-wide component utilities */
 @utility tuo-card {
-  @apply bg-tuo-blue rounded-md shadow-md transition-all;
-  box-shadow:
-    var(--shadow-md),
-    0 4px 14px var(--color-tuo-dark-blue);
+  @apply bg-brand text-brand-ink rounded-card shadow-tuo-md transition-all;
+}
+
+@utility tuo-panel {
+  @apply bg-surface-elevated border-accent rounded-card shadow-tuo-md border-t-18;
+}
+
+@utility tuo-btn {
+  @apply bg-brand text-brand-accent hover:bg-brand-hover shadow-tuo-md rounded-control inline-flex cursor-pointer items-center justify-center px-8 py-2.5 font-bold transition-colors;
+}
+
+@utility tuo-input {
+  @apply bg-surface-subtle text-ink-strong border-border-strong focus:border-ring focus:ring-ring/30 rounded-control w-full border px-4 py-2.5 focus:ring-2 focus:outline-none;
 }
 
 @layer base {
-  :root {
-    @apply bg-neutral-100 font-sans text-neutral-600;
-  }
-
   html {
     scroll-behavior: smooth;
   }
 
+  body {
+    @apply bg-surface text-ink font-sans;
+  }
+
   h2 {
-    @apply text-tuo-blue pb-2 text-2xl font-black uppercase md:text-4xl;
+    @apply text-heading pb-2 text-2xl font-black uppercase md:text-4xl;
+  }
+
+  h3 {
+    @apply text-heading text-xl font-bold md:text-2xl;
   }
 
   h4 {
-    @apply text-tuo-yellow text-xl font-bold;
+    @apply text-heading text-xl font-bold;
   }
 
   h5 {
-    @apply text-tuo-blue text-xl font-bold;
+    @apply text-heading text-lg font-bold;
   }
 
   h6 {
-    @apply text-tuo-blue font-bold;
+    @apply text-heading font-bold;
   }
 
   summary {
@@ -74,5 +103,10 @@
   svg {
     display: block;
     max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-ring);
+    outline-offset: 2px;
   }
 }

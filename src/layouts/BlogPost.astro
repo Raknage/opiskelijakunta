@@ -16,12 +16,12 @@ const { title, date, featuredImage } = Astro.props;
     <div class="mb-6">
       <a
         href="/blogi/"
-        class="text-tuo-blue hover:text-tuo-dark-blue inline-flex items-center gap-2 font-bold transition-colors">
+        class="text-link hover:text-link-hover inline-flex items-center gap-2 font-bold transition-colors">
         ← Takaisin uutisiin ja blogeihin
       </a>
     </div>
 
-    <article class="rounded-tuo shadow-tuo-md bg-white p-6 md:p-10">
+    <article class="rounded-card shadow-tuo-md bg-surface-elevated p-6 md:p-10">
       {featuredImage && (
         <div class="mb-8 overflow-hidden rounded-lg">
           <Image
@@ -35,17 +35,17 @@ const { title, date, featuredImage } = Astro.props;
         </div>
       )}
 
-      <header class="mb-8 border-b border-neutral-200 pb-6">
-        <p class="text-sm font-bold text-neutral-500 uppercase">
+      <header class="border-border mb-8 border-b pb-6">
+        <p class="text-ink-muted text-sm font-bold uppercase">
           <FormattedDate date={date} />
         </p>
         <h1
-          class="text-tuo-blue mt-2 text-3xl leading-tight font-black md:text-5xl"
+          class="text-heading mt-2 text-3xl leading-tight font-black md:text-5xl"
           set:html={title}
         />
       </header>
 
-      <div class="prose prose-neutral prose-headings:text-tuo-blue prose-a:text-tuo-dark-blue prose-img:rounded-tuo max-w-none">
+      <div class="prose prose-neutral prose-headings:text-heading prose-a:text-link hover:prose-a:text-link-hover prose-img:rounded-card text-ink max-w-none">
         <slot />
       </div>
     </article>

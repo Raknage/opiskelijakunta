@@ -1,0 +1,34 @@
+/* Theme-agnostic design tokens: typography, radii, and animations */
+
+@theme inline {
+  /* Raw font families (kept while experimenting) */
+  --font-open-sans: var(--font-open-sans);
+  --font-lato: var(--font-lato);
+  --font-bobby-jones: var(--font-bobby-jones);
+  --font-montserrat: var(--font-montserrat);
+  --font-mano-negra: var(--font-mano-negra);
+
+  /* Semantic font roles */
+  --font-sans: var(--font-lato), var(--font-open-sans), "Open Sans", Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-bobby-jones), var(--font-lato), sans-serif;
+  --font-display: var(--font-mano-negra), var(--font-bobby-jones), sans-serif;
+
+  /* Shape / radius scale */
+  --radius-control: var(--radius-md);
+  --radius-card: var(--radius-xl);
+  --radius-tuo: var(--radius-card);
+  --radius-pill: 9999px;
+
+  /* Animations */
+  --animate-infinite-scroll: infinite-scroll 60s linear infinite;
+
+  @keyframes infinite-scroll {
+    from {
+      transform: translateX(0%);
+    }
+
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}

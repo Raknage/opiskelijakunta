@@ -11,7 +11,7 @@ type Props = CollectionEntry<"posts">;
 const post = Astro.props;
 ---
 
-<div class="shadow-tuo-lg bg-tuo-blue rounded-tuo hover:shadow-tuo-xl m-4 overflow-hidden text-white transition-all duration-150 hover:-translate-y-0.5">
+<div class="tuo-card shadow-tuo-lg hover:shadow-tuo-xl m-4 overflow-hidden duration-150 hover:-translate-y-0.5">
   <div class="flex h-full flex-col">
     <Image
       class="w-full object-cover"
@@ -21,10 +21,12 @@ const post = Astro.props;
       inferSize={true}
     />
     <div class="flex h-full flex-col justify-between gap-2 p-4">
-      <h4 class="">{post.data.title}</h4>
+      <h4 class="text-brand-accent">{post.data.title}</h4>
       <FormattedDate date={post.data.date} />
       <div class="line-clamp-4" set:html={post.data.content} />
-      <a href={`/blogi/${post.data.slug}`} class="text-tuo-yellow font-bold">
+      <a
+        href={`/blogi/${post.data.slug}`}
+        class="text-brand-accent font-bold underline-offset-2 hover:underline">
         Lue lisää
       </a>
     </div>

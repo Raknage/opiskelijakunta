@@ -28,6 +28,26 @@ const { title, description, image = FallbackImage } = Astro.props;
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#00AEC7" />
 
+<script is:inline>
+  (() => {
+    try {
+      const stored = localStorage.getItem("tuo-theme");
+      const prefersMore = window.matchMedia("(prefers-contrast: more)").matches;
+      const theme =
+        stored === "accessible" || stored === "default"
+          ? stored
+          : prefersMore
+            ? "accessible"
+            : "default";
+      document.documentElement.dataset.theme = theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "accessible" ? "#005260" : "#00AEC7");
+    } catch {
+      // Ignore storage errors
+    }
+  })();
+</script>
+
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
   rel="alternate"

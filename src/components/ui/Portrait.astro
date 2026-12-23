@@ -25,7 +25,11 @@ const { person } = Astro.props;
     <p class="">{person.role}</p>
     <div>
       <p>
-        <a class="text-tuo-dark-blue" href=`mailto:${person.email}` target="_blank" rel="noopener">
+        <a
+          class="text-link hover:text-link-hover underline-offset-2 hover:underline"
+          href=`mailto:${person.email}`
+          target="_blank"
+          rel="noopener">
           {person.email}
         </a>
         <br />

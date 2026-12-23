@@ -1,52 +1,86 @@
 ---
+import ThemeToggle from "@/components/ui/ThemeToggle.astro";
+
+const swatches = [
+  { name: "surface", cls: "bg-surface text-ink border-border border" },
+  { name: "surface-elevated", cls: "bg-surface-elevated text-ink border-border border" },
+  { name: "surface-subtle", cls: "bg-surface-subtle text-ink border-border border" },
+  { name: "brand", cls: "bg-brand text-brand-ink" },
+  { name: "brand-hover", cls: "bg-brand-hover text-brand-ink" },
+  { name: "brand + brand-accent", cls: "bg-brand text-brand-accent" },
+  { name: "accent + accent-ink", cls: "bg-accent text-accent-ink" },
+  { name: "secondary", cls: "bg-secondary text-brand-ink" },
+];
 ---
 
-<container class="grid min-h-fit w-full grid-cols-1 place-items-center gap-2 py-10">
-  <h1 class="font-heading bg-tuo-blue/50 px-1 py-3 text-4xl text-white uppercase backdrop-blur-xs backdrop-grayscale-100 sm:text-5xl lg:text-6xl">
-    <span>Luomassa</span> <span>parempaa</span> <span>opiskelijaelämää!</span>
-  </h1>
-  <h2 class="font-mano-negra [&>div:nth-child(odd)]:text-tuo-yellow bg-tuo-blue -rotate-4 py-3 text-6xl text-white">
-    <div class="">Luomassa</div>
-    <div>parempaa</div>
-    <div class="translate-x-50">opiskelijaelämää!</div>
-  </h2>
-  <h3 class="font-montserrat text-tuo-red bg-tuo-dark-blue py-3 text-4xl font-bold uppercase">
-    Heading 3
-  </h3>
-  <h4 class="bg-tuo-blue">Heading 4</h4>
-  <h5 class="">Heading 5</h5>
-  <p class="font-montserrat">Leipäteksti</p>
-  <p class="font-montserrat font-bold">Leipäteksti</p>
+<section class="border-border bg-surface-elevated rounded-card shadow-tuo-md mx-auto my-12 w-11/12 max-w-6xl space-y-10 border p-8">
+  <header class="border-border flex flex-wrap items-center justify-between gap-4 border-b pb-4">
+    <div>
+      <p class="text-ink-muted text-xs font-bold tracking-wider uppercase">Dev Theme Specimen</p>
+      <h2 class="pb-0">Design Reference</h2>
+    </div>
+    <div class="bg-brand rounded-control p-1.5">
+      <ThemeToggle variant="desktop" />
+    </div>
+  </header>
 
-  <div class="flex w-9/10 flex-wrap justify-center gap-10 bg-white py-10">
-    <div class="rounded-sm shadow-sm">sm</div>
-    <div class="rounded-md shadow-md">md</div>
-    <div class="rounded-lg shadow-lg">lg</div>
-    <div class="rounded-xl shadow-xl">xl</div>
-    <div class="rounded-2xl shadow-2xl">2xl</div>
-    <div class="tuo-card">tuo-card</div>
-    <div class="shadow-tuo-md rounded-tuo">shadow-tuo-md</div>
-    <div class="shadow-tuo-lg rounded-tuo">shadow-tuo-lg</div>
-    <div class="shadow-tuo-xl rounded-tuo">shadow-tuo-xl</div>
-    <div class="shadow-tuo-dark-blue/30 rounded-xl shadow-md">blurb</div>
-    <div class="shadow-tuo-dark-blue rounded-md shadow-md">blogcard</div>
+  <div class="space-y-3">
+    <h3>Semantic Color Tokens</h3>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {swatches.map((swatch) => (
+        <div class:list={["rounded-control flex h-20 items-end p-3 text-xs font-bold", swatch.cls]}>
+          {swatch.name}
+        </div>
+      ))}
+    </div>
   </div>
-</container>
 
-<style>
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  p {
-    @apply w-9/10 overflow-hidden text-center;
-  }
+  <div class="space-y-4">
+    <h3>Typography &amp; Font Roles</h3>
+    <div class="bg-surface rounded-card space-y-3 p-6">
+      <p class="font-display text-heading text-4xl">
+        font-display (Mano Negra): Luomassa parempaa opiskelijaelämää!
+      </p>
+      <p class="font-heading text-heading text-3xl uppercase">
+        font-heading (Bobby Jones): Luomassa parempaa opiskelijaelämää!
+      </p>
+      <p class="font-lato text-ink-strong text-lg">
+        font-lato (font-sans): Leipäteksti ja käyttöliittymäteksti.
+      </p>
+      <p class="font-open-sans text-ink text-base">font-open-sans: Vaihtoehtoinen leipäteksti.</p>
+      <p class="font-montserrat text-ink text-base">
+        font-montserrat: Kokeellinen leipä- ja otsikkofontti.
+      </p>
+      <p class="text-ink-muted text-sm">
+        Muted caption text with{" "}
+        <a href="#top" class="text-link hover:text-link-hover font-semibold underline">
+          semantic link styling
+        </a>
+        .
+      </p>
+    </div>
+  </div>
 
-  div > div {
-    background: white;
-    aspect-ratio: 4/5;
-    height: 250px;
-    text-align: center;
-  }
-</style>
+  <div class="space-y-4">
+    <h3>Components &amp; Elevation</h3>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div class="tuo-card p-6">
+        <h4 class="text-brand-accent">tuo-card</h4>
+        <p class="mt-2 text-sm">Brand surface with semantic ink and accent heading.</p>
+      </div>
+
+      <div class="tuo-panel p-6">
+        <h4>tuo-panel</h4>
+        <p class="mt-2 text-sm">Elevated light panel with signature yellow top border.</p>
+      </div>
+
+      <div class="bg-surface-elevated border-border rounded-card shadow-tuo-lg space-y-3 border p-6">
+        <h4>Controls</h4>
+        <input type="text" placeholder="tuo-input" class="tuo-input" />
+        <button type="button" class="tuo-btn">
+          tuo-btn
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

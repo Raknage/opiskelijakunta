@@ -56,7 +56,7 @@ export const props: PageProps = {
           href="https://www.instagram.com/opiskelijakunta_tuo/?hl=fi"
           target="_blank"
           rel="noopener"
-          class="text-tuo-blue hover:text-tuo-dark-blue font-semibold underline">
+          class="text-link hover:text-link-hover font-semibold underline">
           Instagramissamme
         </a>
         !
@@ -65,9 +65,7 @@ export const props: PageProps = {
 
     <section class="mx-5 py-10 lg:mx-20">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-        <div
-          id="toimisto"
-          class="border-tuo-yellow rounded-tuo shadow-tuo-md border-t-18 bg-white p-8">
+        <div id="toimisto" class="tuo-panel p-8">
           <h2>Toimisto</h2>
           <div class="space-y-4">
             <p>
@@ -86,7 +84,7 @@ export const props: PageProps = {
                 S-posti:
                 <a
                   href="mailto:tuo@opiskelijakunta.net"
-                  class="text-tuo-blue hover:text-tuo-dark-blue underline">
+                  class="text-link hover:text-link-hover underline">
                   tuo@opiskelijakunta.net
                 </a>
               </strong>
@@ -96,9 +94,7 @@ export const props: PageProps = {
           </div>
         </div>
 
-        <div
-          id="laskutus"
-          class="border-tuo-yellow rounded-tuo shadow-tuo-md border-t-18 bg-white p-8">
+        <div id="laskutus" class="tuo-panel p-8">
           <h2>Laskutusosoite</h2>
           <div class="space-y-4">
             <p>
@@ -117,14 +113,14 @@ export const props: PageProps = {
       </div>
     </section>
 
-    <section id="henkilosto" class="bg-white py-10">
+    <section id="henkilosto" class="bg-surface-elevated py-10">
       <div class="mx-5 py-4 text-center lg:mx-20">
         <h2>Meidän yhteystiedot</h2>
         <p class="mx-auto max-w-2xl py-3">
           Kaikki toimijat voit tavoittaa osoitteesta
           <a
             href="mailto:tuo@opiskelijakunta.net"
-            class="text-tuo-blue hover:text-tuo-dark-blue font-semibold underline">
+            class="text-link hover:text-link-hover font-semibold underline">
             tuo@opiskelijakunta.net
           </a>
           . Tarkemmat yhteystiedot löydät painikkeiden kautta.
@@ -138,7 +134,7 @@ export const props: PageProps = {
     </section>
 
     <section id="palaute" class="mx-5 py-12 lg:mx-20">
-      <div class="border-tuo-yellow rounded-tuo shadow-tuo-md mx-auto max-w-3xl border-t-18 bg-white p-8">
+      <div class="tuo-panel mx-auto max-w-3xl p-8">
         <h2>Anna palautetta</h2>
         <form
           method="post"
@@ -146,7 +142,7 @@ export const props: PageProps = {
           class="mt-4 space-y-5">
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div>
-              <label for="contact_name" class="mb-1 block text-sm font-semibold text-neutral-700">
+              <label for="contact_name" class="text-ink-strong mb-1 block text-sm font-semibold">
                 Nimi (ei pakollinen)
               </label>
               <input
@@ -154,12 +150,12 @@ export const props: PageProps = {
                 type="text"
                 name="contact_name"
                 placeholder="Nimi (ei pakollinen)"
-                class="focus:border-tuo-blue focus:ring-tuo-blue/30 w-full rounded-md border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-neutral-700 focus:ring-2 focus:outline-none"
+                class="tuo-input"
               />
             </div>
 
             <div>
-              <label for="contact_email" class="mb-1 block text-sm font-semibold text-neutral-700">
+              <label for="contact_email" class="text-ink-strong mb-1 block text-sm font-semibold">
                 Sähköposti (ei pakollinen)
               </label>
               <input
@@ -167,13 +163,13 @@ export const props: PageProps = {
                 type="email"
                 name="contact_email"
                 placeholder="Sähköposti (ei pakollinen)"
-                class="focus:border-tuo-blue focus:ring-tuo-blue/30 w-full rounded-md border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-neutral-700 focus:ring-2 focus:outline-none"
+                class="tuo-input"
               />
             </div>
           </div>
 
           <div>
-            <label for="contact_phone" class="mb-1 block text-sm font-semibold text-neutral-700">
+            <label for="contact_phone" class="text-ink-strong mb-1 block text-sm font-semibold">
               Puhelin (ei pakollinen)
             </label>
             <input
@@ -181,12 +177,12 @@ export const props: PageProps = {
               type="tel"
               name="contact_phone"
               placeholder="Puhelin (ei pakollinen)"
-              class="focus:border-tuo-blue focus:ring-tuo-blue/30 w-full rounded-md border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-neutral-700 focus:ring-2 focus:outline-none"
+              class="tuo-input"
             />
           </div>
 
           <div>
-            <label for="contact_message" class="mb-1 block text-sm font-semibold text-neutral-700">
+            <label for="contact_message" class="text-ink-strong mb-1 block text-sm font-semibold">
               Vapaamuotoinen viesti (jätäthän yhteystietosi, jos haluat, että olemme sinuun
               yhteydessä)
             </label>
@@ -196,13 +192,11 @@ export const props: PageProps = {
               rows="5"
               required
               placeholder="Kirjoita viestisi tähän..."
-              class="focus:border-tuo-blue focus:ring-tuo-blue/30 w-full rounded-md border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-neutral-700 focus:ring-2 focus:outline-none">
+              class="tuo-input">
             </textarea>
           </div>
 
-          <button
-            type="submit"
-            class="bg-tuo-blue text-tuo-yellow hover:bg-tuo-dark-blue shadow-tuo-md cursor-pointer rounded-md px-8 py-2.5 font-bold transition-colors">
+          <button type="submit" class="tuo-btn">
             Lähetä
           </button>
         </form>

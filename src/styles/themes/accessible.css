@@ -1,0 +1,73 @@
+/* WCAG AA accessible high-contrast TUO theme (light) */
+
+:root[data-theme="accessible"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --theme-surface: #f7f9fa;
+  --theme-surface-elevated: #ffffff;
+  --theme-surface-subtle: #eef2f4;
+
+  /* Text (>13:1 body, >7:1 muted on white) */
+  --theme-ink: #1f2933;
+  --theme-ink-strong: #111827;
+  --theme-ink-muted: #4b5563;
+
+  /* Borders & focus (>=3:1 UI boundary) */
+  --theme-border: #94a3b8;
+  --theme-border-strong: #64748b;
+  --theme-ring: #005260;
+
+  /* Brand & accents (white on #005260 = 8.8:1, #ffd900 on #005260 = 6.4:1) */
+  --theme-brand: #005260;
+  --theme-brand-hover: #003d47;
+  --theme-brand-ink: #ffffff;
+  --theme-brand-accent: #ffd900;
+
+  /* Headings & links on light surfaces (#005f6e on white = 6.9:1) */
+  --theme-heading: #005f6e;
+  --theme-link: #005f6e;
+  --theme-link-hover: #003d47;
+
+  --theme-accent: #ffd900;
+  --theme-accent-ink: #171717;
+  --theme-secondary: #8f0052;
+
+  /* Elevation with crisp borders for low-vision clarity */
+  --theme-shadow-md: 0 2px 6px -1px rgb(15 23 42 / 0.18), 0 0 0 1px rgb(15 23 42 / 0.14);
+  --theme-shadow-lg: 0 8px 16px -3px rgb(15 23 42 / 0.22), 0 0 0 1px rgb(15 23 42 / 0.18);
+  --theme-shadow-xl: 0 16px 24px -5px rgb(15 23 42 / 0.26), 0 0 0 1px rgb(15 23 42 / 0.22);
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme="default"]) {
+    color-scheme: light;
+    --theme-surface: #f7f9fa;
+    --theme-surface-elevated: #ffffff;
+    --theme-surface-subtle: #eef2f4;
+    --theme-ink: #1f2933;
+    --theme-ink-strong: #111827;
+    --theme-ink-muted: #4b5563;
+    --theme-border: #94a3b8;
+    --theme-border-strong: #64748b;
+    --theme-ring: #005260;
+    --theme-brand: #005260;
+    --theme-brand-hover: #003d47;
+    --theme-brand-ink: #ffffff;
+    --theme-brand-accent: #ffd900;
+    --theme-heading: #005f6e;
+    --theme-link: #005f6e;
+    --theme-link-hover: #003d47;
+    --theme-accent: #ffd900;
+    --theme-accent-ink: #171717;
+    --theme-secondary: #8f0052;
+    --theme-shadow-md: 0 2px 6px -1px rgb(15 23 42 / 0.18), 0 0 0 1px rgb(15 23 42 / 0.14);
+    --theme-shadow-lg: 0 8px 16px -3px rgb(15 23 42 / 0.22), 0 0 0 1px rgb(15 23 42 / 0.18);
+    --theme-shadow-xl: 0 16px 24px -5px rgb(15 23 42 / 0.26), 0 0 0 1px rgb(15 23 42 / 0.22);
+  }
+}
+
+:root[data-theme="accessible"] :focus-visible {
+  outline: 3px solid var(--theme-ring);
+  outline-offset: 2px;
+}

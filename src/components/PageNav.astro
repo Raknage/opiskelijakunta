@@ -14,7 +14,7 @@ const props = Astro.props;
             href={"id" in anchor ? `/${props.path}/${anchor.id}` : anchor.url}
             target={"id" in anchor ? "_self" : "_blank"}
             aria-current="page"
-            class="hover:text-tuo-dark-blue uppercase">
+            class="hover:text-link-hover uppercase transition-colors">
             {anchor.label}
           </a>
         </li>
