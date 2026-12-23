@@ -12,16 +12,19 @@ const {
 } = Astro.props;
 ---
 
-<section class="relative overflow-clip pt-[15vh] pb-[10vh] text-white">
+<section class="text-brand-ink relative isolate overflow-clip pt-[22vh] pb-[4vh]">
   <Image
     src={img}
     alt=""
     loading="eager"
-    class="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
     inferSize
   />
-  <div class="bg-tuo-blue/50 px-1 py-2.5 backdrop-blur-xs backdrop-grayscale-100">
-    <h1 class="font-lato mx-auto text-center text-4xl font-extrabold uppercase sm:text-5xl lg:text-6xl">
+  <div
+    aria-hidden="true"
+    class="from-brand-hover/95 via-brand/65 to-brand/25 pointer-events-none absolute inset-0 -z-10 bg-linear-to-t backdrop-blur-xs"></div>
+  <div class="px-4 py-2.5">
+    <h1 class="font-lato mx-auto text-center text-4xl font-extrabold uppercase drop-shadow-sm sm:text-5xl lg:text-6xl">
       {title}
     </h1>
   </div>
