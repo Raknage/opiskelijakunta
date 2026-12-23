@@ -10,10 +10,13 @@ export function wpPostsLoader() {
       ctx.logger.info("Getting posts");
 
       const postData = await getPosts();
+      const fetchedIds = new Set(postData.map((post) => post.id));
 
-      // If env == dev ???
-      // ctx.store.clear();
-      // ctx.logger.info("DataStore cleared");
+      for (const existingId of ctx.store.keys()) {
+        if (!fetchedIds.has(existingId)) {
+          ctx.store.delete(existingId);
+        }
+      }
 
       for (const post of postData) {
         const id = post.id;

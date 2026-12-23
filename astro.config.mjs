@@ -10,7 +10,7 @@ import { defineConfig, fontProviders } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   // outDir: "./.cloudflare/output",
-  site: "https://tuo.toni0haila.workers.dev/",
+  site: "https://opiskelijakunta.raknage.workers.dev/",
   integrations: [mdx(), sitemap(), react()],
 
   fonts: [

@@ -13,10 +13,8 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"posts">;
 
 const post = Astro.props;
-// const { Content } = await render(post);
 ---
 
 <BlogPost {...post.data}>
-  <h1 set:html={post.data.title} />
-  <fragment set:html={post.data.content} />
+  <Fragment set:html={post.data.content} />
 </BlogPost>

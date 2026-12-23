@@ -16,7 +16,7 @@ const post = Astro.props;
     <Image
       class="w-full object-cover"
       src={post.data.featuredImage ? post.data.featuredImage?.node.guid : FallbackImage.src}
-      alt={post.data.featuredImage?.node.title}
+      alt={post.data.featuredImage?.node.title || post.data.title}
       loading="lazy"
       inferSize={true}
     />
@@ -24,7 +24,7 @@ const post = Astro.props;
       <h4 class="">{post.data.title}</h4>
       <FormattedDate date={post.data.date} />
       <div class="line-clamp-4" set:html={post.data.content} />
-      <a href={`/blog/${post.data.slug}`} class="text-tuo-yellow font-bold">
+      <a href={`/blogi/${post.data.slug}`} class="text-tuo-yellow font-bold">
         Lue lisää
       </a>
     </div>

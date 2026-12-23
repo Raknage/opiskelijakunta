@@ -1,0 +1,85 @@
+---
+import { getCollection } from "astro:content";
+
+import HeroPages from "@/components/HeroPages.astro";
+import BlogCard from "@/components/ui/BlogCard.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const BATCH_SIZE = 3;
+const initialPosts = posts.slice(0, BATCH_SIZE);
+const deferredBatches: (typeof posts)[] = [];
+
+for (let i = BATCH_SIZE; i < posts.length; i += BATCH_SIZE) {
+  deferredBatches.push(posts.slice(i, i + BATCH_SIZE));
+}
+---
+
+<Layout title="Uutiset ja blogit">
+  <main>
+    <HeroPages title="Uutiset ja blogit" />
+
+    <section class="mx-auto w-11/12 max-w-7xl py-10">
+      <div id="blog-grid" class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {initialPosts.map((post) => (
+          <BlogCard {...post} />
+        ))}
+      </div>
+
+      {deferredBatches.map((batch) => (
+        <template data-blog-batch>
+          {batch.map((post) => (
+            <BlogCard {...post} />
+          ))}
+        </template>
+      ))}
+
+      {deferredBatches.length > 0 && (
+        <div
+          id="blog-load-sentinel"
+          class="flex justify-center py-8 text-sm font-semibold text-neutral-500"
+          aria-live="polite">
+          <span>Ladataan lisää julkaisuja…</span>
+        </div>
+      )}
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const grid = document.getElementById("blog-grid");
+  const sentinel = document.getElementById("blog-load-sentinel");
+
+  if (grid && sentinel) {
+    const loadNextBatch = () => {
+      const nextTemplate = document.querySelector<HTMLTemplateElement>("template[data-blog-batch]");
+      if (!nextTemplate) {
+        observer.disconnect();
+        sentinel.remove();
+        return;
+      }
+
+      grid.appendChild(nextTemplate.content.cloneNode(true));
+      nextTemplate.remove();
+
+      if (!document.querySelector("template[data-blog-batch]")) {
+        observer.disconnect();
+        sentinel.remove();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadNextBatch();
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(sentinel);
+  }
+</script>

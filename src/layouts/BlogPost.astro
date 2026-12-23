@@ -2,46 +2,56 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
-import BaseHead from "../components/BaseHead.astro";
-import FormattedDate from "../components/FormattedDate.astro";
-import TUOFooter from "../components/TUOFooter.astro";
-import Header from "../components/TUOHeader.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
+import TUOButton from "@/components/ui/TUOButton.astro";
+import Layout from "@/layouts/Layout.astro";
 
 type Props = CollectionEntry<"posts">["data"];
-const updatedDate = "";
 
 const { title, date, featuredImage } = Astro.props;
 ---
 
-<html lang="fi">
-  <head>
-    <BaseHead title={title} description={title} />
-  </head>
+<Layout title={title}>
+  <main class="mx-auto w-11/12 max-w-4xl pt-28 pb-16">
+    <div class="mb-6">
+      <a
+        href="/blogi/"
+        class="text-tuo-blue hover:text-tuo-dark-blue inline-flex items-center gap-2 font-bold transition-colors">
+        ← Takaisin uutisiin ja blogeihin
+      </a>
+    </div>
 
-  <body class="selection:bg-tuo-dark-blue selection:text-tuo-yellow">
-    <Header />
-    <main class="">
-      <article class="grid place-content-center">
-        <div class="hero-image">
-          {featuredImage && (
-            <Image width={1020} height={510} src={featuredImage.node.guid} alt="" />
-          )}
+    <article class="rounded-tuo shadow-tuo-md bg-white p-6 md:p-10">
+      {featuredImage && (
+        <div class="mb-8 overflow-hidden rounded-lg">
+          <Image
+            class="h-auto w-full object-cover"
+            width={1020}
+            height={510}
+            src={featuredImage.node.guid}
+            alt={featuredImage.node.title || title}
+            loading="eager"
+          />
         </div>
-        <div class="prose max-w-255">
-          <div class="">
-            <FormattedDate date={date} />
-            {updatedDate && (
-              <div class="">
-                Last updated on <FormattedDate date={updatedDate} />
-              </div>
-            )}
-            <!-- <h1>{title}</h1>
-            <hr /> -->
-          </div>
-          <slot />
-        </div>
-      </article>
-    </main>
-    <TUOFooter />
-  </body>
-</html>
+      )}
+
+      <header class="mb-8 border-b border-neutral-200 pb-6">
+        <p class="text-sm font-bold text-neutral-500 uppercase">
+          <FormattedDate date={date} />
+        </p>
+        <h1
+          class="text-tuo-blue mt-2 text-3xl leading-tight font-black md:text-5xl"
+          set:html={title}
+        />
+      </header>
+
+      <div class="prose prose-neutral prose-headings:text-tuo-blue prose-a:text-tuo-dark-blue prose-img:rounded-tuo max-w-none">
+        <slot />
+      </div>
+    </article>
+
+    <div class="mt-8 flex justify-center">
+      <TUOButton link="/blogi/" text="Kaikki julkaisut" />
+    </div>
+  </main>
+</Layout>

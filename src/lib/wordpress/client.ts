@@ -33,7 +33,7 @@ export async function fetchQuery<T>(
   return data;
 }
 
-export async function getPosts(first: number = 5): Promise<WPPost[]> {
+export async function getPosts(first: number = 10): Promise<WPPost[]> {
   const data = await fetchQuery<WPFetchedPosts>(ALL_POSTS_QUERY, { first: first });
   return data.posts.nodes;
 }
