@@ -1,17 +1,128 @@
 ---
-import Blurb from "@/components/Blurb.astro";
-import Hero from "@/components/Hero.astro";
-import RecentBlogs from "@/components/RecentBlogs.astro";
-import Slider from "@/components/Slider.astro";
+import { Coffee, Heart, ShoppingCart, Star } from "@lucide/astro";
+import { Image } from "astro:assets";
 
-import Layout from "../layouts/Layout.astro";
+import Section from "@/components/layout/Section.astro";
+import Hero from "@/components/sections/Hero.astro";
+import RecentBlogs from "@/components/sections/RecentBlogs.astro";
+import Button from "@/components/ui/Button.astro";
+import Carousel from "@/components/ui/Carousel.astro";
+import IconBadge from "@/components/ui/IconBadge.astro";
+import Panel from "@/components/ui/Panel.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const partnerSlides = [
+  {
+    src: "https://opiskelijakunta.net/wp-content/uploads/2024/06/2_85.png",
+    alt: "Yhteistyökumppanit",
+    href: "/opiskelijakunta/#yhdistykset",
+    external: false,
+  },
+  {
+    src: "https://opiskelijakunta.net/wp-content/uploads/2023/08/tok-logo-min.jpg",
+    alt: "TOK",
+    href: "https://tok.fi/s-etukortti/opiskelijalle",
+    external: true,
+  },
+  {
+    src: "https://opiskelijakunta.net/wp-content/uploads/2026/03/TS-logo.jpg",
+    alt: "Turun Sanomat",
+    href: "https://asiakaspalvelu.ts.fi/tilaa/opiskelija/",
+    external: true,
+  },
+  {
+    src: "https://opiskelijakunta.net/wp-content/uploads/2023/05/Unica_TUOnettisivut600x600-min.jpg",
+    alt: "Unica",
+    href: "https://www.unica.fi/ravintolat/",
+    external: true,
+  },
+  {
+    src: "https://opiskelijakunta.net/wp-content/uploads/2024/01/2_33.png",
+    alt: "Panda Turva",
+    href: "https://pandaturva.fi/",
+    external: true,
+  },
+  {
+    src: "https://opiskelijakunta.net/wp-content/uploads/2023/02/Nimeton-suunn.malli-16-min.jpg",
+    alt: "Viking Line",
+    href: "https://www.vikingline.fi/",
+    external: true,
+  },
+];
 ---
 
 <Layout>
   <main class="bg-surface">
-    <Hero title="Luomassa parempaa opiskelijaelämää" />
-    <Blurb />
+    <Hero variant="home" title="Luomassa parempaa opiskelijaelämää" />
+
+    <Panel overlap class="tracking-wider">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+          <IconBadge class="mb-2">
+            <Heart size={44} />
+          </IconBadge>
+          <h5 class="text-lg font-black uppercase">Opiskelijakunta</h5>
+          <p>Yhdessä parempaa opiskelijaelämää</p>
+          <Button href="/opiskelijakunta" class="mt-2">Lue lisää</Button>
+        </div>
+
+        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+          <IconBadge class="mb-2">
+            <Star size={44} />
+          </IconBadge>
+          <h5 class="text-lg font-black uppercase">Liity jäseneksi</h5>
+          <p>Tule osaksi yhteisöämme!</p>
+          <Button href="/jasenyys" class="mt-2">Lue lisää</Button>
+        </div>
+
+        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+          <IconBadge class="mb-2">
+            <Coffee size={44} />
+          </IconBadge>
+          <h5 class="text-lg font-black uppercase">TUO lounge</h5>
+          <p>Yhteisömme kohtaamispaikka</p>
+          <Button href="/palvelut" class="mt-2">Lue lisää</Button>
+        </div>
+
+        <div class="grid grid-rows-[auto_auto_1fr_auto] place-items-center gap-3 px-8 py-6 text-center lg:py-8">
+          <IconBadge class="mb-2">
+            <ShoppingCart size={44} />
+          </IconBadge>
+          <h5 class="text-lg font-black uppercase">Verkkokauppa</h5>
+          <p>Osaksi yhteisöä kotisohvalta</p>
+          <Button
+            href="https://kide.app/community/b7ba5770-37be-47e6-bafa-d0dd10fc520e/products"
+            target="_blank"
+            class="mt-2">
+            Lue lisää
+          </Button>
+        </div>
+      </div>
+    </Panel>
+
     <RecentBlogs />
-    <Slider size={250} />
+
+    <Section surface="default" padding="md">
+      <Carousel variant="strip" buttons delay={3000}>
+        {partnerSlides.map((item) => (
+          <div>
+            <a
+              href={item.href}
+              target={item.external ? "_blank" : undefined}
+              rel={item.external ? "noopener noreferrer" : undefined}
+              class="bg-surface-elevated rounded-card shadow-tuo-md hover:shadow-tuo-lg block aspect-square overflow-hidden transition-all duration-200 hover:-translate-y-0.5">
+              <Image
+                height={250}
+                width={250}
+                decoding="async"
+                src={item.src}
+                alt={item.alt}
+                class="h-full w-full object-contain"
+              />
+            </a>
+          </div>
+        ))}
+      </Carousel>
+    </Section>
   </main>
 </Layout>

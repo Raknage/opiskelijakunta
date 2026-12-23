@@ -1,15 +1,13 @@
 ---
 import { Image } from "astro:assets";
 
-import Navigation from "@/components/ui/Navigation.astro";
-
-// logo z-21, nav z-10, navmenu z-20, backdrop z-10, header z-10
+import Navigation from "@/components/layout/Navigation.astro";
 ---
 
-<header class="bg-brand fixed z-10 flex w-full items-center justify-between text-base font-bold uppercase">
-  <a href="/" class="mr-7.5 flex items-center py-2">
+<header class="bg-brand sticky top-0 z-30 flex w-full items-center justify-between px-4 text-base font-bold uppercase shadow-sm">
+  <a href="/" class="mr-6 flex shrink-0 items-center py-2">
     <Image
-      class="z-21 w-75"
+      class="w-60 sm:w-72"
       inferSize
       fetchpriority="high"
       decoding="async"

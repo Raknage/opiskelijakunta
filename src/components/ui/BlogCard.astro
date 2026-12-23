@@ -3,32 +3,73 @@ import { Image } from "astro:assets";
 import { type CollectionEntry } from "astro:content";
 
 import FallbackImage from "@/assets/blog-placeholder-1.jpg";
+import FormattedDate from "@/components/ui/FormattedDate.astro";
 
-import FormattedDate from "../FormattedDate.astro";
+type Props = CollectionEntry<"posts"> & {
+  variant?: "card" | "overlay";
+  class?: string;
+};
 
-type Props = CollectionEntry<"posts">;
-
-const post = Astro.props;
+const { variant = "card", class: className = "", ...post } = Astro.props;
+const imageSrc = post.data.featuredImage ? post.data.featuredImage.node.guid : FallbackImage.src;
+const imageAlt = post.data.featuredImage?.node.title || post.data.title;
+const postHref = `/blogi/${post.data.slug}`;
 ---
 
-<div class="tuo-card shadow-tuo-lg hover:shadow-tuo-xl m-4 overflow-hidden duration-150 hover:-translate-y-0.5">
-  <div class="flex h-full flex-col">
+{variant === "overlay" ? (
+  <a
+    href={postHref}
+    class:list={[
+      "group tuo-card hover:shadow-tuo-lg relative block overflow-hidden duration-300 hover:-translate-y-0.5",
+      className,
+    ]}>
+    <div class="grid grid-cols-1 grid-rows-1">
+      <Image
+        class="col-start-1 row-start-1 mb-30 h-80 w-full object-cover"
+        src={imageSrc}
+        alt={imageAlt}
+        loading="lazy"
+        inferSize={true}
+      />
+
+      <div class="from-brand via-brand col-start-1 row-start-1 h-full w-full bg-linear-to-t to-transparent"></div>
+
+      <div class="z-10 col-start-1 row-start-1 flex flex-col justify-end gap-2 self-end p-6">
+        <h4 class="text-brand-accent text-xl leading-tight font-bold">{post.data.title}</h4>
+        <FormattedDate date={post.data.date} />
+        <div class="text-brand-ink/85 line-clamp-2 text-sm" set:html={post.data.content} />
+        <span class="text-brand-accent font-bold transition-transform group-hover:translate-x-1">
+          Lue lisää →
+        </span>
+      </div>
+    </div>
+  </a>
+) : (
+  <article
+    class:list={[
+      "tuo-card shadow-tuo-lg hover:shadow-tuo-xl flex h-full flex-col overflow-hidden duration-150 hover:-translate-y-0.5",
+      className,
+    ]}>
     <Image
-      class="w-full object-cover"
-      src={post.data.featuredImage ? post.data.featuredImage?.node.guid : FallbackImage.src}
-      alt={post.data.featuredImage?.node.title || post.data.title}
+      class="aspect-video w-full object-cover"
+      src={imageSrc}
+      alt={imageAlt}
       loading="lazy"
       inferSize={true}
     />
-    <div class="flex h-full flex-col justify-between gap-2 p-4">
-      <h4 class="text-brand-accent">{post.data.title}</h4>
-      <FormattedDate date={post.data.date} />
-      <div class="line-clamp-4" set:html={post.data.content} />
+    <div class="flex flex-1 flex-col justify-between gap-2 p-5">
+      <div class="space-y-2">
+        <h4 class="text-brand-accent">{post.data.title}</h4>
+        <p class="text-brand-ink/80 text-xs font-semibold">
+          <FormattedDate date={post.data.date} />
+        </p>
+        <div class="line-clamp-4 text-sm" set:html={post.data.content} />
+      </div>
       <a
-        href={`/blogi/${post.data.slug}`}
-        class="text-brand-accent font-bold underline-offset-2 hover:underline">
+        href={postHref}
+        class="text-brand-accent pt-2 font-bold underline-offset-2 hover:underline">
         Lue lisää
       </a>
     </div>
-  </div>
-</div>
+  </article>
+)}

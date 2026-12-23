@@ -1,8 +1,8 @@
 ---
-import BaseHead from "@/components/BaseHead.astro";
-import DesignReference from "@/components/DesignReference.astro";
-import TUOFooter from "@/components/TUOFooter.astro";
-import TUOHeader from "@/components/TUOHeader.astro";
+import BaseHead from "@/components/layout/BaseHead.astro";
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import DesignReference from "@/components/sections/DesignReference.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 
 const isDev = import.meta.env.DEV;
@@ -12,12 +12,14 @@ const { title = SITE_TITLE } = Astro.props;
 <!doctype html>
 <html lang="fi">
   <head>
-    <BaseHead title=`${title} | TUO` description={SITE_DESCRIPTION} />
+    <BaseHead title={`${title} | TUO`} description={SITE_DESCRIPTION} />
   </head>
-  <body class="flex h-screen flex-col content-center justify-between">
-    <TUOHeader />
-    <slot />
-    <TUOFooter />
+  <body class="flex min-h-screen flex-col justify-between">
+    <Header />
+    <div class="flex-1">
+      <slot />
+    </div>
+    <Footer />
     {isDev && <DesignReference />}
   </body>
 </html>

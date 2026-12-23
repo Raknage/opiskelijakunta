@@ -1,4 +1,4 @@
-/* Theme-agnostic design tokens: typography, radii, and animations */
+/* Theme-agnostic design tokens: typography and radii */
 
 @theme inline {
   /* Raw font families (kept while experimenting) */
@@ -18,17 +18,4 @@
   --radius-card: var(--radius-xl);
   --radius-tuo: var(--radius-card);
   --radius-pill: 9999px;
-
-  /* Animations */
-  --animate-infinite-scroll: infinite-scroll 60s linear infinite;
-
-  @keyframes infinite-scroll {
-    from {
-      transform: translateX(0%);
-    }
-
-    to {
-      transform: translateX(-100%);
-    }
-  }
 }

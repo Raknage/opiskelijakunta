@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 
-import HeroPages from "@/components/HeroPages.astro";
+import Section from "@/components/layout/Section.astro";
+import Hero from "@/components/sections/Hero.astro";
 import BlogCard from "@/components/ui/BlogCard.astro";
 import Layout from "@/layouts/Layout.astro";
 
@@ -20,9 +21,9 @@ for (let i = BATCH_SIZE; i < posts.length; i += BATCH_SIZE) {
 
 <Layout title="Uutiset ja blogit">
   <main>
-    <HeroPages title="Uutiset ja blogit" />
+    <Hero title="Uutiset ja blogit" />
 
-    <section class="mx-auto w-11/12 max-w-7xl py-10">
+    <Section>
       <div id="blog-grid" class="grid grid-cols-1 gap-6 md:grid-cols-3">
         {initialPosts.map((post) => (
           <BlogCard {...post} />
@@ -40,12 +41,12 @@ for (let i = BATCH_SIZE; i < posts.length; i += BATCH_SIZE) {
       {deferredBatches.length > 0 && (
         <div
           id="blog-load-sentinel"
-          class="flex justify-center py-8 text-sm font-semibold text-neutral-500"
+          class="text-ink-muted flex justify-center py-8 text-sm font-semibold"
           aria-live="polite">
           <span>Ladataan lisää julkaisuja…</span>
         </div>
       )}
-    </section>
+    </Section>
   </main>
 </Layout>
 

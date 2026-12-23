@@ -1,10 +1,13 @@
 ---
 import { Image } from "astro:assets";
 
-import Carousel from "@/components/Carousel.astro";
-import HeroPages from "@/components/HeroPages.astro";
-import PageNav from "@/components/PageNav.astro";
-import RecentBlogs from "@/components/RecentBlogs.astro";
+import PageNav from "@/components/layout/PageNav.astro";
+import Section from "@/components/layout/Section.astro";
+import SplitSection from "@/components/layout/SplitSection.astro";
+import Hero from "@/components/sections/Hero.astro";
+import RecentBlogs from "@/components/sections/RecentBlogs.astro";
+import Accordion from "@/components/ui/Accordion.astro";
+import Carousel from "@/components/ui/Carousel.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
@@ -22,51 +25,45 @@ export const props: PageProps = {
 ---
 
 <Layout title={props.title}>
-  <main class="">
-    <HeroPages title="Ajankohtaista" />
+  <main>
+    <Hero title="Ajankohtaista" />
     <PageNav {...props} />
 
-    <section>
-      <div class=""></div>
-      <div class=""></div>
-    </section>
+    <SplitSection reverse title="Edustajistovaalit" align="start">
+      <p>
+        Turun ammattikorkeakoulun opiskelijakunta - TUO järjestää edustajistovaalit keskiviikkona
+        5.11.2025. Varsinaisen vaalipäivän lisäksi järjestetään ennakkoäänestys sähköisenä
+        äänestyksenä. Ennakkoäänestyksen ajankohta on 27.10.2025 alkaen klo 00.00 ja päättyy
+        4.11.2025 klo 23:59.
+      </p>
+      <p>
+        Vaaleissa valitaan kaksikymmentäyksi (21) jäsentä ja enintään viisitoista (15) varajäsentä
+        opiskelijakunta TUOn edustajistoon. Varsinainen äänestyspäivä on keskiviikko 5.11.2025,
+        äänestyspisteet ovat Turun ammattikorkeakoululla EduCityn, Lemminkäisenkadun, Linnankadun
+        sekä Salon toimipisteissä. Varsinaisen vaalipäivän äänestysaika on klo 10-13.
+      </p>
+      <p>
+        Vaalikelpoisia ovat kaikki Turun ammattikorkeakoulun opiskelijakunta - TUOn jäsenmaksun
+        maksaneet jäsenet, joiden jäsenmaksu on maksettu sekä HAKA-tunnistautuminen on suoritettu
+        viimeistään 17.10.2025 klo 12.00 mennessä.
+      </p>
+      <p>
+        Äänestysoikeus on kaikilla Turun ammattikorkeakoulun opiskelijakunta - TUOn jäsenmaksun
+        maksaneilla. Jäsenmaksun tulee olla maksettuna 4.11.2025 klo 23.59 mennessä.
+      </p>
 
-    <section class="">
-      <section class="mx-5 flex flex-col items-center gap-8 py-4 lg:mx-20 lg:flex-row">
-        <div class="w-full *:py-3 lg:w-1/2">
-          <h2>Edustajistovaalit</h2>
-          <p>
-            Turun ammattikorkeakoulun opiskelijakunta - TUO järjestää edustajistovaalit
-            keskiviikkona 5.11.2025. Varsinaisen vaalipäivän lisäksi järjestetään ennakkoäänestys
-            sähköisenä äänestyksenä. Ennakkoäänestyksen ajankohta on 27.10.2025 alkaen klo 00.00 ja
-            päättyy 4.11.2025 klo 23:59.
-          </p>
-          <p>
-            Vaaleissa valitaan kaksikymmentäyksi (21) jäsentä ja enintään viisitoista (15)
-            varajäsentä opiskelijakunta TUOn edustajistoon. Varsinainen äänestyspäivä on keskiviikko
-            5.11.2025, äänestyspisteet ovat Turun ammattikorkeakoululla EduCityn, Lemminkäisenkadun,
-            Linnankadun sekä Salon toimipisteissä. Varsinaisen vaalipäivän äänestysaika on klo
-            10-13.
-          </p>
-          <p>
-            Vaalikelpoisia ovat kaikki Turun ammattikorkeakoulun opiskelijakunta - TUOn jäsenmaksun
-            maksaneet jäsenet, joiden jäsenmaksu on maksettu sekä HAKA-tunnistautuminen on
-            suoritettu viimeistään 17.10.2025 klo 12.00 mennessä.
-          </p>
-          <p>
-            Äänestysoikeus on kaikilla Turun ammattikorkeakoulun opiskelijakunta - TUOn jäsenmaksun
-            maksaneilla. Jäsenmaksun tulee olla maksettuna 4.11.2025 klo 23.59 mennessä.
-          </p>
-        </div>
-        <div class="grid w-full grid-cols-1 gap-4 object-cover lg:w-1/2">
-          <h5>Löydät ehdokkaat ja heidän vaalinumeronsa listoittain alta.</h5>
+      <div slot="media" class="space-y-4">
+        <h5>Löydät ehdokkaat ja heidän vaalinumeronsa listoittain alta.</h5>
+        <Accordion columns={1} contained={false}>
           <Collapsible title="Tradenomivaikuttajat">
             <p>Listalla on vaalirengas Tekniikan Taitajien kanssa.</p>
             <p>
               Listanvetäjä: Kitisak Paanmongkhon
               <br />
               sähköposti{" "}
-              <a href="mailto:kitisak.paanmongkhon@gmail.com" target="_blank" rel="noopener">
+              <a
+                href="mailto:kitisak.paanmongkhon@gmail.com"
+                class="text-brand-accent font-semibold underline">
                 kitisak.paanmongkhon@gmail.com
               </a>
             </p>
@@ -88,38 +85,41 @@ export const props: PageProps = {
               Listanvetäjä: Artturi Lunnas
               <br />
               sähköposti{" "}
-              <a href="mailto:a.lunnas93@gmail.com" target="_blank" rel="noopener">
+              <a
+                href="mailto:a.lunnas93@gmail.com"
+                class="text-brand-accent font-semibold underline">
                 a.lunnas93@gmail.com
               </a>
-              <p>
-                Ehdokkaat ja heidän vaalinumeronsa:
-                <br />
-                6. Sisu Jäntti
-                <br />
-                7. Juuso Käkönen
-                <br />
-                8. Sara Sandberg
-                <br />
-                9. Artturi Lunnas
-                <br />
-                10. Eetu Äikäs
-                <br />
-                11. Roope Autio
-                <br />
-                12. Iuri Gonçalves
-                <br />
-                13. Toni Saari
-              </p>
+            </p>
+            <p>
+              Ehdokkaat ja heidän vaalinumeronsa:
+              <br />
+              6. Sisu Jäntti
+              <br />
+              7. Juuso Käkönen
+              <br />
+              8. Sara Sandberg
+              <br />
+              9. Artturi Lunnas
+              <br />
+              10. Eetu Äikäs
+              <br />
+              11. Roope Autio
+              <br />
+              12. Iuri Gonçalves
+              <br />
+              13. Toni Saari
             </p>
           </Collapsible>
-
           <Collapsible title="Kohtuuden Ystävät">
             <p>Listalla on vaalirengas TUOn Tovereiden kanssa.</p>
             <p>
               Listanvetäjä: Petteri Alatalo
               <br />
               sähköposti{" "}
-              <a href="mailto:petteri.alatalo@edu.turkuamk.fi" target="_blank" rel="noopener">
+              <a
+                href="mailto:petteri.alatalo@edu.turkuamk.fi"
+                class="text-brand-accent font-semibold underline">
                 petteri.alatalo@edu.turkuamk.fi
               </a>
             </p>
@@ -149,7 +149,9 @@ export const props: PageProps = {
               Listanvetäjä: Olga Hellman
               <br />
               sähköposti{" "}
-              <a href="mailto:olga.hellman@edu.turkuamk.fi" target="_blank" rel="noopener">
+              <a
+                href="mailto:olga.hellman@edu.turkuamk.fi"
+                class="text-brand-accent font-semibold underline">
                 olga.hellman@edu.turkuamk.fi
               </a>
             </p>
@@ -194,48 +196,44 @@ export const props: PageProps = {
               40. Milla Mesiranta
             </p>
           </Collapsible>
-        </div>
-      </section>
-    </section>
+        </Accordion>
+      </div>
+    </SplitSection>
 
-    <section id="uutiset" class="text-center">
+    <Section id="uutiset" surface="default" padding="sm" containerClass="text-center">
       <h2>Uutiset ja blogit</h2>
       <p>Täältä löydät uusimpien uutisten lisäksi TUOn blogin sekä tapahtumakalenterin.</p>
-      <RecentBlogs />
-    </section>
+    </Section>
+    <RecentBlogs class="pt-0" />
 
-    <section id="kalenteri" class="">
-      <div class="mx-5 flex flex-col items-center gap-8 py-4 lg:mx-20 lg:flex-row">
-        <div class="*:py-2 lg:w-2/3">
-          <h2>Tapahtumakalenteri 2025</h2>
-          <p>Opiskelijakunta TUOn vuoden 2025 tapahtumat löydät alta:</p>
-          <Collapsible title="4.9.2025 | KNB & PNB 2025">
-            <p>
-              Keltanokkabileet eli KNB saapuu jälleen 4.9.2025! Tänä vuonna teemana on Selviytyjät!
-              Tapahtuma on suunnattu syksyllä aloittaville opiskelijoille, mutta mukaan voi tietysti
-              lähteä kuka vain aloittavanmielinen. Tule mukaan kokemaan aloitustapahtuman,
-              keltanokkavalan, rastikierroksen ja approjen yhdistelmä! Ilta saatetaan päätökseen
-              jatkoilla Fygasissa.
-            </p>
-            <p>
-              Keltanokkavalansa jo vannoneille on vaihtoehtona myös Punanenäbileet eli PNB! PNB:hen
-              sisältyy TUOppiapprokierros ja jatkot, halutessaan Punanenät voivat osallistua myös
-              Keltanokkien aloitustapahtumaan.
-            </p>
-            <p>Lipunmyynti tapahtuu Kide.appissa, sieltä löydät tarkemman tapahtumainfon!</p>
-          </Collapsible>
-        </div>
-        <div class="rounded-tuo shadow-tuo-md overflow-hidden lg:w-1/3">
-          <Carousel>
-            <Image
-              decoding="async"
-              src="https://opiskelijakunta.net/wp-content/uploads/2025/09/HAALARIMERKIT-4.jpg"
-              alt=""
-              inferSize={true}
-            />
-          </Carousel>
-        </div>
+    <SplitSection id="kalenteri" reverse mediaWidth="third" title="Tapahtumakalenteri 2025">
+      <p>Opiskelijakunta TUOn vuoden 2025 tapahtumat löydät alta:</p>
+      <Collapsible title="4.9.2025 | KNB & PNB 2025">
+        <p>
+          Keltanokkabileet eli KNB saapuu jälleen 4.9.2025! Tänä vuonna teemana on Selviytyjät!
+          Tapahtuma on suunnattu syksyllä aloittaville opiskelijoille, mutta mukaan voi tietysti
+          lähteä kuka vain aloittavanmielinen. Tule mukaan kokemaan aloitustapahtuman,
+          keltanokkavalan, rastikierroksen ja approjen yhdistelmä! Ilta saatetaan päätökseen
+          jatkoilla Fygasissa.
+        </p>
+        <p>
+          Keltanokkavalansa jo vannoneille on vaihtoehtona myös Punanenäbileet eli PNB! PNB:hen
+          sisältyy TUOppiapprokierros ja jatkot, halutessaan Punanenät voivat osallistua myös
+          Keltanokkien aloitustapahtumaan.
+        </p>
+        <p>Lipunmyynti tapahtuu Kide.appissa, sieltä löydät tarkemman tapahtumainfon!</p>
+      </Collapsible>
+
+      <div slot="media" class="rounded-card shadow-tuo-md overflow-hidden">
+        <Carousel>
+          <Image
+            decoding="async"
+            src="https://opiskelijakunta.net/wp-content/uploads/2025/09/HAALARIMERKIT-4.jpg"
+            alt="Haalarimerkit"
+            inferSize={true}
+          />
+        </Carousel>
       </div>
-    </section>
+    </SplitSection>
   </main>
 </Layout>

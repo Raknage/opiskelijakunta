@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+
+import Section from "@/components/layout/Section.astro";
+import BlogCard from "@/components/ui/BlogCard.astro";
+import Button from "@/components/ui/Button.astro";
+
+interface Props {
+  limit?: number;
+  showCta?: boolean;
+  ctaHref?: string;
+  ctaText?: string;
+  class?: string;
+}
+
+const {
+  limit = 3,
+  showCta = true,
+  ctaHref = "/blogi/",
+  ctaText = "Katso kaikki",
+  class: className = "",
+} = Astro.props;
+
+const posts = (await getCollection("posts"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, limit);
+---
+
+<Section surface="default" padding="md" class={className}>
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+    {posts.map((post) => (
+      <BlogCard {...post} />
+    ))}
+  </div>
+
+  {showCta && (
+    <div class="mt-8 flex justify-center">
+      <Button href={ctaHref}>{ctaText}</Button>
+    </div>
+  )}
+</Section>

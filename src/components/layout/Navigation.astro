@@ -1,0 +1,142 @@
+---
+import { ChevronDown, Menu, X } from "@lucide/astro";
+
+import ThemeToggle from "@/components/ui/ThemeToggle.astro";
+import { resolveSubmenuLink } from "@/lib/navigation";
+import { pageProps } from "@/schemas";
+
+const matches = import.meta.glob(["@/pages/*.astro", "!**/index.astro"], { eager: true });
+const allPages = Object.values(matches) as any[];
+const navItems = allPages
+  .map((page) => ({ ...pageProps.parse(page.props), url: page.url as string }))
+  .filter((page) => page.visible === true)
+  .sort((a, b) => a.navOrder - b.navOrder);
+---
+
+<nav aria-label="Päänavigaatio" class="hidden xl:flex">
+  <ul class="text-brand-ink flex items-center">
+    {navItems.map((page) => {
+      const hasSubmenu = page.submenu.length > 0;
+
+      return (
+        <li class="group relative flex items-center py-5 pr-5">
+          <a class="hover:text-brand-accent transition-colors" href={page.url}>
+            {page.title}
+          </a>
+
+          {hasSubmenu && (
+            <>
+              <ChevronDown
+                size={20}
+                class="text-brand-accent ml-1 transition-transform duration-200 group-hover:rotate-180"
+                aria-hidden="true"
+              />
+
+              <ul class="bg-brand border-accent shadow-tuo-lg pointer-events-none invisible absolute top-full left-0 z-30 min-w-52 rounded-b-sm border-t-2 py-2 opacity-0 transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                {page.submenu.map((subItem) => {
+                  const { href, external } = resolveSubmenuLink(page.url, subItem);
+                  return (
+                    <li>
+                      <a
+                        class="hover:text-brand-accent hover:bg-brand-hover/25 block px-4 py-2.5 text-sm transition-colors"
+                        href={href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}>
+                        {subItem.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+        </li>
+      );
+    })}
+
+    <li class="flex items-center pr-2">
+      <ThemeToggle variant="desktop" />
+    </li>
+  </ul>
+</nav>
+
+<!-- Mobile nav -->
+<input type="checkbox" id="mobile-menu-toggle" class="peer sr-only" />
+<label
+  for="mobile-menu-toggle"
+  class="text-brand-accent relative z-50 cursor-pointer p-1 peer-checked:hidden xl:hidden"
+  aria-label="Avaa valikko">
+  <Menu size={44} />
+</label>
+<label
+  for="mobile-menu-toggle"
+  class="text-brand-accent relative z-50 hidden cursor-pointer p-1 peer-checked:block xl:hidden"
+  aria-label="Sulje valikko">
+  <X size={44} />
+</label>
+
+<label
+  for="mobile-menu-toggle"
+  class="bg-brand-hover/50 fixed inset-0 z-40 hidden peer-checked:block xl:hidden"
+  aria-label="Sulje valikko"></label>
+
+<nav
+  aria-label="Mobiilinavigaatio"
+  class="bg-brand border-accent fixed top-0 right-0 z-45 h-dvh w-76 max-w-[85vw] translate-x-full overflow-y-auto border-l-2 pt-20 pb-8 transition-transform duration-300 ease-out peer-checked:translate-x-0 xl:hidden">
+  <ul class="text-brand-ink flex flex-col gap-2">
+    {navItems.map((page) => {
+      const hasSubmenu = page.submenu.length > 0;
+      const submenuId = `submenu-${page.navOrder}`;
+
+      return (
+        <li class="grid w-full px-3">
+          {hasSubmenu ? (
+            <>
+              <input type="checkbox" id={submenuId} class="peer sr-only" />
+
+              <div class="hover:bg-brand-hover/20 flex items-center justify-between rounded-sm px-3 py-2.5 peer-checked:[&_svg]:rotate-180">
+                <a class="hover:text-brand-accent grow font-medium" href={page.url}>
+                  {page.title}
+                </a>
+
+                <label
+                  for={submenuId}
+                  class="text-brand-accent cursor-pointer p-1"
+                  aria-label={`Avaa ${page.title} alavalikko`}>
+                  <ChevronDown size={20} class="transition-transform duration-300" />
+                </label>
+              </div>
+
+              <ul class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out peer-checked:max-h-96">
+                {page.submenu.map((subItem) => {
+                  const { href, external } = resolveSubmenuLink(page.url, subItem);
+                  return (
+                    <li>
+                      <a
+                        class="hover:text-brand-accent text-brand-ink/85 block px-6 py-2 text-sm"
+                        href={href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}>
+                        {subItem.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          ) : (
+            <a
+              class="hover:text-brand-accent hover:bg-brand-hover/20 block rounded-sm px-3 py-2.5 font-medium"
+              href={page.url}>
+              {page.title}
+            </a>
+          )}
+        </li>
+      );
+    })}
+
+    <li class="border-accent/40 mt-2 border-t px-6 pt-4">
+      <ThemeToggle variant="mobile" />
+    </li>
+  </ul>
+</nav>

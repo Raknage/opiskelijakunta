@@ -1,0 +1,31 @@
+---
+import { resolveSubmenuLink } from "@/lib/navigation";
+import type { PageProps } from "@/schemas";
+
+type Props = Pick<PageProps, "path" | "submenu"> & {
+  class?: string;
+};
+
+const { path, submenu = [], class: className = "" } = Astro.props;
+---
+
+{submenu.length > 0 && (
+  <nav aria-label="Sivun sisällys" class:list={["bg-surface hidden px-4 py-3 lg:block", className]}>
+    <ul class="flex flex-wrap justify-center gap-7">
+      {submenu.map((anchor) => {
+        const { href, external } = resolveSubmenuLink(path, anchor);
+        return (
+          <li>
+            <a
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              class="text-ink-strong hover:text-link-hover text-sm font-bold uppercase transition-colors">
+              {anchor.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+)}

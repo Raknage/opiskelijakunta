@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  name: string;
+  image: string;
+  subtitle?: string | undefined;
+  description?: string | undefined;
+  email?: string | undefined;
+  phone?: string | number | undefined;
+  href?: string | undefined;
+  imageClass?: string;
+  class?: string;
+}
+
+const {
+  name,
+  image,
+  subtitle,
+  description,
+  email,
+  phone,
+  href,
+  imageClass = "",
+  class: className = "",
+} = Astro.props;
+---
+
+<div class:list={["flex w-64 flex-col items-center text-center sm:w-72", className]}>
+  {href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group flex flex-col items-center text-center">
+      <Image
+        loading="lazy"
+        decoding="async"
+        src={image}
+        alt={name}
+        class:list={[
+          "shadow-tuo-md mb-4 rounded-full transition-transform duration-200 group-hover:scale-103",
+          imageClass,
+        ]}
+        inferSize
+      />
+      <h5 class="group-hover:text-link-hover uppercase transition-colors">{name}</h5>
+    </a>
+  ) : (
+    <>
+      <Image
+        loading="lazy"
+        decoding="async"
+        src={image}
+        alt={name}
+        class:list={["shadow-tuo-md mb-4 rounded-full", imageClass]}
+        inferSize
+      />
+      <h5 class="uppercase">{name}</h5>
+    </>
+  )}
+
+  {subtitle && <h6 class="uppercase">{subtitle}</h6>}
+  {description && <p class="text-sm">{description}</p>}
+
+  {(email || phone) && (
+    <p class="mt-1 text-sm">
+      {email && (
+        <a
+          class="text-link hover:text-link-hover underline-offset-2 hover:underline"
+          href={`mailto:${email}`}>
+          {email}
+        </a>
+      )}
+      {email && phone && <br />}
+      {phone && <span>{phone}</span>}
+    </p>
+  )}
+
+  <slot />
+</div>

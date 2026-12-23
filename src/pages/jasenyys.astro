@@ -2,11 +2,14 @@
 import { CircleCheckBig } from "@lucide/astro";
 import { Image } from "astro:assets";
 
-import Carousel from "@/components/Carousel.astro";
-import HeroPages from "@/components/HeroPages.astro";
-import HeroSection from "@/components/HeroSection.astro";
-import PageNav from "@/components/PageNav.astro";
+import PageNav from "@/components/layout/PageNav.astro";
+import SplitSection from "@/components/layout/SplitSection.astro";
+import Hero from "@/components/sections/Hero.astro";
+import StatPanel from "@/components/sections/StatPanel.astro";
+import Accordion from "@/components/ui/Accordion.astro";
+import Carousel from "@/components/ui/Carousel.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
+import IconBadge from "@/components/ui/IconBadge.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
 
@@ -21,15 +24,30 @@ export const props: PageProps = {
     { label: "Jäsenyyden ehdot", id: "#ehdot" },
   ],
 };
+
+const stats = [
+  { value: "1600+", label: "Jäseniä" },
+  { value: "10", label: "Omia tapahtumia" },
+  { value: "1000+", label: "Etuja" },
+  { value: "25+", label: "Muita alennettuja tapahtumia" },
+];
+
+const benefitPoints = [
+  "Jäsenenä saat käyttöösi digitaalisen jäsenkortin heti Kide.appin lompakkoon kohtaan Jäsenyydet. Täältä näet myös jäsenyytesi voimassaoloajan helposti.",
+  "Jäsenkortin voit päivittää viralliseksi opiskelijakortiksi Kide.appin lompakon kautta. Tämä virallinen opiskelijakortti oikeuttaa julkisen liikenteen alennuksiin (VR, Matkahuolto, Föli), Kelan ateriatukeen (päätoimiset opiskelijat) sekä TUOn alueellisiin etuihin Turussa ja Salossa ja useisiin valtakunnallisiin alennuksiin.",
+  "Saat merkittäviä alennuksia kaikista TUOn tapahtumista ja voit ostaa TUO Loungen tuotteita edullisempaan jäsenhintaan. Lisäksi olet oikeutettu vaihtuviin, vain jäsenillemme tarkoitettuihin etuihin.",
+  "TUO auttaa ja tukee läpi opintojesi – opiskelijakunta voi auttaa, jos esimerkiksi kohtaat korkeakouluyhteisössä kiusaamista tai häirintää tai jos kurssiarvosanasi ovat myöhässä. TUOn jäsenenä varmistat, että saat apua silloin, kun sitä tarvitset.",
+  "TUOn jäsentiedotteesta saat ensimmäisenä tiedon tulevista tapahtumista ja opiskelijaelämään liittyvistä uutisista.",
+  "Jäsenenä voit vaikuttaa opiskelijakunnan, Turun AMK:n ja Turun alueen asioihin. Saat äänioikeuden TUOn edustajistovaaleissa ja voit asettua itse ehdolle. 21-paikkainen edustajisto on TUOn ylintä päätösvaltaa käyttävä elin.",
+];
 ---
 
 <Layout title={props.title}>
   <main>
-    <HeroPages title="Jäsenyys" />
-
+    <Hero title="Jäsenyys" />
     <PageNav {...props} />
 
-    <HeroSection
+    <SplitSection
       reverse
       title="Luomassa parempaa opiskelijayhteisöä!"
       img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-3-min.jpg"
@@ -53,33 +71,11 @@ export const props: PageProps = {
         tulevaisuuden luomista.
       </p>
       <h4 class="pb-2.5 text-lg font-black uppercase">Liity jäseneksi tästä</h4>
-    </HeroSection>
+    </SplitSection>
 
-    <section class="border-tuo-yellow rounded-tuo shadow-tuo-md isolate m-auto my-8 w-fit max-w-9/10 border-t-18 bg-white tracking-wider">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4">
-        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
-          <p class="text-tuo-blue text-[70px]">1600+</p>
-          <h3 class="font-bold uppercase">Jäseniä</h3>
-        </div>
+    <StatPanel items={stats} />
 
-        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
-          <p class="text-tuo-blue text-[70px]">10</p>
-          <h3 class="font-bold uppercase">Omia tapahtumia</h3>
-        </div>
-
-        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
-          <p class="text-tuo-blue text-[70px]">1000+</p>
-          <h3 class="font-bold uppercase">Etuja</h3>
-        </div>
-
-        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
-          <p class="text-tuo-blue text-[70px]">25+</p>
-          <h3 class="font-bold uppercase">Muita alennettuja tapahtumia</h3>
-        </div>
-      </div>
-    </section>
-
-    <HeroSection
+    <SplitSection
       title="Jäsenedut"
       img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-6-min.jpg"
       id="edut">
@@ -106,15 +102,15 @@ export const props: PageProps = {
         <a
           href="https://kide.app/fi/memberships/32252127-03f1-4d1e-abdf-9755cdd5e849"
           target="_blank"
-          rel="noopener"
-          class="text-tuo-yellow">
+          rel="noopener noreferrer"
+          class="text-link hover:text-link-hover font-semibold underline">
           tästä
         </a>
         !
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <section class="mx-10 grid grid-cols-1 grid-rows-1 gap-4 py-10 md:grid-cols-2 lg:mx-20">
+    <Accordion columns={2}>
       <Collapsible title="Tapahtumat">
         <p>
           Opiskelijakunta järjestää vuosittain useita tapahtumia, kuten legendaariset
@@ -142,72 +138,45 @@ export const props: PageProps = {
           liittyvien haasteiden ratkaisemiseksi.
         </p>
       </Collapsible>
-    </section>
+    </Accordion>
 
-    <section class="">
-      <div class="mx-5 flex flex-col items-center gap-8 py-4 lg:mx-20 lg:flex-row">
-        <div class="flex lg:w-2/3">
-          <div class="bg-tuo-blue text-tuo-yellow rounded-full">
-            <CircleCheckBig size={45} />
-          </div>
-          <div class="*:py-2">
-            <p>
-              Jäsenenä saat käyttöösi digitaalisen jäsenkortin heti Kide.appin lompakkoon kohtaan
-              Jäsenyydet. Täältä näet myös jäsenyytesi voimassaoloajan helposti.
-            </p>
-            <p>
-              Jäsenkortin voit päivittää viralliseksi opiskelijakortiksi Kide.appin lompakon kautta.
-              Tämä virallinen opiskelijakortti oikeuttaa julkisen liikenteen alennuksiin (VR,
-              Matkahuolto, Föli), Kelan ateriatukeen (päätoimiset opiskelijat) sekä TUOn
-              alueellisiin etuihin Turussa ja Salossa ja useisiin valtakunnallisiin alennuksiin.
-            </p>
-            <p>
-              Saat merkittäviä alennuksia kaikista TUOn tapahtumista ja voit ostaa TUO Loungen
-              tuotteita edullisempaan jäsenhintaan. Lisäksi olet oikeutettu vaihtuviin, vain
-              jäsenillemme tarkoitettuihin etuihin.
-            </p>
-            <p>
-              TUO auttaa ja tukee läpi opintojesi – opiskelijakunta voi auttaa, jos esimerkiksi
-              kohtaat korkeakouluyhteisössä kiusaamista tai häirintää tai jos kurssiarvosanasi ovat
-              myöhässä. TUOn jäsenenä varmistat, että saat apua silloin, kun sitä tarvitset.
-            </p>
-            <p>
-              TUOn jäsentiedotteesta saat ensimmäisenä tiedon tulevista tapahtumista ja
-              opiskelijaelämään liittyvistä uutisista.
-            </p>
-            <p>
-              Jäsenenä voit vaikuttaa opiskelijakunnan, Turun AMK:n ja Turun alueen asioihin. Saat
-              äänioikeuden TUOn edustajistovaaleissa ja voit asettua itse ehdolle. 21-paikkainen
-              edustajisto on TUOn ylintä päätösvaltaa käyttävä elin.
-            </p>
-          </div>
-        </div>
-        <div class="rounded-tuo shadow-tuo-md overflow-hidden lg:w-1/3">
-          <Carousel>
-            <Image
-              decoding="async"
-              src="https://opiskelijakunta.net/wp-content/uploads/2026/03/TS-logo.jpg"
-              alt=""
-              inferSize
-            />
-            <Image
-              decoding="async"
-              src="https://opiskelijakunta.net/wp-content/uploads/2024/01/2_33.png"
-              alt=""
-              inferSize
-            />
-            <Image
-              decoding="async"
-              src="https://opiskelijakunta.net/wp-content/uploads/2023/02/Nimeton-suunn.malli-16-min.jpg"
-              alt=""
-              inferSize
-            />
-          </Carousel>
-        </div>
+    <SplitSection reverse mediaWidth="third" surface="default">
+      <ul class="space-y-4">
+        {benefitPoints.map((point) => (
+          <li class="flex items-start gap-3">
+            <IconBadge size="sm" class="mt-0.5">
+              <CircleCheckBig size={20} />
+            </IconBadge>
+            <p>{point}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div slot="media" class="rounded-card shadow-tuo-md overflow-hidden">
+        <Carousel>
+          <Image
+            decoding="async"
+            src="https://opiskelijakunta.net/wp-content/uploads/2026/03/TS-logo.jpg"
+            alt="Turun Sanomat"
+            inferSize
+          />
+          <Image
+            decoding="async"
+            src="https://opiskelijakunta.net/wp-content/uploads/2024/01/2_33.png"
+            alt="Panda Turva"
+            inferSize
+          />
+          <Image
+            decoding="async"
+            src="https://opiskelijakunta.net/wp-content/uploads/2023/02/Nimeton-suunn.malli-16-min.jpg"
+            alt="Viking Line"
+            inferSize
+          />
+        </Carousel>
       </div>
-    </section>
+    </SplitSection>
 
-    <HeroSection
+    <SplitSection
       title="Jäsenyyden ehdot"
       img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min.jpg"
       id="ehdot">
@@ -218,7 +187,8 @@ export const props: PageProps = {
           <a
             href="https://drive.google.com/drive/folders/1SEF2-BdoH69qyV8FtQBjdjrWZJWuvBKM?usp=sharing"
             target="_blank"
-            rel="noopener">
+            rel="noopener noreferrer"
+            class="text-link hover:text-link-hover font-semibold underline">
             materiaalipankista
           </a>
           .
@@ -233,13 +203,13 @@ export const props: PageProps = {
         (ns. vihreä opiskelijakortti) sekä erillisellä opinto-oikeudella opiskelevat opiskelijat
         (ns. vihreä opiskelijakortti).
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <div class="mx-10 grid grid-cols-1 grid-rows-1 gap-4 py-10 md:grid-cols-2 lg:mx-20">
+    <Accordion columns={2}>
       <Collapsible title="HAKA-tunnistautuminen" group="ehdot">
         <p>
           Jäsenet hyväksytään opiskelijakunnan hallituksen toimesta ehdollisesti jäseniksi siihen
-          saakka kunnes opiskelija on tehnyt HAKA-tunnistautumisen.&nbsp;
+          saakka kunnes opiskelija on tehnyt HAKA-tunnistautumisen.
         </p>
         <p>
           Opiskelijakuntaan voivat kuulua varsinaisina jäseninä ammattikorkeakoulun tutkintoon
@@ -259,9 +229,8 @@ export const props: PageProps = {
           saakka. Joulukuun toisena päivänä kaikki ei HAKA-tunnistautumista tehneet jäsenet
           poistetaan rekisteristä ja rahoja ei palauteta.
         </p>
-        <p>&nbsp;</p>
         <p>
-          Keväisin:&nbsp;
+          Keväisin:
           <br />
           HAKA-tunnistautumisen takarajan päivä ilmoitetaan opiskelijakunnan sosiaalisessa mediassa
           ja kotisivuilla kolmesti ennen määräaikaa kerran kuukaudessa. Ensimmäinen ilmoitus tehdään
@@ -285,7 +254,7 @@ export const props: PageProps = {
         <p>
           Jäsenmaksupalautus lasketaan kunkin vuoden jäsenmaksujen ja muiden kulujen mukaisesti.
           Syksystä 2023 pienin palautettava jäsenmaksu tulee vastaamaan suurinta mahdollista
-          jäsenmaksun määrää (90€).&nbsp;
+          jäsenmaksun määrää (90€).
         </p>
         <p>
           Opiskelijakunnna jäsenyydestä eroamisesta sekä jäsenmaksun palautuksesta on säädetty Turun
@@ -293,6 +262,6 @@ export const props: PageProps = {
           nettisivujen materiaalipankista.
         </p>
       </Collapsible>
-    </div>
+    </Accordion>
   </main>
 </Layout>

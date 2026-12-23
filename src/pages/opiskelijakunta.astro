@@ -1,11 +1,11 @@
 ---
 import { getEntry } from "astro:content";
 
-import HeroPages from "@/components/HeroPages.astro";
-import HeroSection from "@/components/HeroSection.astro";
-import PageNav from "@/components/PageNav.astro";
-import PartnerGallery from "@/components/PartnerGallery.astro";
-import PersonGallery from "@/components/PersonGallery.astro";
+import PageNav from "@/components/layout/PageNav.astro";
+import SplitSection from "@/components/layout/SplitSection.astro";
+import Gallery from "@/components/sections/Gallery.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Accordion from "@/components/ui/Accordion.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
@@ -50,13 +50,13 @@ export const props: PageProps = {
 
 <Layout title={props.title}>
   <main>
-    <HeroPages
+    <Hero
       title="Opiskelijakunta"
       img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-9-min.jpg"
     />
     <PageNav {...props} />
 
-    <HeroSection
+    <SplitSection
       reverse
       id="meista"
       title="Tietoa opiskelijakunnasta"
@@ -72,9 +72,9 @@ export const props: PageProps = {
         valtakunnallisesti. Saat esimerkiksi alennuksia tapahtumalipuista ja yhteistyöyritysten
         palveluista sekä henkilökohtaista apua ja tukea opiskelijaelämän ongelmatilanteissa.
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <section class="mx-10 grid grid-cols-1 grid-rows-1 gap-4 py-10 md:grid-cols-3 lg:mx-20">
+    <Accordion columns={3}>
       <Collapsible title="Strategia" group="saannot">
         <p>
           Opiskelijakunnan strategia ohjaa toimintaa useammalle vuodelle. Strategia ohjaa kaikkea
@@ -84,9 +84,9 @@ export const props: PageProps = {
           Opiskelijakunnan strategian löydät{" "}
           <a
             href="https://drive.google.com/file/d/1kaxYQDjE1ld2hR7-TN2nRncl9Wd2h6R2/view?usp=sharing"
-            class="text-tuo-yellow"
+            class="text-brand-accent font-semibold underline"
             target="_blank"
-            rel="noopener">
+            rel="noopener noreferrer">
             täältä
           </a>
         </p>
@@ -100,9 +100,9 @@ export const props: PageProps = {
           Opiskelijakunnan säännöt löydät{" "}
           <a
             href="https://drive.google.com/file/d/1LN4-HF7AEFq2PsKbzaFPqrK_C8ygZ3cR/view?usp=sharing"
-            class="text-tuo-yellow"
+            class="text-brand-accent font-semibold underline"
             target="_blank"
-            rel="noopener">
+            rel="noopener noreferrer">
             täältä
           </a>
           !
@@ -117,17 +117,17 @@ export const props: PageProps = {
           Opiskelijakunnan johto- ja hallintosäännön löydät{" "}
           <a
             href="https://drive.google.com/file/d/1-nnWPP8BSFVG6sETnKlSJv5HpavTYRcA/view?usp=sharing"
-            class="text-tuo-yellow"
+            class="text-brand-accent font-semibold underline"
             target="_blank"
-            rel="noopener">
+            rel="noopener noreferrer">
             täältä
           </a>
           !
         </p>
       </Collapsible>
-    </section>
+    </Accordion>
 
-    <HeroSection
+    <SplitSection
       title="Hallitus"
       id="hallitus"
       img="https://opiskelijakunta.net/wp-content/uploads/2026/01/FIN-InfoTUOkio-2026-kevat-3.png">
@@ -143,11 +143,11 @@ export const props: PageProps = {
         Hallituksen jäsenet ovat täällä koko yhteisöä varten. Voit aina ottaa yhteyttä meihin tai
         ottaa käytävällä hihasta kiinni. Olemme täällä juuri sinua varten.
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <PersonGallery people={hallitus.data} />
+    <Gallery people={hallitus.data} />
 
-    <HeroSection
+    <SplitSection
       title="Henkilökunta"
       id="henkilokunta"
       img="https://opiskelijakunta.net/wp-content/uploads/2024/06/Nimeton-malli-16.png">
@@ -163,11 +163,11 @@ export const props: PageProps = {
         haluat jutella. Olemme täällä kaikkien yhteisön jäsenten tukena sekä apuna tilanteessa kuin
         tilanteessa.
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <PersonGallery people={henkilokunta.data} />
+    <Gallery people={henkilokunta.data} />
 
-    <HeroSection title="Edustajisto" id="edustajisto">
+    <SplitSection reverse title="Edustajisto" id="edustajisto">
       <p>
         Opiskelijakunta TUOta johtaa 21-jäseninen edustajisto, joka kokoontuu vähintään kolme kertaa
         vuodessa. Edustajisto valitaan vaalilla syksyisin ja sen toimikausi on kalenterivuosi.
@@ -189,13 +189,12 @@ export const props: PageProps = {
         Opiskelijakunnan ohjesääntöjen mukaan edustajiston puheenjohtaja on opiskelijakunnan
         puheenjohtaja. Edustajiston sihteerinä toimii opiskelijakunnan toiminnanjohtaja.
       </p>
-    </HeroSection>
-    <PersonGallery people={edustajisto.data} />
 
-    <section class="mx-10 grid grid-cols-1 grid-rows-1 gap-4 py-10 md:grid-cols-3 lg:mx-20">
+      <Gallery slot="media" people={edustajisto.data} contained={false} />
+    </SplitSection>
+
+    <Accordion columns={3}>
       <Collapsible title="Tekniikan Taitajat">
-        <h5></h5>
-
         <p>Varsinaiset jäsenet:</p>
         <p>
           Oona Kaarmela
@@ -259,9 +258,9 @@ export const props: PageProps = {
           Veikko Peräkorpi
         </p>
       </Collapsible>
-    </section>
+    </Accordion>
 
-    <HeroSection
+    <SplitSection
       reverse
       title="Kumppaniyhdistykset"
       id="yhdistykset"
@@ -282,8 +281,8 @@ export const props: PageProps = {
         on jäseninä Turun ammattikorkeakoulun opiskelijoita. Lisää voit lukea materiaalipankin
         kumppaniyhdistysohjesäännöstä.
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <PartnerGallery partners={kumppaniyhdistykset.data} />
+    <Gallery partners={kumppaniyhdistykset.data} />
   </main>
 </Layout>

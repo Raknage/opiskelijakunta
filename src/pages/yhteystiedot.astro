@@ -1,8 +1,10 @@
 ---
-import HeroPages from "@/components/HeroPages.astro";
-import HeroSection from "@/components/HeroSection.astro";
-import PageNav from "@/components/PageNav.astro";
-import TUOButton from "@/components/ui/TUOButton.astro";
+import PageNav from "@/components/layout/PageNav.astro";
+import Section from "@/components/layout/Section.astro";
+import SplitSection from "@/components/layout/SplitSection.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Button from "@/components/ui/Button.astro";
+import Panel from "@/components/ui/Panel.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
 
@@ -23,10 +25,10 @@ export const props: PageProps = {
 
 <Layout title={props.title}>
   <main>
-    <HeroPages title="Yhteystiedot" />
+    <Hero title="Yhteystiedot" />
     <PageNav {...props} />
 
-    <HeroSection
+    <SplitSection
       id="lounge"
       title="TUO Lounge"
       img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-3-min.jpg"
@@ -51,27 +53,28 @@ export const props: PageProps = {
         Pe klo 10-15
       </p>
       <p>
-        Julkaisemme joka viikko tarkat aukioloajat erikseen
+        Julkaisemme joka viikko tarkat aukioloajat erikseen{" "}
         <a
           href="https://www.instagram.com/opiskelijakunta_tuo/?hl=fi"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           class="text-link hover:text-link-hover font-semibold underline">
           Instagramissamme
         </a>
         !
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <section class="mx-5 py-10 lg:mx-20">
+    <Section surface="default">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-        <div id="toimisto" class="tuo-panel p-8">
+        <Panel id="toimisto" padding="md">
           <h2>Toimisto</h2>
           <div class="space-y-4">
             <p>
               Turun ammattikorkeakoulun opiskelijakunta - TUO
               <br />
-              Joukahaisenkatu 7<br />
+              Joukahaisenkatu 7
+              <br />
               20520 Turku
             </p>
             <p>
@@ -81,7 +84,7 @@ export const props: PageProps = {
             </p>
             <p>
               <strong>
-                S-posti:
+                S-posti:{" "}
                 <a
                   href="mailto:tuo@opiskelijakunta.net"
                   class="text-link hover:text-link-hover underline">
@@ -92,9 +95,9 @@ export const props: PageProps = {
               <em>Vastaamme sähköposteihin arkisin vuorokauden kuluessa.</em>
             </p>
           </div>
-        </div>
+        </Panel>
 
-        <div id="laskutus" class="tuo-panel p-8">
+        <Panel id="laskutus" padding="md">
           <h2>Laskutusosoite</h2>
           <div class="space-y-4">
             <p>
@@ -109,32 +112,30 @@ export const props: PageProps = {
             </p>
             <p>Opiskelijakunta ottaa laskuja vastaan ainoastaan verkkolaskutuksen kautta.</p>
           </div>
-        </div>
+        </Panel>
       </div>
-    </section>
+    </Section>
 
-    <section id="henkilosto" class="bg-surface-elevated py-10">
-      <div class="mx-5 py-4 text-center lg:mx-20">
-        <h2>Meidän yhteystiedot</h2>
-        <p class="mx-auto max-w-2xl py-3">
-          Kaikki toimijat voit tavoittaa osoitteesta
-          <a
-            href="mailto:tuo@opiskelijakunta.net"
-            class="text-link hover:text-link-hover font-semibold underline">
-            tuo@opiskelijakunta.net
-          </a>
-          . Tarkemmat yhteystiedot löydät painikkeiden kautta.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4 pt-2">
-          <TUOButton link="/opiskelijakunta/#hallitus" text="Hallitus" />
-          <TUOButton link="/opiskelijakunta/#henkilokunta" text="Henkilöstö" />
-          <TUOButton link="/opiskelijakunta/#edustajisto" text="Edustajisto" />
-        </div>
+    <Section id="henkilosto" surface="elevated" containerClass="text-center space-y-4">
+      <h2>Meidän yhteystiedot</h2>
+      <p class="mx-auto max-w-2xl">
+        Kaikki toimijat voit tavoittaa osoitteesta{" "}
+        <a
+          href="mailto:tuo@opiskelijakunta.net"
+          class="text-link hover:text-link-hover font-semibold underline">
+          tuo@opiskelijakunta.net
+        </a>
+        . Tarkemmat yhteystiedot löydät painikkeiden kautta.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <Button href="/opiskelijakunta/#hallitus">Hallitus</Button>
+        <Button href="/opiskelijakunta/#henkilokunta">Henkilöstö</Button>
+        <Button href="/opiskelijakunta/#edustajisto">Edustajisto</Button>
       </div>
-    </section>
+    </Section>
 
-    <section id="palaute" class="mx-5 py-12 lg:mx-20">
-      <div class="tuo-panel mx-auto max-w-3xl p-8">
+    <Section id="palaute" surface="default" padding="lg">
+      <Panel padding="md" class="mx-auto max-w-3xl">
         <h2>Anna palautetta</h2>
         <form
           method="post"
@@ -192,15 +193,12 @@ export const props: PageProps = {
               rows="5"
               required
               placeholder="Kirjoita viestisi tähän..."
-              class="tuo-input">
-            </textarea>
+              class="tuo-input"></textarea>
           </div>
 
-          <button type="submit" class="tuo-btn">
-            Lähetä
-          </button>
+          <Button type="submit">Lähetä</Button>
         </form>
-      </div>
-    </section>
+      </Panel>
+    </Section>
   </main>
 </Layout>

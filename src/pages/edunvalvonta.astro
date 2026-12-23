@@ -1,11 +1,12 @@
 ---
 import { getEntry } from "astro:content";
 
-import Accordion from "@/components/Accordion.astro";
-import HeroPages from "@/components/HeroPages.astro";
-import HeroSection from "@/components/HeroSection.astro";
-import PageNav from "@/components/PageNav.astro";
-import PersonGallery from "@/components/PersonGallery.astro";
+import PageNav from "@/components/layout/PageNav.astro";
+import SplitSection from "@/components/layout/SplitSection.astro";
+import Gallery from "@/components/sections/Gallery.astro";
+import Hero from "@/components/sections/Hero.astro";
+import StatPanel from "@/components/sections/StatPanel.astro";
+import Accordion from "@/components/ui/Accordion.astro";
 import Collapsible from "@/components/ui/Collapsible.astro";
 import Layout from "@/layouts/Layout.astro";
 import type { PageProps } from "@/schemas";
@@ -28,14 +29,20 @@ const hairintayhdyshenkilo = await getEntry("people", "hairintayhdyshenkilo");
 if (!hairintayhdyshenkilo) {
   throw new Error("getEntry 'hairintayhdyshenkilo' failed!");
 }
+
+const stats = [
+  { value: "20+", label: "Yhteydenottoja vuodessa" },
+  { value: "15+", label: "Häirintäilmoituksia vuodessa" },
+  { value: "5+", label: "Kannanotot ja lausunnot vuodessa" },
+];
 ---
 
 <Layout title={props.title}>
   <main>
-    <HeroPages title="Edunvalvonta" />
+    <Hero title="Edunvalvonta" />
     <PageNav {...props} />
 
-    <HeroSection
+    <SplitSection
       id="edunvalvonta"
       reverse
       title="Ratkaistaan ongelmat yhdessä"
@@ -55,73 +62,55 @@ if (!hairintayhdyshenkilo) {
       </p>
       <p>
         Ota yhteyttä sähköpostitse{" "}
-        <a href="mailto:edunvalvonta@opiskelijakunta.net" target="_blank" rel="noopener">
+        <a
+          href="mailto:edunvalvonta@opiskelijakunta.net"
+          class="text-link hover:text-link-hover font-semibold underline">
           edunvalvonta@opiskelijakunta.net
         </a>
         .
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <section class="border-tuo-yellow rounded-tuo shadow-tuo-md isolate m-auto my-8 w-fit max-w-9/10 border-t-18 bg-white tracking-wider">
-      <div class="grid md:grid-cols-3">
-        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
-          <p class="text-tuo-blue text-[70px]">20+</p>
-          <h3 class="font-bold uppercase">yhteydenottoja vuodessa</h3>
-        </div>
+    <StatPanel items={stats} />
 
-        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
-          <p class="text-tuo-blue text-[70px]">15+</p>
-          <h3 class="font-bold uppercase">Häirintäilmoituksia vuodessa</h3>
-        </div>
+    <SplitSection reverse id="hairinta" title="Häirintäyhdyshenkilö">
+      <p>
+        Häirintä on toimintaa, jonka häiritty kokee jollakin tavalla epämiellyttäväksi. Se voi olla
+        yhteydessä häirityn etnisyyteen, seksuaalisuuteen, varallisuuteen, uskontoon, fyysisiin
+        ominaisuuksiin tai sukupuoleen. Häirinnän piiriin luetaan myös korkeakoulukiusaaminen ja
+        syrjintä.
+      </p>
+      <p>
+        Jokaisella opiskelijalla on oikeus tasa-arvoiseen kohteluun ja fyysiseen sekä psyykkiseen
+        koskemattomuuteen korkeakoulussa. Yhdenvertaisuuslain nojalla opiskelijoita ei saa erotella
+        toisistaan heidän ominaisuuksiinsa perustuen. Sukupuolten välisestä tasa-arvosta säätävän
+        lain tulee puolestaan taata sukupuolten välinen tasa-arvo myös opiskeluissa. Sukupuolten
+        moninaisuus tulee tunnistaa ja tunnustaa korkeakouluyhteisössä.
+      </p>
+      <h3>Ota yhteyttä</h3>
+      <p>
+        Voit ottaa TUOn häirintäyhdyshenkilöön yhteyttä, mikäli tarvitset puolueettoman kuulijan
+        huolillesi. Häirintäyhdyshenkilöt antavat myös tukea häirintä- tai yhdenvertaisuusasioiden
+        eteenpäin viemiseen. Kaikki keskustelut ovat luottamuksellisia eikä niistä tehdä
+        muistiinpanoja. Ainoan poikkeuksen muodostavat tilanteet, joissa opiskelijaan itseensä tai
+        muuhun korkeakouluyhteisöön kohdistuu väkivallan uhka.
+      </p>
+      <p>
+        Voit ottaa yhteyttä häirintäyhdyshenkilöihin{" "}
+        <a
+          href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hrwyq_ISOEuyYsV3WYLiQeSDfQ7wFmlOh7GmSyEnwitUMlFJVFFCQVo5UUI3S0tGUENPR0Y5QjBPTi4u"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link hover:text-link-hover font-semibold underline">
+          lomakkeen kautta
+        </a>{" "}
+        tai sähköpostitse.
+      </p>
 
-        <div class="grid min-w-60 grid-rows-[auto_1fr_1fr_auto] place-items-center px-10 py-5 text-center lg:py-7.5">
-          <p class="text-tuo-blue text-[70px]">5+</p>
-          <h3 class="font-bold uppercase">Kannanotot ja lausunnot vuodessa</h3>
-        </div>
-      </div>
-    </section>
+      <Gallery slot="media" people={hairintayhdyshenkilo.data} contained={false} />
+    </SplitSection>
 
-    <HeroSection reverse id="hairinta" title="Häirintäyhdyshenkilö">
-      <div class="">
-        <p>
-          Häirintä on toimintaa, jonka häiritty kokee jollakin tavalla epämiellyttäväksi. Se voi
-          olla yhteydessä häirityn etnisyyteen, seksuaalisuuteen, varallisuuteen, uskontoon,
-          fyysisiin ominaisuuksiin tai sukupuoleen. Häirinnän piiriin luetaan&nbsp;myös
-          korkeakoulukiusaaminen ja syrjintä.
-        </p>
-        <p>
-          Jokaisella opiskelijalla on oikeus tasa-arvoiseen kohteluun&nbsp;ja&nbsp;fyysiseen
-          sekä&nbsp;psyykkiseen koskemattomuuteen&nbsp;korkeakoulussa. Yhdenvertaisuuslain nojalla
-          opiskelijoita ei saa erotella toisistaan heidän ominaisuuksiinsa perustuen. Sukupuolten
-          välisestä tasa-arvosta säätävän lain tulee puolestaan taata sukupuolten välinen tasa-arvo
-          myös opiskeluissa. Sukupuolten moninaisuus tulee tunnistaa ja tunnustaa
-          korkeakouluyhteisössä.
-        </p>
-        <h2>Ota yhteyttä</h2>
-        <p>
-          Voit ottaa TUOn häirintäyhdyshenkilöön yhteyttä, mikäli tarvitset puolueettoman kuulijan
-          huolillesi. Häirintäyhdyshenkilöt antavat myös tukea häirintä- tai yhdenvertaisuusasioiden
-          eteenpäin viemiseen. Kaikki keskustelut ovat luottamuksellisia eikä niistä tehdä
-          muistiinpanoja. Ainoan poikkeuksen muodostavat tilanteet, joissa opiskelijaan itseensä tai
-          muuhun korkeakouluyhteisöön kohdistuu väkivallan uhka.
-        </p>
-        <p>
-          Voit ottaa yhteyttä häirintäyhdyshenkilöihin{" "}
-          <a
-            href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=hrwyq_ISOEuyYsV3WYLiQeSDfQ7wFmlOh7GmSyEnwitUMlFJVFFCQVo5UUI3S0tGUENPR0Y5QjBPTi4u"
-            target="_blank"
-            rel="noopener">
-            lomakkeen kautta
-          </a>{" "}
-          tai sähköpostitse.
-        </p>
-      </div>
-      <div slot="left" class="">
-        <PersonGallery people={hairintayhdyshenkilo.data} />
-      </div>
-    </HeroSection>
-
-    <HeroSection
+    <SplitSection
       id="edustajat"
       reverse
       title="Opiskelijaedustajat"
@@ -136,9 +125,9 @@ if (!hairintayhdyshenkilo) {
         tietenkään tarvitse tehdä yksin vaan TUOn henkilöstö on aina tukena sekä apuna aina kun
         tarvetta on. Olisitko sinä seuraava opiskelijaedustaja, opiskelijoiden supersankari?
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <Accordion>
+    <Accordion columns={3}>
       <Collapsible title="Turku AMK:n sisäiset">
         <p>
           <strong>
@@ -153,9 +142,7 @@ if (!hairintayhdyshenkilo) {
             <br />
           </strong>
           Juulia Santanen
-          <strong>
-            <br />
-          </strong>
+          <br />
           Vara: Marko Grönlund
         </p>
         <p>
@@ -165,7 +152,11 @@ if (!hairintayhdyshenkilo) {
           <br />
           Turun AMK Oy:n hallitus
           <br />
-          <a href="mailto:cia.lehtola@edu.turkuamk.fi">cia.lehtola@edu.turkuamk.fi</a>
+          <a
+            href="mailto:cia.lehtola@edu.turkuamk.fi"
+            class="text-brand-accent font-semibold underline">
+            cia.lehtola@edu.turkuamk.fi
+          </a>
         </p>
       </Collapsible>
       <Collapsible title="Turku AMK:n ulkopuoliset">
@@ -182,13 +173,13 @@ if (!hairintayhdyshenkilo) {
       </Collapsible>
       <Collapsible title="YTHS">
         <p>
-          <b>YTHS valtuuskunnan jäsen</b>
+          <strong>YTHS valtuuskunnan jäsen</strong>
         </p>
         <p>Marko Grönlund</p>
       </Collapsible>
     </Accordion>
 
-    <HeroSection
+    <SplitSection
       id="aktiivit"
       title="TUOn Aktiivit"
       img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-8-min.jpg">
@@ -196,107 +187,120 @@ if (!hairintayhdyshenkilo) {
         TUOn aktiivina pääset ideoimaan ja järjestämään vapaa-ajan toimintaa yhdessä TUOn
         hallituksen jäsenten kanssa. Opiskelijakunnalla on vakiintunut tapahtumien kirjo, mutta myös
         uusia ja raikkaita ideoita kaivataan! Aktiivitoimintaan voit osallistua omalla haluamallasi
-        panoksella. Jos haluat mukaan, heitä sähköpostilla
-        <strong>tuo@opiskelijakunta.net</strong>ja liity
-        <a href="https://chat.whatsapp.com/EWKs4FqlalK9txTomM4L5Z">
+        panoksella. Jos haluat mukaan, heitä sähköpostilla <strong>tuo@opiskelijakunta.net</strong>{" "}
+        ja liity{" "}
+        <a
+          href="https://chat.whatsapp.com/EWKs4FqlalK9txTomM4L5Z"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link hover:text-link-hover font-semibold underline">
           TUO-yhteisön WhatsApp-ryhmään.
         </a>
       </p>
-    </HeroSection>
+    </SplitSection>
 
-    <section id="johtoryhma" class="">
-      <HeroSection title="Johtoryhmävastaavat">
-        <div class="">
+    <SplitSection id="johtoryhma" title="Johtoryhmävastaavat">
+      <p>
+        Johtoryhmävastaavat toimivat sanansaattajina oman sektorinsa opiskelijoiden ja henkilöstön
+        välillä. Vastaavan yksi tärkeimmistä tehtävistä on kuunnella käytäviltä kuuluvia haasteita
+        koulutukseen liittyen tai muuhun toimintaan ja kerätä niin ylös, jotta niitä voi kokouksissa
+        nostaa käsiteltäväksi.
+      </p>
+      <p>
+        Sektorin sisällä on kuukausittainen tapaaminen yhdessä koulun edustajan ja
+        johtoryhmävastaavien kanssa, tämän lisäksi vastaavat pääsevät osallistumaan sektorinsa
+        johtoryhmän tapaamisiin kaksi kertaa vuodessa.
+      </p>
+      <p>
+        Opiskelijakunta kouluttaa kaikki johtoryhmävastaavat sekä tukee ja auttaa heitä toiminnassa
+        koko vuoden. Muutetaan asioita yhdessä!
+      </p>
+
+      <Accordion slot="media" columns={1} contained={false}>
+        <Collapsible group="jory" title="Tekniikka ja liiketoiminta">
+          <ul>
+            <li>
+              Degree programme in International Business (1 paikka): Enrique Romero Valderrama
+            </li>
+            <li>
+              Degree programme in Information and Communications Technology (1 paikka): Artturi
+              Lunnas
+            </li>
+            <li>Liiketalous, Turku (1 paikka): Henna Kääntö</li>
+            <li>Myyntityö (1 paikka): Paikka auki!</li>
+            <li>Liiketoiminnan logistiikka (1 paikka): Tony Paldan</li>
+            <li>Tietojenkäsittely (1 paikka): Iitu Kuusrainen</li>
+            <li>Tieto- ja viestintätekniikka (1 paikka): Sara Sandberg</li>
+            <li>Ajoneuvo- ja kuljetustekniikka (1 paikka): Roope Autio</li>
+            <li>Energia- ja ympäristötekniikka (1 paikka): Oona Kaarmela</li>
+            <li>Konetekniikka (1 paikka): Petteri Alatalo</li>
+            <li>Sähkö- ja automaatiotekniikka (1 paikka): Eetu Pärssinen</li>
+            <li>Prosessi- ja materiaalitekniikka (1 paikka): Linda Aholainen</li>
+            <li>Rakennus- ja yhdyskuntatekniikka (1 paikka): Paikka auki!</li>
+            <li>Tuotantotalous (1 paikka): Tuomas Mäkelä</li>
+            <li>Rakennus- ja yhdyskuntatekniikka, rakennusmestari (1 paikka): Josefina Satto</li>
+            <li>Finassipalvelut (1 paikka): Henri Tran</li>
+            <li>Rakennusarkkitehti (1 paikka): Mio Luukkonen</li>
+            <li>Taloushallinto (1 paikka): Miska Risku</li>
+            <li>Matkailu ja wellness liiketoimintana (1 paikka): Juulia Tuomenharju</li>
+          </ul>
           <p>
-            Johtoryhmävastaavat toimivat sanansaattajina oman sektorinsa opiskelijoiden ja
-            henkilöstön välillä. Vastaavan yksi tärkeimmistä tehtävistä on kuunnella käytäviltä
-            kuuluvia haasteita koulutukseen liittyen tai muuhun toimintaan ja kerätä niin ylös,
-            jotta niitä voi kokouksissa nostaa käsiteltäväksi.
+            Laita viestiä avoimista paikoista{" "}
+            <a
+              href="mailto:edunvalvonta@opiskelijakunta.net"
+              class="text-brand-accent font-semibold underline">
+              edunvalvonta@opiskelijakunta.net
+            </a>
+            , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
           </p>
+        </Collapsible>
+        <Collapsible group="jory" title="Terveys ja hyvinvointi">
+          <ul>
+            <li>Hammasteknikko / Suuhygienisti (1 paikka): Paikka auki!</li>
+            <li>Bioanalyytikko / Röntgenhoitaja (1 paikka): Paikka auki!</li>
+            <li>Fysioterapeutti / Toimintaterapeutti (1 paikka): Paikka auki!</li>
+            <li>Sosiaalikasvatus (1 paikka): Rosa Hynynen</li>
+            <li>Terveydenhoitaja / Kätilö / Ensihoitaja (1 paikka): Paikka auki!</li>
+            <li>Sairaanhoitaja, Turku &amp; Salo (2 paikkaa): Jesse Mäki, yksi paikka auki!</li>
+            <li>Master School (1 paikka): Paikka auki!</li>
+          </ul>
           <p>
-            Sektorin sisällä on kuukausittainen tapaaminen yhdessä koulun edustajan ja
-            johtoryhmävastaavien kanssa, tämän lisäksi vastaavat pääsevät osallistumaan sektorinsa
-            johtoryhmän tapaamisiin kaksi kertaa vuodessa.
+            Laita viestiä avoimista paikoista{" "}
+            <a
+              href="mailto:edunvalvonta@opiskelijakunta.net"
+              class="text-brand-accent font-semibold underline">
+              edunvalvonta@opiskelijakunta.net
+            </a>
+            , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
           </p>
+        </Collapsible>
+        <Collapsible group="jory" title="Taideakatemia">
+          <ul>
+            <li>
+              Kuvataide (kuvataide 1 paikka, valokuva 1 paikka, animaatio 1 paikka): yhteensä 3
+              paikkaa: Paikka auki!
+            </li>
+            <li>
+              Media-ala (elokuva 1 paikka, journalismi 1 paikka, mainonnan suunnittelu 1 paikka,
+              tuotanto ja projektihallinta 1 paikka): yhteensä 4 paikkaa: Santeri Rautiainen, kolme
+              paikkaa auki!
+            </li>
+            <li>
+              Esittävät taiteet (musiikki 1 paikka, tanssi 1 paikka, sirkus 1 paikka, teatteri 1
+              paikka): yhteensä 4 paikkaa: Jasmin Anttila, kolme paikkaa auki!
+            </li>
+          </ul>
           <p>
-            Opiskelijakunta kouluttaa kaikki johtoryhmävastaavat sekä tukee ja auttaa heitä
-            toiminnassa koko vuoden. Muutetaan asioita yhdessä!&nbsp;
+            Laita viestiä avoimista paikoista{" "}
+            <a
+              href="mailto:edunvalvonta@opiskelijakunta.net"
+              class="text-brand-accent font-semibold underline">
+              edunvalvonta@opiskelijakunta.net
+            </a>
+            , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
           </p>
-        </div>
-        <div slot="left" class="flex flex-col gap-4">
-          <Collapsible group="jory" title="Tekniikka ja liiketoiminta">
-            <ul>
-              <li>
-                Degree programme in International Business (1 paikka): Enrique Romero Valderrama
-              </li>
-              <li>
-                Degree programme in Information and Communications Technology (1 paikka): Artturi
-                Lunnas
-              </li>
-              <li>Liiketalous, Turku (1 paikka): Henna Kääntö</li>
-              <li>Myyntityö (1 paikka): Paikka auki!</li>
-              <li>Liiketoiminnan logistiikka (1 paikka): Tony Paldan</li>
-              <li>Tietojenkäsittely (1 paikka): Iitu Kuusrainen</li>
-              <li>Tieto- ja viestintätekniikka (1 paikka): Sara Sandberg</li>
-              <li>Ajoneuvo- ja kuljetustekniikka (1 paikka): Roope Autio</li>
-              <li>Energia- ja ympäristötekniikka (1 paikka): Oona Kaarmela</li>
-              <li>Konetekniikka (1 paikka): Petteri Alatalo</li>
-              <li>Sähkö- ja automaatiotekniikka (1 paikka): Eetu Pärssinen</li>
-              <li>Prosessi- ja materiaalitekniikka (1 paikka): Linda Aholainen</li>
-              <li>Rakennus- ja yhdyskuntatekniikka (1 paikka): Paikka auki!</li>
-              <li>Tuotantotalous (1 paikka): Tuomas Mäkelä</li>
-              <li>Rakennus- ja yhdyskuntatekniikka, rakennusmestari (1 paikka): Josefina Satto</li>
-              <li>Finassipalvelut (1 paikka):&nbsp; Henri Tran</li>
-              <li>Rakennusarkkitehti (1 paikka): Mio Luukkonen</li>
-              <li>Taloushallinto (1 paikka): Miska Risku</li>
-              <li>Matkailu ja wellness liiketoimintana (1 paikka): Juulia Tuomenharju</li>
-            </ul>
-            <p>
-              Laita viestiä avoimista paikoista{" "}
-              <a href="mailto:edunvalvonta@opiskelijakunta.net">edunvalvonta@opiskelijakunta.net</a>
-              , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
-            </p>
-          </Collapsible>
-          <Collapsible group="jory" title="Terveys ja hyvinvointi">
-            <ul>
-              <li>Hammasteknikko / Suuhygienisti (1 paikka): Paikka auki!</li>
-              <li>Bioanalyytikko / Röntgenhoitaja (1 paikka): Paikka auki!</li>
-              <li>Fysioterapeutti / Toimintaterapeutti (1 paikka): Paikka auki!</li>
-              <li>Sosiaalikasvatus (1 paikka): Rosa Hynynen</li>
-              <li>Terveydenhoitaja / Kätilö / Ensihoitaja (1 paikka): Paikka auki!</li>
-              <li>Sairaanhoitaja, Turku &amp; Salo (2 paikkaa): Jesse Mäki, yksi paikka auki!</li>
-              <li>Master School (1 paikka): Paikka auki!</li>
-            </ul>
-            <p>
-              Laita viestiä avoimista paikoista{" "}
-              <a href="mailto:edunvalvonta@opiskelijakunta.net">edunvalvonta@opiskelijakunta.net</a>
-              , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
-            </p>
-          </Collapsible>
-          <Collapsible group="jory" title="Taideakatemia">
-            <ul>
-              <li>
-                Kuvataide (kuvataide 1 paikka, valokuva 1 paikka, animaatio 1 paikka): yhteensä 3
-                paikkaa: Paikka auki!
-              </li>
-              <li>
-                Media-ala (elokuva 1 paikka, journalismi 1 paikka, mainonnan suunnittelu 1 paikka,
-                tuotanto ja projektihallinta 1 paikka): yhteensä 4 paikkaa: Santeri Rautiainen,
-                kolme paikkaa auki!
-              </li>
-              <li>
-                Esittävät taiteet (musiikki 1 paikka, tanssi 1 paikka, sirkus 1 paikka, teatteri 1
-                paikka): yhteensä 4 paikkaa: Jasmin Anttila kolme p aikkaa auki!
-              </li>
-            </ul>
-            <p>
-              Laita viestiä avoimista paikoista{" "}
-              <a href="mailto:edunvalvonta@opiskelijakunta.net">edunvalvonta@opiskelijakunta.net</a>
-              , niin sinusta voi tulla seuraava opiskelijoiden supersankari!
-            </p>
-          </Collapsible>
-        </div>
-      </HeroSection>
-    </section>
+        </Collapsible>
+      </Accordion>
+    </SplitSection>
   </main>
 </Layout>

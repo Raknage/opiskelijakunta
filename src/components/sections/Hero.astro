@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  title: string;
+  img?: string;
+  variant?: "home" | "page";
+  overlay?: boolean;
+  class?: string;
+}
+
+const DEFAULT_IMAGES = {
+  home: "https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-12-min-1.jpg",
+  page: "https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-9-min.jpg",
+} as const;
+
+const {
+  title,
+  variant = "page",
+  img = DEFAULT_IMAGES[variant],
+  overlay = variant !== "home",
+  class: className = "",
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    "relative isolate overflow-clip text-white",
+    variant === "home"
+      ? "pt-36 pb-20 sm:pt-44 sm:pb-24 lg:pt-52 lg:pb-28"
+      : "pt-24 pb-10 sm:pt-32 sm:pb-12",
+    className,
+  ]}>
+  <Image
+    src={img}
+    alt=""
+    loading="eager"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    inferSize
+  />
+  {overlay && (
+    <div
+      aria-hidden="true"
+      class="from-brand-hover/95 via-brand/65 to-brand/25 pointer-events-none absolute inset-0 -z-10 bg-linear-to-t backdrop-blur-xs"></div>
+  )}
+  <div class="relative z-10 px-4 py-3">
+    <h1 class="font-lato mx-auto text-center text-4xl font-extrabold uppercase drop-shadow-md sm:text-5xl lg:text-6xl">
+      {title}
+    </h1>
+    <slot />
+  </div>
+</section>

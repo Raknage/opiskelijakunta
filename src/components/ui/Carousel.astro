@@ -1,0 +1,144 @@
+---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+
+interface Props {
+  variant?: "single" | "strip";
+  buttons?: boolean;
+  autoplay?: boolean;
+  delay?: number;
+  loop?: boolean;
+  class?: string;
+}
+
+const {
+  variant = "single",
+  buttons = false,
+  autoplay = true,
+  delay = 3500,
+  loop = true,
+  class: className = "",
+} = Astro.props;
+---
+
+<div
+  data-carousel
+  data-carousel-variant={variant}
+  data-carousel-autoplay={String(autoplay)}
+  data-carousel-delay={String(delay)}
+  data-carousel-loop={String(loop)}
+  class:list={["embla relative", className]}>
+  <div class="embla__viewport overflow-hidden">
+    <div
+      class:list={[
+        "embla__container flex touch-pan-y",
+        variant === "single"
+          ? "embla__container--single aspect-square"
+          : "embla__container--strip -ml-4 py-4 sm:-ml-6",
+      ]}>
+      <slot />
+    </div>
+  </div>
+
+  {buttons && (
+    <>
+      <button
+        type="button"
+        data-carousel-prev
+        aria-label="Edellinen"
+        class="bg-brand/90 text-brand-accent hover:bg-brand-hover shadow-tuo-md absolute top-1/2 left-2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors">
+        <ChevronLeft size={22} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        data-carousel-next
+        aria-label="Seuraava"
+        class="bg-brand/90 text-brand-accent hover:bg-brand-hover shadow-tuo-md absolute top-1/2 right-2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors">
+        <ChevronRight size={22} aria-hidden="true" />
+      </button>
+    </>
+  )}
+</div>
+
+<style is:global>
+  .embla__container--single > * {
+    flex: 0 0 100%;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .embla__container--strip > * {
+    flex: 0 0 60%;
+    min-width: 0;
+    padding-left: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .embla__container--strip > * {
+      flex: 0 0 33.3333%;
+      padding-left: 1.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .embla__container--strip > * {
+      flex: 0 0 25%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .embla__container--strip > * {
+      flex: 0 0 20%;
+    }
+  }
+</style>
+
+<script>
+  import EmblaCarousel from "embla-carousel";
+  import Autoplay from "embla-carousel-autoplay";
+
+  function initCarousels() {
+    document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+      if (root.dataset.carouselBound === "true") return;
+      root.dataset.carouselBound = "true";
+
+      const viewportNode = root.querySelector<HTMLElement>(".embla__viewport");
+      if (!viewportNode) return;
+
+      const variant = root.dataset.carouselVariant ?? "single";
+      const autoplayEnabled = root.dataset.carouselAutoplay !== "false";
+      const delay = Number(root.dataset.carouselDelay) || 3500;
+      const loop = root.dataset.carouselLoop !== "false";
+
+      const plugins = autoplayEnabled
+        ? [
+            Autoplay({
+              delay,
+              stopOnInteraction: false,
+              stopOnMouseEnter: true,
+            }),
+          ]
+        : [];
+
+      const emblaApi = EmblaCarousel(
+        viewportNode,
+        {
+          loop,
+          align: variant === "strip" ? "start" : "center",
+          dragFree: variant === "strip",
+        },
+        plugins,
+      );
+
+      const prevBtn = root.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+      const nextBtn = root.querySelector<HTMLButtonElement>("[data-carousel-next]");
+
+      prevBtn?.addEventListener("click", () => emblaApi.scrollPrev());
+      nextBtn?.addEventListener("click", () => emblaApi.scrollNext());
+    });
+  }
+
+  initCarousels();
+  document.addEventListener("astro:after-swap", initCarousels);
+</script>

@@ -1,0 +1,44 @@
+---
+import ProfileCard from "@/components/ui/ProfileCard.astro";
+import type { Partners, People } from "@/lib/schemas";
+
+interface Props {
+  people?: People;
+  partners?: Partners;
+  contained?: boolean;
+  class?: string;
+}
+
+const { people, partners, contained = true, class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex flex-row flex-wrap justify-center gap-x-10 gap-y-6",
+    contained && "mx-auto w-11/12 max-w-7xl py-10",
+    className,
+  ]}>
+  {people &&
+    Object.values(people).map((person) => (
+      <ProfileCard
+        name={person.name}
+        image={person.image}
+        subtitle={person.title}
+        description={person.role}
+        email={person.email}
+        phone={person.phone}
+      />
+    ))}
+
+  {partners &&
+    Object.values(partners).map((partner) => (
+      <ProfileCard
+        name={partner.name}
+        image={partner.image}
+        href={partner.link}
+        imageClass="bg-white"
+      />
+    ))}
+
+  <slot />
+</div>

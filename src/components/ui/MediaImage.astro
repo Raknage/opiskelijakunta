@@ -1,0 +1,21 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  src: string;
+  alt?: string;
+  loading?: "lazy" | "eager";
+  class?: string;
+}
+
+const { src, alt = "", loading = "lazy", class: className = "" } = Astro.props;
+---
+
+<Image
+  src={src}
+  alt={alt}
+  class:list={["rounded-card shadow-tuo-md w-full object-cover", className]}
+  loading={loading}
+  decoding="async"
+  inferSize
+/>

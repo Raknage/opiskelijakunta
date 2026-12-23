@@ -1,0 +1,38 @@
+---
+interface Props {
+  href?: string;
+  target?: "_self" | "_blank";
+  type?: "button" | "submit" | "reset";
+  variant?: "primary" | "outline";
+  text?: string;
+  class?: string;
+}
+
+const {
+  href,
+  target = "_self",
+  type = "button",
+  variant = "primary",
+  text,
+  class: className = "",
+} = Astro.props;
+
+const variantClasses = {
+  primary: "tuo-btn",
+  outline:
+    "rounded-control border-brand text-brand hover:bg-brand hover:text-brand-accent inline-flex cursor-pointer items-center justify-center border-2 px-6 py-2 font-bold transition-colors",
+};
+
+const classes = [variantClasses[variant], "min-w-fit", className];
+const rel = target === "_blank" ? "noopener noreferrer" : undefined;
+---
+
+{href ? (
+  <a href={href} target={target} rel={rel} class:list={classes}>
+    <slot>{text}</slot>
+  </a>
+) : (
+  <button type={type} class:list={classes}>
+    <slot>{text}</slot>
+  </button>
+)}
