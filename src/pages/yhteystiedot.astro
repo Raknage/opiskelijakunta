@@ -14,14 +14,14 @@ export const props: PageProps = {
   submenu: [
     { label: "Tuo Lounge", id: "#lounge" },
     { label: "Toimisto", id: "#toimisto" },
-    { label: "Meidän yhteystiedot", id: "#henkilosto" },
     { label: "Laskutustiedot", id: "#laskutus" },
+    { label: "Meidän yhteystiedot", id: "#henkilosto" },
     { label: "Anna palautetta", id: "#palaute" },
   ],
 };
 ---
 
-<Layout>
+<Layout title={props.title}>
   <main>
     <HeroPages title="Yhteystiedot" />
     <PageNav {...props} />
@@ -40,15 +40,15 @@ export const props: PageProps = {
       </p>
       <p>TUO Lounge on auki lähtökohtaisesti viikon jokaisena arkipäivänä:</p>
       <p>
-        Ma klo 10–15
+        Ma klo 10-15
         <br />
-        Ti klo 10–15
+        Ti klo 10-15
         <br />
-        Ke klo 10–15
+        Ke klo 10-15
         <br />
-        To klo 10–15
+        To klo 10-15
         <br />
-        Pe klo 10–15
+        Pe klo 10-15
       </p>
       <p>
         Julkaisemme joka viikko tarkat aukioloajat erikseen
@@ -71,7 +71,7 @@ export const props: PageProps = {
           <h2>Toimisto</h2>
           <div class="space-y-4">
             <p>
-              Turun ammattikorkeakoulun opiskelijakunta – TUO
+              Turun ammattikorkeakoulun opiskelijakunta - TUO
               <br />
               Joukahaisenkatu 7<br />
               20520 Turku
@@ -152,7 +152,7 @@ export const props: PageProps = {
               <input
                 id="contact_name"
                 type="text"
-                name="et_pb_contact_name_0"
+                name="contact_name"
                 placeholder="Nimi (ei pakollinen)"
                 class="focus:border-tuo-blue focus:ring-tuo-blue/30 w-full rounded-md border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-neutral-700 focus:ring-2 focus:outline-none"
               />
@@ -165,7 +165,7 @@ export const props: PageProps = {
               <input
                 id="contact_email"
                 type="email"
-                name="et_pb_contact_email_0"
+                name="contact_email"
                 placeholder="Sähköposti (ei pakollinen)"
                 class="focus:border-tuo-blue focus:ring-tuo-blue/30 w-full rounded-md border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-neutral-700 focus:ring-2 focus:outline-none"
               />
@@ -179,7 +179,7 @@ export const props: PageProps = {
             <input
               id="contact_phone"
               type="tel"
-              name="et_pb_contact_puhelin_0"
+              name="contact_phone"
               placeholder="Puhelin (ei pakollinen)"
               class="focus:border-tuo-blue focus:ring-tuo-blue/30 w-full rounded-md border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-neutral-700 focus:ring-2 focus:outline-none"
             />
@@ -192,7 +192,7 @@ export const props: PageProps = {
             </label>
             <textarea
               id="contact_message"
-              name="et_pb_contact_message_0"
+              name="contact_message"
               rows="5"
               required
               placeholder="Kirjoita viestisi tähän..."

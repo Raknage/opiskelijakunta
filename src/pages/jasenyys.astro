@@ -23,7 +23,7 @@ export const props: PageProps = {
 };
 ---
 
-<Layout>
+<Layout title={props.title}>
   <main>
     <HeroPages title="Jäsenyys" />
 
@@ -32,7 +32,8 @@ export const props: PageProps = {
     <HeroSection
       reverse
       title="Luomassa parempaa opiskelijayhteisöä!"
-      img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-3-min.jpg">
+      img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-3-min.jpg"
+      id="liity">
       <p>
         Tervetuloa mukaan luomaan vieläkin parempaa opiskelijayhteisöä meille kaikille.
         Opiskelijakunta TUO ei olisi mitään ilman sen jäseniä ja heidän ajatuksiaan sekä ideoita
@@ -80,7 +81,8 @@ export const props: PageProps = {
 
     <HeroSection
       title="Jäsenedut"
-      img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-6-min.jpg">
+      img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-6-min.jpg"
+      id="edut">
       <p>
         TUOn jäsenyys on avain huikeisiin jäsenetuihin niin paikallisesti kuin valtakunnallisesti.
         Jäsenenä saat eksklusiivisia vaihtuvia etuja sekä alennusta TUO Loungen tuotteista, kuten
@@ -207,11 +209,12 @@ export const props: PageProps = {
 
     <HeroSection
       title="Jäsenyyden ehdot"
-      img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min.jpg">
+      img="https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-7-min.jpg"
+      id="ehdot">
       <p>
         <em>
           Opiskelijakunta TUOn jäsenistä ja jäsenyyden ehdoista on säädetty Turun
-          ammattikorkeakoulun opiskelijakunta – TUOn säännöissä, jotka löytyvät{" "}
+          ammattikorkeakoulun opiskelijakunta - TUOn säännöissä, jotka löytyvät{" "}
           <a
             href="https://drive.google.com/drive/folders/1SEF2-BdoH69qyV8FtQBjdjrWZJWuvBKM?usp=sharing"
             target="_blank"
@@ -270,7 +273,7 @@ export const props: PageProps = {
       <Collapsible title="Opiskelijakunnan jäsenyydestä eroaminen" group="ehdot">
         <p>
           Opiskelijakunnan jäsenyydestä voi erota ilmoittamalla siitä opiskelijakunnalle ja
-          täyttämällä Jäsenyydestä eroaminen –lomakkeen. Lomake löytyy nettisivujen
+          täyttämällä Jäsenyydestä eroaminen -lomakkeen. Lomake löytyy nettisivujen
           materiaalipankista.
         </p>
         <p>
@@ -286,7 +289,7 @@ export const props: PageProps = {
         </p>
         <p>
           Opiskelijakunnna jäsenyydestä eroamisesta sekä jäsenmaksun palautuksesta on säädetty Turun
-          ammattikorkeakoulun opiskelijakunta – TUOn Johto- ja hallintosäännössä, joka löytyy
+          ammattikorkeakoulun opiskelijakunta - TUOn Johto- ja hallintosäännössä, joka löytyy
           nettisivujen materiaalipankista.
         </p>
       </Collapsible>

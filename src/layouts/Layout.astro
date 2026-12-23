@@ -6,12 +6,13 @@ import TUOHeader from "@/components/TUOHeader.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 
 const isDev = import.meta.env.DEV;
+const { title = SITE_TITLE } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fi">
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <BaseHead title=`${title} | TUO` description={SITE_DESCRIPTION} />
   </head>
   <body class="flex h-screen flex-col content-center justify-between">
     <TUOHeader />
