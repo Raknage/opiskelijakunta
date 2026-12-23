@@ -4,6 +4,7 @@ import { type CollectionEntry } from "astro:content";
 
 import FallbackImage from "@/assets/blog-placeholder-1.jpg";
 import FormattedDate from "@/components/ui/FormattedDate.astro";
+import { createExcerpt } from "@/lib/excerpt";
 
 type Props = CollectionEntry<"posts"> & {
   variant?: "card" | "overlay";
@@ -14,6 +15,7 @@ const { variant = "card", class: className = "", ...post } = Astro.props;
 const imageSrc = post.data.featuredImage ? post.data.featuredImage.node.guid : FallbackImage.src;
 const imageAlt = post.data.featuredImage?.node.title || post.data.title;
 const postHref = `/blogi/${post.data.slug}`;
+const excerpt = createExcerpt(post.data.content, variant === "overlay" ? 160 : 280);
 ---
 
 {variant === "overlay" ? (
@@ -37,7 +39,7 @@ const postHref = `/blogi/${post.data.slug}`;
       <div class="z-10 col-start-1 row-start-1 flex flex-col justify-end gap-2 self-end p-6">
         <h4 class="text-brand-accent text-xl leading-tight font-bold">{post.data.title}</h4>
         <FormattedDate date={post.data.date} />
-        <div class="text-brand-ink/85 line-clamp-2 text-sm" set:html={post.data.content} />
+        {excerpt && <p class="text-brand-ink/85 line-clamp-2 text-sm">{excerpt}</p>}
         <span class="text-brand-accent font-bold transition-transform group-hover:translate-x-1">
           Lue lisää →
         </span>
@@ -63,7 +65,7 @@ const postHref = `/blogi/${post.data.slug}`;
         <p class="text-brand-ink/80 text-xs font-semibold">
           <FormattedDate date={post.data.date} />
         </p>
-        <div class="line-clamp-4 text-sm" set:html={post.data.content} />
+        {excerpt && <p class="line-clamp-4 text-sm">{excerpt}</p>}
       </div>
       <a
         href={postHref}
