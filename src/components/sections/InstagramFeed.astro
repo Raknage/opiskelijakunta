@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+
+import InstagramFeedView, {
+  type InstagramFeedProps,
+} from "@/components/sections/InstagramFeedView.astro";
+import { getCachedInstagramPosts } from "@/lib/instagram/cache";
+
+type Props = InstagramFeedProps;
+
+const fallbackPosts = (await getCollection("instagram")).map((entry) => entry.data);
+const { posts } = await getCachedInstagramPosts(fallbackPosts);
+
+// Cache the rendered Server Island response briefly at browser/CDN level too
+Astro.response.headers.set("Cache-Control", "public, max-age=300, s-maxage=300");
+---
+
+<InstagramFeedView posts={posts} {...Astro.props} />

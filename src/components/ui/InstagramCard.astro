@@ -1,0 +1,62 @@
+---
+import { Layers, Play } from "@lucide/astro";
+
+import FormattedDate from "@/components/ui/FormattedDate.astro";
+import { getInstagramImageProps } from "@/lib/instagram/client";
+import type { InstagramPost } from "@/lib/instagram/schemas";
+
+interface Props {
+  post: InstagramPost;
+  class?: string;
+}
+
+const { post, class: className = "" } = Astro.props;
+const image = getInstagramImageProps(post);
+const caption = (post.prunedCaption || post.caption || "").trim();
+const altText = caption
+  ? caption.slice(0, 140) + (caption.length > 140 ? "…" : "")
+  : `Instagram-julkaisu ${post.timestamp.toLocaleDateString("fi-fi")}`;
+const isVideo = post.mediaType === "VIDEO" || Boolean(post.isReel);
+const isCarousel = post.mediaType === "CAROUSEL_ALBUM";
+const sizes = "(min-width: 1280px) 410px, (min-width: 768px) 30vw, 46vw";
+---
+
+<a
+  href={post.permalink}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={altText}
+  class:list={[
+    "group bg-surface-subtle rounded-card shadow-tuo-md hover:shadow-tuo-lg relative block aspect-square overflow-hidden transition-all duration-300 hover:-translate-y-0.5",
+    className,
+  ]}>
+  <img
+    src={image.src}
+    srcset={image.srcset}
+    sizes={sizes}
+    width={image.width}
+    height={image.height}
+    alt={altText}
+    loading="lazy"
+    decoding="async"
+    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+  />
+
+  {(isVideo || isCarousel) && (
+    <span
+      class="bg-brand/85 text-brand-ink absolute top-3 right-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-xs"
+      aria-hidden="true">
+      {isVideo ? <Play size={16} class="fill-current" /> : <Layers size={16} />}
+    </span>
+  )}
+
+  <div class="from-brand via-brand/80 absolute inset-0 flex flex-col justify-end gap-2 bg-linear-to-t to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-5">
+    {caption && (
+      <p class="text-brand-ink line-clamp-3 text-xs leading-relaxed sm:text-sm">{caption}</p>
+    )}
+    <div class="text-brand-accent flex items-center justify-between gap-2 text-xs font-bold">
+      <FormattedDate date={post.timestamp} />
+      <span>Avaa Instagramissa →</span>
+    </div>
+  </div>
+</a>

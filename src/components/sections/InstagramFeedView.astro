@@ -1,0 +1,84 @@
+---
+import { Instagram } from "simple-icons-astro";
+
+import Section from "@/components/layout/Section.astro";
+import Button from "@/components/ui/Button.astro";
+import InstagramCard from "@/components/ui/InstagramCard.astro";
+import type { InstagramPost } from "@/lib/instagram/schemas";
+
+export interface InstagramFeedProps {
+  limit?: number;
+  title?: string;
+  handle?: string;
+  profileUrl?: string;
+  showCta?: boolean;
+  ctaText?: string;
+  class?: string;
+}
+
+interface Props extends InstagramFeedProps {
+  posts: InstagramPost[];
+}
+
+const {
+  posts,
+  limit = 6,
+  title = "Seuraa meitä Instagramissa",
+  handle = "opiskelijakunta_tuo",
+  profileUrl = "https://www.instagram.com/opiskelijakunta_tuo/",
+  showCta = true,
+  ctaText = `Seuraa @${handle}`,
+  class: className = "",
+} = Astro.props;
+
+const visiblePosts = [...posts]
+  .sort((a, b) => b.timestamp.valueOf() - a.timestamp.valueOf())
+  .slice(0, limit);
+---
+
+<Section surface="elevated" padding="md" class={className}>
+  <div class="mb-8 flex flex-col items-center gap-2 text-center">
+    <div class="flex items-center gap-3">
+      <Instagram size={32} class="text-[#FF0069]" aria-hidden="true" />
+      <h2 class="pb-0">{title}</h2>
+    </div>
+    <a
+      href={profileUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-link hover:text-link-hover font-bold underline-offset-4 hover:underline">
+      @{handle}
+    </a>
+  </div>
+
+  {visiblePosts.length > 0 ? (
+    <div class="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
+      {visiblePosts.map((post) => (
+        <InstagramCard post={post} />
+      ))}
+    </div>
+  ) : (
+    <div class="bg-surface-subtle border-border rounded-card mx-auto max-w-2xl border p-8 text-center">
+      <p class="text-ink">
+        Ajankohtaisimmat kuulumiset, tapahtumat ja opiskelijaelämän hetket löydät Instagramistamme{" "}
+        <a
+          href={profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-link hover:text-link-hover font-bold underline underline-offset-2">
+          @{handle}
+        </a>
+        .
+      </p>
+    </div>
+  )}
+
+  {showCta && (
+    <div class="mt-8 flex justify-center">
+      <Button href={profileUrl} target="_blank" class="gap-2">
+        <Instagram size={18} aria-hidden="true" />
+        <span>{ctaText}</span>
+      </Button>
+    </div>
+  )}
+</Section>

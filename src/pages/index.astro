@@ -1,9 +1,12 @@
 ---
 import { Coffee, Heart, ShoppingCart, Star } from "@lucide/astro";
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 
 import Section from "@/components/layout/Section.astro";
 import Hero from "@/components/sections/Hero.astro";
+import InstagramFeed from "@/components/sections/InstagramFeed.astro";
+import InstagramFeedView from "@/components/sections/InstagramFeedView.astro";
 import RecentBlogs from "@/components/sections/RecentBlogs.astro";
 import Button from "@/components/ui/Button.astro";
 import Carousel from "@/components/ui/Carousel.astro";
@@ -49,6 +52,7 @@ const partnerSlides = [
     external: true,
   },
 ];
+const fallbackInstagramPosts = (await getCollection("instagram")).map((entry) => entry.data);
 ---
 
 <Layout>
@@ -101,6 +105,10 @@ const partnerSlides = [
     </Panel>
 
     <RecentBlogs />
+
+    <InstagramFeed server:defer>
+      <InstagramFeedView slot="fallback" posts={fallbackInstagramPosts} />
+    </InstagramFeed>
 
     <Section surface="default" padding="md">
       <Carousel variant="strip" buttons delay={3000}>
