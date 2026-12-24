@@ -2,20 +2,23 @@
 import { Layers, Play } from "@lucide/astro";
 
 import FormattedDate from "@/components/ui/FormattedDate.astro";
+import { DEFAULT_LOCALE, getUi, type Locale } from "@/i18n";
 import { getInstagramImageProps } from "@/lib/instagram/client";
 import type { InstagramPost } from "@/lib/instagram/schemas";
 
 interface Props {
   post: InstagramPost;
+  locale?: Locale;
   class?: string;
 }
 
-const { post, class: className = "" } = Astro.props;
+const { post, locale = DEFAULT_LOCALE, class: className = "" } = Astro.props;
+const ui = getUi(locale);
 const image = getInstagramImageProps(post);
 const caption = (post.prunedCaption || post.caption || "").trim();
 const altText = caption
   ? caption.slice(0, 140) + (caption.length > 140 ? "…" : "")
-  : `Instagram-julkaisu ${post.timestamp.toLocaleDateString("fi-fi")}`;
+  : `${ui.instagram.postAltPrefix} ${post.timestamp.toLocaleDateString(ui.dateLocale)}`;
 const isVideo = post.mediaType === "VIDEO" || Boolean(post.isReel);
 const isCarousel = post.mediaType === "CAROUSEL_ALBUM";
 const sizes = "(min-width: 1280px) 410px, (min-width: 768px) 30vw, 46vw";
@@ -55,8 +58,8 @@ const sizes = "(min-width: 1280px) 410px, (min-width: 768px) 30vw, 46vw";
       <p class="text-brand-ink line-clamp-3 text-xs leading-relaxed sm:text-sm">{caption}</p>
     )}
     <div class="text-brand-accent flex items-center justify-between gap-2 text-xs font-bold">
-      <FormattedDate date={post.timestamp} />
-      <span>Avaa Instagramissa →</span>
+      <FormattedDate date={post.timestamp} locale={locale} />
+      <span>{ui.instagram.openInInstagram}</span>
     </div>
   </div>
 </a>

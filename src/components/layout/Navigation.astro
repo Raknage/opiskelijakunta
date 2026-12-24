@@ -2,18 +2,22 @@
 import { ChevronDown, Menu, X } from "@lucide/astro";
 
 import ThemeToggle from "@/components/ui/ThemeToggle.astro";
-import { resolveSubmenuLink } from "@/lib/navigation";
-import { pageProps } from "@/schemas";
+import { DEFAULT_LOCALE, getAlternatePaths, getUi, type AlternateUrls, type Locale } from "@/i18n";
+import { getNavPages } from "@/lib/emdash/content";
+import { resolveNavLink } from "@/lib/navigation";
 
-const matches = import.meta.glob(["@/pages/*.astro", "!**/index.astro"], { eager: true });
-const allPages = Object.values(matches) as any[];
-const navItems = allPages
-  .map((page) => ({ ...pageProps.parse(page.props), url: page.url as string }))
-  .filter((page) => page.visible === true)
-  .sort((a, b) => a.navOrder - b.navOrder);
+interface Props {
+  locale?: Locale | undefined;
+  alternateUrls?: Partial<AlternateUrls> | undefined;
+}
+
+const { locale = DEFAULT_LOCALE, alternateUrls } = Astro.props;
+const ui = getUi(locale);
+const navItems = await getNavPages(locale);
+const alternates = getAlternatePaths(Astro.url.pathname, alternateUrls);
 ---
 
-<nav aria-label="Päänavigaatio" class="hidden xl:flex">
+<nav aria-label={ui.nav.mainLabel} class="hidden xl:flex">
   <ul class="text-brand-ink flex items-center">
     {navItems.map((page) => {
       const hasSubmenu = page.submenu.length > 0;
@@ -34,7 +38,7 @@ const navItems = allPages
 
               <ul class="bg-brand border-accent shadow-tuo-lg pointer-events-none invisible absolute top-full left-0 z-30 min-w-52 rounded-b-sm border-t-2 py-2 opacity-0 transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
                 {page.submenu.map((subItem) => {
-                  const { href, external } = resolveSubmenuLink(page.url, subItem);
+                  const { href, external } = resolveNavLink(page.url, subItem);
                   return (
                     <li>
                       <a
@@ -54,8 +58,42 @@ const navItems = allPages
       );
     })}
 
-    <li class="flex items-center pr-2">
-      <ThemeToggle variant="desktop" />
+    <li class="flex items-center gap-2 pr-2">
+      <div
+        role="group"
+        aria-label={ui.nav.languageSwitcherLabel}
+        class="border-brand-accent/70 rounded-control inline-flex overflow-hidden border text-sm font-bold tracking-wide">
+        <a
+          href={alternates.fi}
+          hreflang="fi"
+          lang="fi"
+          aria-label={ui.nav.switchToFi}
+          aria-current={locale === "fi" ? "page" : undefined}
+          class:list={[
+            "px-2.5 py-1.5 transition-colors",
+            locale === "fi"
+              ? "bg-brand-accent text-brand"
+              : "text-brand-ink hover:bg-brand-hover hover:text-brand-accent",
+          ]}>
+          FI
+        </a>
+        <a
+          href={alternates.en}
+          hreflang="en"
+          lang="en"
+          aria-label={ui.nav.switchToEn}
+          aria-current={locale === "en" ? "page" : undefined}
+          class:list={[
+            "px-2.5 py-1.5 transition-colors",
+            locale === "en"
+              ? "bg-brand-accent text-brand"
+              : "text-brand-ink hover:bg-brand-hover hover:text-brand-accent",
+          ]}>
+          EN
+        </a>
+      </div>
+
+      <ThemeToggle variant="desktop" locale={locale} />
     </li>
   </ul>
 </nav>
@@ -65,23 +103,23 @@ const navItems = allPages
 <label
   for="mobile-menu-toggle"
   class="text-brand-accent relative z-50 cursor-pointer p-1 peer-checked:hidden xl:hidden"
-  aria-label="Avaa valikko">
+  aria-label={ui.nav.openMenu}>
   <Menu size={44} />
 </label>
 <label
   for="mobile-menu-toggle"
   class="text-brand-accent relative z-50 hidden cursor-pointer p-1 peer-checked:block xl:hidden"
-  aria-label="Sulje valikko">
+  aria-label={ui.nav.closeMenu}>
   <X size={44} />
 </label>
 
 <label
   for="mobile-menu-toggle"
   class="bg-brand-hover/50 fixed inset-0 z-40 hidden peer-checked:block xl:hidden"
-  aria-label="Sulje valikko"></label>
+  aria-label={ui.nav.closeMenu}></label>
 
 <nav
-  aria-label="Mobiilinavigaatio"
+  aria-label={ui.nav.mobileLabel}
   class="bg-brand border-accent fixed top-0 right-0 z-45 h-dvh w-76 max-w-[85vw] translate-x-full overflow-y-auto border-l-2 pt-20 pb-8 transition-transform duration-300 ease-out peer-checked:translate-x-0 xl:hidden">
   <ul class="text-brand-ink flex flex-col gap-2">
     {navItems.map((page) => {
@@ -102,7 +140,7 @@ const navItems = allPages
                 <label
                   for={submenuId}
                   class="text-brand-accent cursor-pointer p-1"
-                  aria-label={`Avaa ${page.title} alavalikko`}>
+                  aria-label={ui.nav.openSubmenu(page.title)}>
                   <ChevronDown size={20} class="transition-transform duration-300" />
                 </label>
               </div>
@@ -110,7 +148,7 @@ const navItems = allPages
               <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out peer-checked:grid-rows-[1fr]">
                 <ul class="overflow-hidden">
                   {page.submenu.map((subItem) => {
-                    const { href, external } = resolveSubmenuLink(page.url, subItem);
+                    const { href, external } = resolveNavLink(page.url, subItem);
                     return (
                       <li>
                         <a
@@ -137,8 +175,42 @@ const navItems = allPages
       );
     })}
 
-    <li class="border-accent/40 mt-2 border-t px-6 pt-4">
-      <ThemeToggle variant="mobile" />
+    <li class="border-accent/40 mt-2 space-y-3 border-t px-6 pt-4">
+      <div
+        role="group"
+        aria-label={ui.nav.languageSwitcherLabel}
+        class="border-brand-accent/70 rounded-control grid grid-cols-2 overflow-hidden border text-center text-sm font-bold tracking-wide">
+        <a
+          href={alternates.fi}
+          hreflang="fi"
+          lang="fi"
+          aria-label={ui.nav.switchToFi}
+          aria-current={locale === "fi" ? "page" : undefined}
+          class:list={[
+            "py-2.5 transition-colors",
+            locale === "fi"
+              ? "bg-brand-accent text-brand"
+              : "text-brand-ink hover:bg-brand-hover hover:text-brand-accent",
+          ]}>
+          FI
+        </a>
+        <a
+          href={alternates.en}
+          hreflang="en"
+          lang="en"
+          aria-label={ui.nav.switchToEn}
+          aria-current={locale === "en" ? "page" : undefined}
+          class:list={[
+            "py-2.5 transition-colors",
+            locale === "en"
+              ? "bg-brand-accent text-brand"
+              : "text-brand-ink hover:bg-brand-hover hover:text-brand-accent",
+          ]}>
+          EN
+        </a>
+      </div>
+
+      <ThemeToggle variant="mobile" locale={locale} />
     </li>
   </ul>
 </nav>

@@ -1,0 +1,626 @@
+---
+import {
+  BookOpen,
+  Calendar,
+  CircleCheckBig,
+  Coffee,
+  Heart,
+  Shield,
+  ShoppingCart,
+  Star,
+  Users,
+} from "@lucide/astro";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { PortableText } from "emdash/ui";
+
+import PageNav from "@/components/layout/PageNav.astro";
+import Section from "@/components/layout/Section.astro";
+import SplitSection from "@/components/layout/SplitSection.astro";
+import Gallery from "@/components/sections/Gallery.astro";
+import Hero from "@/components/sections/Hero.astro";
+import InstagramFeed from "@/components/sections/InstagramFeed.astro";
+import InstagramFeedView from "@/components/sections/InstagramFeedView.astro";
+import RecentBlogs from "@/components/sections/RecentBlogs.astro";
+import StatPanel from "@/components/sections/StatPanel.astro";
+import Accordion from "@/components/ui/Accordion.astro";
+import Button from "@/components/ui/Button.astro";
+import Carousel from "@/components/ui/Carousel.astro";
+import Collapsible from "@/components/ui/Collapsible.astro";
+import IconBadge from "@/components/ui/IconBadge.astro";
+import Panel from "@/components/ui/Panel.astro";
+import { getUi, type Locale } from "@/i18n";
+import { getPartners, getPeopleByGroup } from "@/lib/emdash/content";
+import { isOptimizableRemoteImage, resolveMediaImageUrl } from "@/lib/emdash/images";
+import { renderSimpleMarkdown } from "@/lib/emdash/markdown";
+import type {
+  CmsBlock,
+  CmsPageData,
+  PartnerItem,
+  PeopleGroup,
+  PersonItem,
+} from "@/lib/emdash/types";
+
+interface Props {
+  blocks: CmsBlock[];
+  page: CmsPageData;
+  pagePath: string;
+  locale: Locale;
+}
+
+const { blocks, page, pagePath, locale } = Astro.props;
+const ui = getUi(locale);
+
+// Collect referenced people groups and partner categories upfront so they load in parallel
+const neededPeopleGroups = new Set<PeopleGroup>();
+const neededPartnerCategories = new Set<string>();
+let needsInstagramFallback = false;
+
+for (const block of blocks) {
+  if (block._type === "people_gallery" && block.group) {
+    neededPeopleGroups.add(block.group);
+  }
+  if (block._type === "split_section" && block.media_mode === "people" && block.people_group) {
+    neededPeopleGroups.add(block.people_group);
+  }
+  if (block._type === "partners_gallery") {
+    neededPartnerCategories.add(block.category || "kumppaniyhdistykset");
+  }
+  if (block._type === "instagram_feed") {
+    needsInstagramFallback = true;
+  }
+}
+
+const peopleByGroup = new Map<PeopleGroup, PersonItem[]>();
+const partnersByCategory = new Map<string, PartnerItem[]>();
+
+await Promise.all([
+  ...[...neededPeopleGroups].map(async (group) => {
+    peopleByGroup.set(group, await getPeopleByGroup(group, locale));
+  }),
+  ...[...neededPartnerCategories].map(async (category) => {
+    partnersByCategory.set(category, await getPartners(category));
+  }),
+]);
+
+const fallbackInstagramPosts = needsInstagramFallback
+  ? (await getCollection("instagram")).map((entry) => entry.data)
+  : [];
+
+const ICON_COMPONENTS = {
+  heart: Heart,
+  star: Star,
+  coffee: Coffee,
+  "shopping-cart": ShoppingCart,
+  users: Users,
+  shield: Shield,
+  calendar: Calendar,
+  "book-open": BookOpen,
+} as const;
+
+function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
+  if (value === "1") return 1;
+  if (value === "2") return 2;
+  return 3;
+}
+---
+
+{blocks.map((block) => {
+  switch (block._type) {
+    case "hero": {
+      const heroImg = resolveMediaImageUrl(block.image, block.image_url);
+      const variant = block.variant === "home" ? "home" : "page";
+      return (
+        <Hero
+          title={block.title}
+          variant={variant}
+          img={heroImg}
+          overlay={block.overlay ?? variant !== "home"}
+        />
+      );
+    }
+
+    case "page_nav": {
+      const blockItems = (block.items ?? []).map((item) => ({
+        label: item.label,
+        href: item.href,
+        external: Boolean(item.external),
+      }));
+      const submenuItems =
+        blockItems.length > 0
+          ? blockItems
+          : page.submenu.map((item) => ({
+              label: item.label,
+              href: item.href,
+              external: Boolean(item.external),
+            }));
+      return <PageNav path={pagePath} submenu={submenuItems} locale={locale} />;
+    }
+
+    case "feature_cards": {
+      const cards = block.cards ?? [];
+      return (
+        <Panel overlap={block.overlap ?? true} class="tracking-wider">
+          <div class="grid gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+            {cards.map((card) => {
+              const iconKey =
+                card.icon && card.icon in ICON_COMPONENTS
+                  ? (card.icon as keyof typeof ICON_COMPONENTS)
+                  : "star";
+              const IconComponent = ICON_COMPONENTS[iconKey];
+              return (
+                <div class="row-span-4 grid grid-rows-subgrid place-items-center px-8 py-6 text-center lg:py-8">
+                  <IconBadge class="mb-2">
+                    <IconComponent size={44} />
+                  </IconBadge>
+                  <h5 class="text-lg font-black uppercase">{card.title}</h5>
+                  {card.description && <p class="self-start">{card.description}</p>}
+                  {card.cta_label && card.cta_href && (
+                    <Button
+                      href={card.cta_href}
+                      target={card.cta_external ? "_blank" : "_self"}
+                      class="mt-2 self-end">
+                      {card.cta_label}
+                    </Button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
+      );
+    }
+
+    case "split_section": {
+      const mediaMode = block.media_mode ?? "image";
+      const imageUrl =
+        mediaMode === "image" ? resolveMediaImageUrl(block.image, block.image_url) : undefined;
+      const people =
+        mediaMode === "people" && block.people_group
+          ? (peopleByGroup.get(block.people_group) ?? [])
+          : [];
+      const inlineAccordions = mediaMode === "carousel" ? (block.accordion_items ?? []) : [];
+      const mediaAccordions = mediaMode === "accordion" ? (block.accordion_items ?? []) : [];
+      const carouselSlides = mediaMode === "carousel" ? (block.carousel_slides ?? []) : [];
+      const checklistItems = block.checklist_items ?? [];
+
+      return (
+        <SplitSection
+          id={block.section_id || undefined}
+          title={block.title || undefined}
+          img={imageUrl}
+          alt={block.image_alt || block.title || ""}
+          reverse={Boolean(block.reverse)}
+          align={block.align === "start" ? "start" : "center"}
+          mediaWidth={block.media_width ?? "half"}
+          surface={block.surface ?? "elevated"}>
+          {block.body && block.body.length > 0 && (
+            <div class="[&_a]:text-link [&_a]:hover:text-link-hover space-y-4 [&_a]:font-semibold [&_a]:underline [&_h4]:pb-2.5 [&_h4]:text-lg [&_h4]:font-black [&_h4]:uppercase">
+              <PortableText value={block.body} />
+            </div>
+          )}
+
+          {checklistItems.length > 0 && (
+            <ul class="space-y-4">
+              {checklistItems.map((item) => (
+                <li class="flex items-start gap-3">
+                  <IconBadge size="sm" class="mt-0.5">
+                    <CircleCheckBig size={20} />
+                  </IconBadge>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {inlineAccordions.length > 0 && (
+            <div class="space-y-3 pt-2">
+              {inlineAccordions.map((item) => (
+                <Collapsible title={item.title} group={block.accordion_group || undefined}>
+                  <div class="space-y-3" set:html={renderSimpleMarkdown(item.content)} />
+                </Collapsible>
+              ))}
+            </div>
+          )}
+
+          {block.cta_label && block.cta_href && (
+            <div class="pt-2">
+              <Button href={block.cta_href} target={block.cta_external ? "_blank" : "_self"}>
+                {block.cta_label}
+              </Button>
+            </div>
+          )}
+
+          {mediaMode === "people" && people.length > 0 && (
+            <Gallery slot="media" people={people} contained={false} />
+          )}
+
+          {mediaMode === "accordion" && mediaAccordions.length > 0 && (
+            <div slot="media" class="space-y-4">
+              {block.media_heading && <h5>{block.media_heading}</h5>}
+              <Accordion columns={1} contained={false}>
+                {mediaAccordions.map((item) => (
+                  <Collapsible title={item.title} group={block.accordion_group || undefined}>
+                    <div class="space-y-3" set:html={renderSimpleMarkdown(item.content)} />
+                  </Collapsible>
+                ))}
+              </Accordion>
+            </div>
+          )}
+
+          {mediaMode === "carousel" && carouselSlides.length > 0 && (
+            <div slot="media" class="rounded-card shadow-tuo-md overflow-hidden">
+              <Carousel locale={locale}>
+                {carouselSlides.map((slide) =>
+                  isOptimizableRemoteImage(slide.image_url) ? (
+                    <Image
+                      src={slide.image_url}
+                      alt={slide.alt || ""}
+                      sizes="(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 92vw"
+                      inferSize
+                    />
+                  ) : (
+                    <img
+                      src={slide.image_url}
+                      alt={slide.alt || ""}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ),
+                )}
+              </Carousel>
+            </div>
+          )}
+        </SplitSection>
+      );
+    }
+
+    case "stat_panel": {
+      const items = block.items ?? [];
+      return items.length > 0 ? <StatPanel items={items} /> : null;
+    }
+
+    case "accordion_section": {
+      const items = block.items ?? [];
+      if (items.length === 0) return null;
+      const columns = parseColumns(block.columns);
+      const isNarrow = block.width === "narrow" || Boolean(block.title);
+
+      if (isNarrow) {
+        return (
+          <Section
+            id={block.section_id || undefined}
+            width={block.width === "narrow" ? "narrow" : "default"}>
+            {block.title && <h2 class="mb-6 text-center">{block.title}</h2>}
+            <Accordion columns={columns} contained={false}>
+              {items.map((item) => (
+                <Collapsible title={item.title} group={block.group_name || undefined}>
+                  <div class="space-y-3" set:html={renderSimpleMarkdown(item.content)} />
+                </Collapsible>
+              ))}
+            </Accordion>
+          </Section>
+        );
+      }
+
+      return (
+        <div id={block.section_id || undefined}>
+          <Accordion columns={columns}>
+            {items.map((item) => (
+              <Collapsible title={item.title} group={block.group_name || undefined}>
+                <div class="space-y-3" set:html={renderSimpleMarkdown(item.content)} />
+              </Collapsible>
+            ))}
+          </Accordion>
+        </div>
+      );
+    }
+
+    case "people_gallery": {
+      const people = peopleByGroup.get(block.group) ?? [];
+      return (
+        <div id={block.section_id || undefined}>
+          <Gallery people={people} contained={block.contained ?? true} />
+        </div>
+      );
+    }
+
+    case "partners_gallery": {
+      const partners = partnersByCategory.get(block.category || "kumppaniyhdistykset") ?? [];
+      return (
+        <div id={block.section_id || undefined}>
+          <Gallery partners={partners} />
+        </div>
+      );
+    }
+
+    case "carousel_section": {
+      const slides = block.slides ?? [];
+      if (slides.length === 0) return null;
+      return (
+        <Section
+          id={block.section_id || undefined}
+          surface={block.surface ?? "default"}
+          padding="md">
+          <Carousel
+            variant={block.variant === "single" ? "single" : "strip"}
+            buttons={block.buttons ?? true}
+            delay={block.delay ?? 3000}
+            locale={locale}>
+            {slides.map((slide) => (
+              <div>
+                {slide.href ? (
+                  <a
+                    href={slide.href}
+                    target={slide.external ? "_blank" : undefined}
+                    rel={slide.external ? "noopener noreferrer" : undefined}
+                    class="bg-surface-elevated rounded-card shadow-tuo-md hover:shadow-tuo-lg block aspect-square overflow-hidden transition-all duration-200 hover:-translate-y-0.5">
+                    {isOptimizableRemoteImage(slide.image_url) ? (
+                      <Image
+                        src={slide.image_url}
+                        alt={slide.alt || ""}
+                        sizes="(min-width: 1024px) 235px, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 55vw"
+                        class="h-full w-full object-contain"
+                        inferSize
+                      />
+                    ) : (
+                      <img
+                        src={slide.image_url}
+                        alt={slide.alt || ""}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-contain"
+                      />
+                    )}
+                  </a>
+                ) : (
+                  <div class="bg-surface-elevated rounded-card shadow-tuo-md block aspect-square overflow-hidden">
+                    {isOptimizableRemoteImage(slide.image_url) ? (
+                      <Image
+                        src={slide.image_url}
+                        alt={slide.alt || ""}
+                        sizes="(min-width: 1024px) 235px, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 55vw"
+                        class="h-full w-full object-contain"
+                        inferSize
+                      />
+                    ) : (
+                      <img
+                        src={slide.image_url}
+                        alt={slide.alt || ""}
+                        loading="lazy"
+                        decoding="async"
+                        class="h-full w-full object-contain"
+                      />
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </Carousel>
+        </Section>
+      );
+    }
+
+    case "recent_blogs": {
+      const hasIntro = Boolean(block.heading || block.intro);
+      return (
+        <>
+          {hasIntro && (
+            <Section
+              id={block.section_id || undefined}
+              surface="default"
+              padding="sm"
+              containerClass="text-center">
+              {block.heading && <h2>{block.heading}</h2>}
+              {block.intro && <p>{block.intro}</p>}
+            </Section>
+          )}
+          <RecentBlogs
+            locale={locale}
+            limit={block.limit ?? 3}
+            showCta={block.show_cta ?? true}
+            ctaHref={block.cta_href || undefined}
+            ctaText={block.cta_label || undefined}
+            class={hasIntro ? "pt-0" : ""}
+          />
+        </>
+      );
+    }
+
+    case "instagram_feed": {
+      return (
+        <InstagramFeed
+          server:defer
+          locale={locale}
+          id={block.section_id || undefined}
+          limit={block.limit ?? 6}
+          title={block.title || undefined}
+          handle={block.handle || undefined}
+          showCta={block.show_cta ?? true}>
+          <InstagramFeedView
+            slot="fallback"
+            locale={locale}
+            posts={fallbackInstagramPosts}
+            id={block.section_id || undefined}
+            limit={block.limit ?? 6}
+            title={block.title || undefined}
+            handle={block.handle || undefined}
+            showCta={block.show_cta ?? true}
+          />
+        </InstagramFeed>
+      );
+    }
+
+    case "rich_text_section": {
+      const centered = Boolean(block.centered);
+      const buttons = block.buttons ?? [];
+      return (
+        <Section
+          id={block.section_id || undefined}
+          width={block.width ?? "default"}
+          surface={block.surface ?? "none"}
+          padding={block.padding ?? "md"}
+          containerClass={centered ? "text-center space-y-4" : ""}>
+          {centered ? (
+            <>
+              {block.title && <h2>{block.title}</h2>}
+              {block.body && block.body.length > 0 && (
+                <div class="[&_a]:text-link [&_a]:hover:text-link-hover mx-auto max-w-2xl space-y-4 [&_a]:font-semibold [&_a]:underline">
+                  <PortableText value={block.body} />
+                </div>
+              )}
+              {buttons.length > 0 && (
+                <div class="flex flex-wrap justify-center gap-4 pt-2">
+                  {buttons.map((btn) => (
+                    <Button href={btn.href} target={btn.external ? "_blank" : "_self"}>
+                      {btn.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <article class="prose prose-neutral prose-headings:text-heading prose-a:text-link hover:prose-a:text-link-hover text-ink max-w-none">
+              {block.title && <h1>{block.title}</h1>}
+              {block.body && block.body.length > 0 && <PortableText value={block.body} />}
+              {buttons.length > 0 && (
+                <div class="not-prose mt-6 flex flex-wrap gap-4">
+                  {buttons.map((btn) => (
+                    <Button href={btn.href} target={btn.external ? "_blank" : "_self"}>
+                      {btn.label}
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </article>
+          )}
+        </Section>
+      );
+    }
+
+    case "contact_embed": {
+      const hasPanels = Boolean(block.left_title || block.right_title);
+      return (
+        <>
+          {hasPanels && (
+            <Section id={block.section_id || undefined} surface="default">
+              <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+                {block.left_title && (
+                  <Panel id={block.left_id || undefined} padding="md">
+                    <h2>{block.left_title}</h2>
+                    {block.left_body && block.left_body.length > 0 && (
+                      <div class="[&_a]:text-link [&_a]:hover:text-link-hover space-y-4 whitespace-pre-line [&_a]:underline">
+                        <PortableText value={block.left_body} />
+                      </div>
+                    )}
+                  </Panel>
+                )}
+                {block.right_title && (
+                  <Panel id={block.right_id || undefined} padding="md">
+                    <h2>{block.right_title}</h2>
+                    {block.right_body && block.right_body.length > 0 && (
+                      <div class="[&_a]:text-link [&_a]:hover:text-link-hover space-y-4 whitespace-pre-line [&_a]:underline">
+                        <PortableText value={block.right_body} />
+                      </div>
+                    )}
+                  </Panel>
+                )}
+              </div>
+            </Section>
+          )}
+
+          {block.show_map && block.map_embed_url && (
+            <Section surface="default" padding="md">
+              <iframe
+                src={block.map_embed_url}
+                title={block.map_title || ui.footer.mapTitle}
+                class="h-80 w-full rounded-md border-0"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </Section>
+          )}
+
+          {block.show_feedback_form && (
+            <Section id={block.feedback_id || undefined} surface="default" padding="lg">
+              <Panel padding="md" class="mx-auto max-w-3xl">
+                {block.feedback_title && <h2>{block.feedback_title}</h2>}
+                <form
+                  method="post"
+                  action={block.feedback_action || "https://opiskelijakunta.net/yhteystiedot/"}
+                  class="mt-4 space-y-5">
+                  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <div>
+                      <label
+                        for="contact_name"
+                        class="text-ink-strong mb-1 block text-sm font-semibold">
+                        {ui.feedback.nameLabel}
+                      </label>
+                      <input
+                        id="contact_name"
+                        type="text"
+                        name="contact_name"
+                        placeholder={ui.feedback.nameLabel}
+                        class="tuo-input"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        for="contact_email"
+                        class="text-ink-strong mb-1 block text-sm font-semibold">
+                        {ui.feedback.emailLabel}
+                      </label>
+                      <input
+                        id="contact_email"
+                        type="email"
+                        name="contact_email"
+                        placeholder={ui.feedback.emailLabel}
+                        class="tuo-input"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      for="contact_phone"
+                      class="text-ink-strong mb-1 block text-sm font-semibold">
+                      {ui.feedback.phoneLabel}
+                    </label>
+                    <input
+                      id="contact_phone"
+                      type="tel"
+                      name="contact_phone"
+                      placeholder={ui.feedback.phoneLabel}
+                      class="tuo-input"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      for="contact_message"
+                      class="text-ink-strong mb-1 block text-sm font-semibold">
+                      {ui.feedback.messageLabel}
+                    </label>
+                    <textarea
+                      id="contact_message"
+                      name="contact_message"
+                      rows="5"
+                      required
+                      placeholder={ui.feedback.messagePlaceholder}
+                      class="tuo-input"></textarea>
+                  </div>
+
+                  <Button type="submit">{ui.feedback.submit}</Button>
+                </form>
+              </Panel>
+            </Section>
+          )}
+        </>
+      );
+    }
+
+    default:
+      return null;
+  }
+})}

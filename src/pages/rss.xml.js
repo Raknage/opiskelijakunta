@@ -1,21 +1,21 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
 
-import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import { getBlogPostPath, getUi } from "@/i18n";
+import { blogPostToPlainDescription, getBlogPosts } from "@/lib/emdash/content";
 
 export async function GET(context) {
-  const posts = (await getCollection("posts")).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
+  const ui = getUi("fi");
+  const posts = await getBlogPosts("fi");
   return rss({
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    site: context.site,
+    title: ui.siteTitle,
+    description: ui.siteDescription,
+    site: context.site ?? context.url.origin,
     items: posts.map((post) => ({
-      title: post.data.title,
-      pubDate: post.data.date,
-      link: `/blog/${post.data.slug}/`,
-      content: post.data.content,
+      title: post.title,
+      pubDate: post.date,
+      link: `${getBlogPostPath("fi", post.slug)}/`,
+      description: blogPostToPlainDescription(post),
+      ...(post.htmlContent ? { content: post.htmlContent } : {}),
     })),
   });
 }

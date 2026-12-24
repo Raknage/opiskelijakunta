@@ -1,15 +1,18 @@
 ---
 import ProfileCard from "@/components/ui/ProfileCard.astro";
+import type { PartnerItem, PersonItem } from "@/lib/emdash/types";
 import type { Partners, People } from "@/lib/schemas";
 
 interface Props {
-  people?: People;
-  partners?: Partners;
+  people?: People | PersonItem[];
+  partners?: Partners | PartnerItem[];
   contained?: boolean;
   class?: string;
 }
 
 const { people, partners, contained = true, class: className = "" } = Astro.props;
+const peopleList = people ? (Array.isArray(people) ? people : Object.values(people)) : [];
+const partnerList = partners ? (Array.isArray(partners) ? partners : Object.values(partners)) : [];
 ---
 
 <div
@@ -19,27 +22,25 @@ const { people, partners, contained = true, class: className = "" } = Astro.prop
       : "grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2",
     className,
   ]}>
-  {people &&
-    Object.values(people).map((person) => (
-      <ProfileCard
-        name={person.name}
-        image={person.image}
-        subtitle={person.title}
-        description={person.role}
-        email={person.email}
-        phone={person.phone}
-      />
-    ))}
+  {peopleList.map((person) => (
+    <ProfileCard
+      name={person.name}
+      image={person.image}
+      subtitle={person.title}
+      description={person.role}
+      email={person.email}
+      phone={person.phone}
+    />
+  ))}
 
-  {partners &&
-    Object.values(partners).map((partner) => (
-      <ProfileCard
-        name={partner.name}
-        image={partner.image}
-        href={partner.link}
-        imageClass="bg-white"
-      />
-    ))}
+  {partnerList.map((partner) => (
+    <ProfileCard
+      name={partner.name}
+      image={partner.image}
+      href={partner.link}
+      imageClass="bg-white"
+    />
+  ))}
 
   <slot />
 </div>

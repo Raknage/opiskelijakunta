@@ -5,9 +5,9 @@ interface Props {
   /** Title of the collapsible */
   title: string;
   /** Add group name for only one in the same group to be expanded at a time */
-  group?: string;
-  open?: boolean;
-  class?: string;
+  group?: string | undefined;
+  open?: boolean | undefined;
+  class?: string | undefined;
 }
 
 const { title, group, open = false, class: className = "" } = Astro.props;

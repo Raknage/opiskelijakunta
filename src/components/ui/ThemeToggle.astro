@@ -1,20 +1,26 @@
 ---
 import { Contrast, Moon, Sun } from "@lucide/astro";
 
+import { DEFAULT_LOCALE, getUi, type Locale } from "@/i18n";
+
 interface Props {
   variant?: "desktop" | "mobile";
+  locale?: Locale;
   class?: string;
 }
 
-const { variant = "desktop", class: className = "" } = Astro.props;
+const { variant = "desktop", locale = DEFAULT_LOCALE, class: className = "" } = Astro.props;
+const ui = getUi(locale);
+const themeMetaJson = JSON.stringify(ui.theme);
 ---
 
 <button
   type="button"
   data-theme-toggle
   data-active-theme="default"
-  aria-label="Teema: Vaalea – vaihda tummaan teemaan"
-  title="Teema: Vaalea – vaihda tummaan teemaan"
+  data-theme-meta={themeMetaJson}
+  aria-label={ui.theme.default.ariaLabel}
+  title={ui.theme.default.title}
   class:list={[
     "rounded-control border-brand-accent/70 text-brand-ink hover:bg-brand-hover hover:text-brand-accent data-[active-theme=accessible]:bg-accent data-[active-theme=accessible]:text-accent-ink data-[active-theme=accessible]:border-accent data-[active-theme=dark]:bg-brand-hover data-[active-theme=dark]:text-brand-accent data-[active-theme=dark]:border-brand-accent inline-flex cursor-pointer items-center gap-2 border text-sm font-bold tracking-wide uppercase transition-colors",
     variant === "desktop" ? "px-3 py-1.5" : "w-full justify-center px-4 py-3",
@@ -23,7 +29,7 @@ const { variant = "desktop", class: className = "" } = Astro.props;
   <Sun size={18} aria-hidden="true" data-theme-icon="default" />
   <Moon size={18} aria-hidden="true" data-theme-icon="dark" class="hidden" />
   <Contrast size={18} aria-hidden="true" data-theme-icon="accessible" class="hidden" />
-  <span data-theme-toggle-label>Vaalea</span>
+  <span data-theme-toggle-label>{ui.theme.default.label}</span>
 </button>
 
 <script>
@@ -31,10 +37,16 @@ const { variant = "desktop", class: className = "" } = Astro.props;
   const THEMES = ["default", "dark", "accessible"] as const;
   type ThemeName = (typeof THEMES)[number];
 
-  const THEME_META: Record<
-    ThemeName,
-    { color: string; label: string; ariaLabel: string; title: string }
-  > = {
+  interface ThemeMetaEntry {
+    color: string;
+    label: string;
+    ariaLabel: string;
+    title: string;
+  }
+
+  type ThemeMetaMap = Record<ThemeName, ThemeMetaEntry>;
+
+  const FALLBACK_THEME_META: ThemeMetaMap = {
     default: {
       color: "#00AEC7",
       label: "Vaalea",
@@ -69,6 +81,20 @@ const { variant = "desktop", class: className = "" } = Astro.props;
     return THEMES[(idx + 1) % THEMES.length] ?? "default";
   }
 
+  function readButtonThemeMeta(btn: HTMLButtonElement): ThemeMetaMap {
+    const raw = btn.dataset.themeMeta;
+    if (!raw) return FALLBACK_THEME_META;
+    try {
+      const parsed = JSON.parse(raw) as Partial<ThemeMetaMap>;
+      if (parsed.default && parsed.dark && parsed.accessible) {
+        return parsed as ThemeMetaMap;
+      }
+    } catch {
+      // Fallback to defaults
+    }
+    return FALLBACK_THEME_META;
+  }
+
   function applyTheme(theme: ThemeName, persist = false) {
     document.documentElement.dataset.theme = theme;
 
@@ -80,13 +106,14 @@ const { variant = "desktop", class: className = "" } = Astro.props;
       }
     }
 
-    const config = THEME_META[theme];
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute("content", config.color);
+      meta.setAttribute("content", FALLBACK_THEME_META[theme].color);
     }
 
     document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
+      const themeMeta = readButtonThemeMeta(btn);
+      const config = themeMeta[theme];
       btn.dataset.activeTheme = theme;
       btn.setAttribute("aria-label", config.ariaLabel);
       btn.setAttribute("title", config.title);

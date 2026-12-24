@@ -1,9 +1,13 @@
 ---
+import { DEFAULT_LOCALE, getUi, type Locale } from "@/i18n";
+
 interface Props {
   date: Date;
+  locale?: Locale;
 }
 
-const { date } = Astro.props;
+const { date, locale = DEFAULT_LOCALE } = Astro.props;
+const dateLocale = getUi(locale).dateLocale;
 ---
 
-<time datetime={date.toISOString()}>{date.toLocaleDateString("fi-fi")}</time>
+<time datetime={date.toISOString()}>{date.toLocaleDateString(dateLocale)}</time>

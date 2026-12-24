@@ -2,6 +2,8 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
+import { isOptimizableRemoteImage } from "@/lib/emdash/images";
+
 interface Props {
   src: ImageMetadata | string;
   alt?: string;
@@ -18,9 +20,13 @@ const responsiveProps = {
   ...(sizes !== undefined && { sizes }),
   ...(layout !== undefined && { layout }),
 };
+const isStringSrc = typeof src === "string";
+const isOptimizable = isStringSrc && isOptimizableRemoteImage(src);
 ---
 
-{typeof src === "string" ? (
+{!isStringSrc ? (
+  <Image src={src} alt={alt} priority={priority} class:list={classes} {...responsiveProps} />
+) : isOptimizable ? (
   <Image
     src={src}
     alt={alt}
@@ -30,5 +36,11 @@ const responsiveProps = {
     {...responsiveProps}
   />
 ) : (
-  <Image src={src} alt={alt} priority={priority} class:list={classes} {...responsiveProps} />
+  <img
+    src={src}
+    alt={alt}
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+    class:list={classes}
+  />
 )}

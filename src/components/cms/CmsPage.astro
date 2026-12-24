@@ -1,0 +1,44 @@
+---
+import PageBlocks from "@/components/cms/PageBlocks.astro";
+import Section from "@/components/layout/Section.astro";
+import Button from "@/components/ui/Button.astro";
+import { getPagePath, getUi, type Locale, type PageKey } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getCmsPage } from "@/lib/emdash/content";
+
+interface Props {
+  pageKey: PageKey;
+  locale: Locale;
+}
+
+const { pageKey, locale } = Astro.props;
+const ui = getUi(locale);
+const page = await getCmsPage(pageKey, locale);
+const pagePath = getPagePath(locale, pageKey);
+
+if (!page) {
+  Astro.response.status = 404;
+}
+---
+
+{page ? (
+  <Layout
+    title={page.title}
+    description={page.description}
+    locale={locale}
+    emdashContent={{ collection: "pages", id: page.id, slug: page.slug }}>
+    <main class={page.pageKey === "home" ? "bg-surface" : ""}>
+      <PageBlocks blocks={page.layout} page={page} pagePath={pagePath} locale={locale} />
+    </main>
+  </Layout>
+) : (
+  <Layout title={ui.notFound.title} locale={locale}>
+    <main>
+      <Section width="narrow" padding="lg" containerClass="text-center space-y-6">
+        <h1>{ui.notFound.title}</h1>
+        <p>{ui.notFound.description}</p>
+        <Button href={getPagePath(locale, "home")}>{ui.notFound.backHome}</Button>
+      </Section>
+    </main>
+  </Layout>
+)}

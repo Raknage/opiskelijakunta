@@ -4,14 +4,46 @@ import cloudflare from "@astrojs/cloudflare";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
+import { d1, r2 } from "@emdash-cms/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import emdash from "emdash/astro";
 
 // https://astro.build/config
 export default defineConfig({
-  // outDir: "./.cloudflare/output",
+  output: "server",
   site: "https://opiskelijakunta.raknage.workers.dev/",
-  integrations: [mdx(), sitemap(), react()],
+
+  i18n: {
+    locales: ["fi", "en"],
+    defaultLocale: "fi",
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+
+  integrations: [
+    mdx(),
+    sitemap({
+      i18n: {
+        defaultLocale: "fi",
+        locales: {
+          fi: "fi-FI",
+          en: "en-GB",
+        },
+      },
+    }),
+    react(),
+    emdash({
+      database: d1({ binding: "DB" }),
+      storage: r2({ binding: "MEDIA" }),
+      admin: {
+        siteName: "TUO CMS",
+        footerLabel: "Opiskelijakunta TUO",
+      },
+      updateCheck: false,
+    }),
+  ],
 
   fonts: [
     {

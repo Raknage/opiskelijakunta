@@ -1,9 +1,9 @@
 ---
 interface Props {
-  id?: string;
-  overlap?: boolean;
-  padding?: "none" | "md" | "lg";
-  class?: string;
+  id?: string | undefined;
+  overlap?: boolean | undefined;
+  padding?: "none" | "md" | "lg" | undefined;
+  class?: string | undefined;
 }
 
 const { id, overlap = false, padding = "none", class: className = "" } = Astro.props;

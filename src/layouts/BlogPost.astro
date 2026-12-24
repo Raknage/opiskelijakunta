@@ -1,48 +1,81 @@
 ---
 import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
 
 import Button from "@/components/ui/Button.astro";
 import FormattedDate from "@/components/ui/FormattedDate.astro";
+import { DEFAULT_LOCALE, getPagePath, getUi, type AlternateUrls, type Locale } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
+import { isOptimizableRemoteImage } from "@/lib/emdash/images";
 
-type Props = CollectionEntry<"posts">["data"];
+interface Props {
+  title: string;
+  date: Date;
+  featuredImageUrl?: string | undefined;
+  featuredImageAlt?: string | undefined;
+  locale?: Locale | undefined;
+  alternateUrls?: Partial<AlternateUrls> | undefined;
+  emdashContent?:
+    | {
+        collection: string;
+        id: string;
+        slug: string | null;
+      }
+    | undefined;
+}
 
-const { title, date, featuredImage } = Astro.props;
+const {
+  title,
+  date,
+  featuredImageUrl,
+  featuredImageAlt,
+  locale = DEFAULT_LOCALE,
+  alternateUrls,
+  emdashContent,
+} = Astro.props;
+
+const ui = getUi(locale);
+const blogIndexHref = getPagePath(locale, "blog");
 ---
 
-<Layout title={title}>
+<Layout title={title} locale={locale} alternateUrls={alternateUrls} emdashContent={emdashContent}>
   <main class="mx-auto w-11/12 max-w-4xl py-10">
     <div class="mb-6">
       <a
-        href="/blogi/"
+        href={blogIndexHref}
         class="text-link hover:text-link-hover inline-flex items-center gap-2 font-bold transition-colors">
-        ← Takaisin uutisiin ja blogeihin
+        {ui.blog.backToBlog}
       </a>
     </div>
 
     <article class="rounded-card shadow-tuo-md bg-surface-elevated p-6 md:p-10">
-      {featuredImage && (
+      {featuredImageUrl && (
         <div class="mb-8 overflow-hidden rounded-lg">
-          <Image
-            class="h-auto w-full object-cover"
-            src={featuredImage.node.guid}
-            alt={featuredImage.node.title || title}
-            sizes="(min-width: 896px) 816px, 92vw"
-            priority
-            inferSize
-          />
+          {isOptimizableRemoteImage(featuredImageUrl) ? (
+            <Image
+              class="h-auto w-full object-cover"
+              src={featuredImageUrl}
+              alt={featuredImageAlt || title}
+              sizes="(min-width: 896px) 816px, 92vw"
+              priority
+              inferSize
+            />
+          ) : (
+            <img
+              class="h-auto w-full object-cover"
+              src={featuredImageUrl}
+              alt={featuredImageAlt || title}
+              loading="eager"
+              decoding="async"
+            />
+          )}
         </div>
       )}
 
       <header class="border-border mb-8 border-b pb-6">
         <p class="text-ink-muted text-sm font-bold uppercase">
-          <FormattedDate date={date} />
+          <FormattedDate date={date} locale={locale} />
         </p>
-        <h1
-          class="text-heading mt-2 text-3xl leading-tight font-black md:text-5xl"
-          set:html={title}
-        />
+        <h1 class="text-heading mt-2 text-3xl leading-tight font-black md:text-5xl">{title}</h1>
       </header>
 
       <div class="prose prose-neutral prose-headings:text-heading prose-a:text-link hover:prose-a:text-link-hover prose-img:rounded-card text-ink max-w-none">
@@ -51,7 +84,7 @@ const { title, date, featuredImage } = Astro.props;
     </article>
 
     <div class="mt-8 flex justify-center">
-      <Button href="/blogi/">Kaikki julkaisut</Button>
+      <Button href={blogIndexHref}>{ui.blog.allPosts}</Button>
     </div>
   </main>
 </Layout>

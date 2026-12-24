@@ -1,27 +1,74 @@
 ---
+import type { PublicPageContext } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart } from "emdash/ui";
+
 import BaseHead from "@/components/layout/BaseHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import DesignReference from "@/components/sections/DesignReference.astro";
 import BackToTop from "@/components/ui/BackToTop.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import { getLocaleFromUrl, getUi, type AlternateUrls, type Locale } from "@/i18n";
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+  locale?: Locale | undefined;
+  alternateUrls?: Partial<AlternateUrls> | undefined;
+  emdashContent?:
+    | {
+        collection: string;
+        id: string;
+        slug: string | null;
+      }
+    | undefined;
+}
 
 const isDev = import.meta.env.DEV;
-const { title = SITE_TITLE } = Astro.props;
+const locale = Astro.props.locale ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(locale);
+const title = Astro.props.title ?? ui.siteTitle;
+const description = Astro.props.description ?? ui.siteDescription;
+const fullTitle = title.includes("TUO") ? title : `${title} | TUO`;
+const siteBase = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).href;
+
+const emdashPage: PublicPageContext = {
+  url: canonicalUrl,
+  path: Astro.url.pathname,
+  locale,
+  kind: Astro.props.emdashContent ? "content" : "custom",
+  pageType: Astro.props.emdashContent ? Astro.props.emdashContent.collection : "page",
+  title: fullTitle,
+  pageTitle: title,
+  description,
+  canonical: canonicalUrl,
+  image: null,
+  siteName: ui.siteTitle,
+  siteUrl: siteBase.origin,
+  ...(Astro.props.emdashContent ? { content: Astro.props.emdashContent } : {}),
+};
 ---
 
 <!doctype html>
-<html lang="fi">
+<html lang={locale}>
   <head>
-    <BaseHead title={`${title} | TUO`} description={SITE_DESCRIPTION} />
+    <BaseHead
+      title={fullTitle}
+      description={description}
+      locale={locale}
+      alternateUrls={Astro.props.alternateUrls}
+      emdashPage={emdashPage}
+    />
   </head>
   <body id="top" class="flex min-h-dvh flex-col">
-    <Header />
+    <EmDashBodyStart page={emdashPage} />
+    <Header locale={locale} alternateUrls={Astro.props.alternateUrls} />
     <div class="flex-1">
       <slot />
     </div>
-    <Footer />
-    <BackToTop />
+    <Footer locale={locale} />
+    <BackToTop locale={locale} />
     {isDev && <DesignReference />}
+    <EmDashBodyEnd page={emdashPage} />
   </body>
 </html>

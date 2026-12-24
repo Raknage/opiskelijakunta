@@ -8,12 +8,15 @@ import type {
   WPFetchedMenus,
 } from "./schemas";
 
-const apiUrl = import.meta.env.WPGRAPHQL_URL;
-
 export async function fetchQuery<T>(
   query: string,
-  variables: Record<string, any> = {},
+  variables: Record<string, unknown> = {},
 ): Promise<T> {
+  const apiUrl = import.meta.env.WPGRAPHQL_URL?.trim();
+  if (!apiUrl) {
+    throw new Error("WPGRAPHQL_URL is not configured");
+  }
+
   const res = await fetch(apiUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -24,10 +27,13 @@ export async function fetchQuery<T>(
     throw new Error(`WordPress API error: ${res.status}`);
   }
 
-  const { data, errors } = (await res.json()) as { data: T; errors?: any[] };
+  const { data, errors } = (await res.json()) as {
+    data: T;
+    errors?: Array<{ message?: string }>;
+  };
 
-  if (errors) {
-    throw new Error(`GraphQL Error: ${errors[0].message}`);
+  if (errors && errors.length > 0) {
+    throw new Error(`GraphQL Error: ${errors[0]?.message ?? "Unknown error"}`);
   }
 
   return data;

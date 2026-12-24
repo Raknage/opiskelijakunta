@@ -2,12 +2,14 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
+import { isOptimizableRemoteImage } from "@/lib/emdash/images";
+
 interface Props {
   title: string;
-  img?: ImageMetadata | string;
-  variant?: "home" | "page";
-  overlay?: boolean;
-  class?: string;
+  img?: ImageMetadata | string | undefined;
+  variant?: "home" | "page" | undefined;
+  overlay?: boolean | undefined;
+  class?: string | undefined;
 }
 
 const DEFAULT_IMAGES = {
@@ -24,6 +26,8 @@ const {
 } = Astro.props;
 
 const imageClass = "absolute inset-0 -z-20 h-full w-full object-cover object-center";
+const isStringImg = typeof img === "string";
+const isOptimizable = isStringImg && isOptimizableRemoteImage(img);
 ---
 
 <section
@@ -34,10 +38,19 @@ const imageClass = "absolute inset-0 -z-20 h-full w-full object-cover object-cen
       : "pt-24 pb-10 sm:pt-32 sm:pb-12",
     className,
   ]}>
-  {typeof img === "string" ? (
+  {!isStringImg ? (
+    <Image src={img} alt="" layout="full-width" priority class={imageClass} />
+  ) : isOptimizable ? (
     <Image src={img} alt="" layout="full-width" priority class={imageClass} inferSize />
   ) : (
-    <Image src={img} alt="" layout="full-width" priority class={imageClass} />
+    <img
+      src={img}
+      alt=""
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+      class={imageClass}
+    />
   )}
   {overlay && (
     <div

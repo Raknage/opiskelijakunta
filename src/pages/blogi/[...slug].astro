@@ -1,20 +1,7 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import BlogPostPage from "@/components/cms/BlogPostPage.astro";
 
-import BlogPost from "../../layouts/BlogPost.astro";
-
-export async function getStaticPaths() {
-  const posts = await getCollection("posts");
-  return posts.map((post) => ({
-    params: { slug: post.data.slug },
-    props: post,
-  }));
-}
-type Props = CollectionEntry<"posts">;
-
-const post = Astro.props;
+const slug = Astro.params.slug ?? "";
 ---
 
-<BlogPost {...post.data}>
-  <Fragment set:html={post.data.content} />
-</BlogPost>
+<BlogPostPage slug={slug} locale="fi" />

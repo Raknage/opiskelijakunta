@@ -13,10 +13,20 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
 # environment variables
 .env
 .env.production
+
+# local EmDash sqlite, generated migration manifest, generated types & uploads (keep .emdash/seed.json committed)
+data.db
+data.db-shm
+data.db-wal
+uploads/
+emdash-env.d.ts
+.emdash/migrations.json
+.emdash/*.db
+.emdash/*.db-shm
+.emdash/*.db-wal
 
 # macOS-specific files
 .DS_Store

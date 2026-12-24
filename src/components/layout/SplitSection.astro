@@ -5,17 +5,17 @@ import Section from "@/components/layout/Section.astro";
 import MediaImage from "@/components/ui/MediaImage.astro";
 
 interface Props {
-  id?: string;
-  title?: string;
-  img?: ImageMetadata | string;
-  alt?: string;
-  priority?: boolean;
-  reverse?: boolean;
-  reverseMobile?: boolean;
-  mediaWidth?: "half" | "third" | "two-thirds";
-  surface?: "none" | "default" | "elevated" | "brand";
-  align?: "center" | "start";
-  class?: string;
+  id?: string | undefined;
+  title?: string | undefined;
+  img?: ImageMetadata | string | undefined;
+  alt?: string | undefined;
+  priority?: boolean | undefined;
+  reverse?: boolean | undefined;
+  reverseMobile?: boolean | undefined;
+  mediaWidth?: "half" | "third" | "two-thirds" | undefined;
+  surface?: "none" | "default" | "elevated" | "brand" | undefined;
+  align?: "center" | "start" | undefined;
+  class?: string | undefined;
 }
 
 const {

@@ -1,0 +1,95 @@
+---
+import Section from "@/components/layout/Section.astro";
+import Hero from "@/components/sections/Hero.astro";
+import BlogCard from "@/components/ui/BlogCard.astro";
+import { getUi, type Locale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getBlogPosts } from "@/lib/emdash/content";
+import type { BlogPostItem } from "@/lib/emdash/types";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const posts = await getBlogPosts(locale);
+
+const BATCH_SIZE = 6;
+const initialPosts = posts.slice(0, BATCH_SIZE);
+const deferredBatches: BlogPostItem[][] = [];
+
+for (let i = BATCH_SIZE; i < posts.length; i += BATCH_SIZE) {
+  deferredBatches.push(posts.slice(i, i + BATCH_SIZE));
+}
+---
+
+<Layout title={ui.blog.pageTitle} locale={locale}>
+  <main>
+    <Hero title={ui.blog.pageTitle} />
+
+    <Section>
+      {initialPosts.length > 0 ? (
+        <div id="blog-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {initialPosts.map((post) => (
+            <BlogCard post={post} locale={locale} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-ink-muted text-center">{ui.blog.empty}</p>
+      )}
+
+      {deferredBatches.map((batch) => (
+        <template data-blog-batch>
+          {batch.map((post) => (
+            <BlogCard post={post} locale={locale} />
+          ))}
+        </template>
+      ))}
+
+      {deferredBatches.length > 0 && (
+        <div
+          id="blog-load-sentinel"
+          class="text-ink-muted flex justify-center py-8 text-sm font-semibold"
+          aria-live="polite">
+          <span>{ui.blog.loadingMore}</span>
+        </div>
+      )}
+    </Section>
+  </main>
+</Layout>
+
+<script>
+  const grid = document.getElementById("blog-grid");
+  const sentinel = document.getElementById("blog-load-sentinel");
+
+  if (grid && sentinel) {
+    const loadNextBatch = () => {
+      const nextTemplate = document.querySelector<HTMLTemplateElement>("template[data-blog-batch]");
+      if (!nextTemplate) {
+        observer.disconnect();
+        sentinel.remove();
+        return;
+      }
+
+      grid.appendChild(nextTemplate.content.cloneNode(true));
+      nextTemplate.remove();
+
+      if (!document.querySelector("template[data-blog-batch]")) {
+        observer.disconnect();
+        sentinel.remove();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadNextBatch();
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    observer.observe(sentinel);
+  }
+</script>

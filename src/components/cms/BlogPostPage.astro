@@ -1,0 +1,61 @@
+---
+import { PortableText } from "emdash/ui";
+
+import Section from "@/components/layout/Section.astro";
+import Button from "@/components/ui/Button.astro";
+import { getBlogPostPath, getPagePath, getUi, type AlternateUrls, type Locale } from "@/i18n";
+import BlogPost from "@/layouts/BlogPost.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getBlogPostBySlug } from "@/lib/emdash/content";
+
+interface Props {
+  slug: string;
+  locale: Locale;
+}
+
+const { slug, locale } = Astro.props;
+const ui = getUi(locale);
+const post = await getBlogPostBySlug(slug, locale);
+
+if (!post) {
+  Astro.response.status = 404;
+}
+
+const alternateUrls: Partial<AlternateUrls> | undefined = post
+  ? {
+      fi: post.alternateSlugs?.fi
+        ? getBlogPostPath("fi", post.alternateSlugs.fi)
+        : getPagePath("fi", "blog"),
+      en: post.alternateSlugs?.en
+        ? getBlogPostPath("en", post.alternateSlugs.en)
+        : getPagePath("en", "blog"),
+    }
+  : undefined;
+---
+
+{post ? (
+  <BlogPost
+    title={post.title}
+    date={post.date}
+    featuredImageUrl={post.featuredImageUrl}
+    featuredImageAlt={post.featuredImageAlt}
+    locale={locale}
+    alternateUrls={alternateUrls}
+    emdashContent={{ collection: "posts", id: post.id, slug: post.slug }}>
+    {post.portableText && post.portableText.length > 0 ? (
+      <PortableText value={post.portableText} />
+    ) : post.htmlContent ? (
+      <Fragment set:html={post.htmlContent} />
+    ) : null}
+  </BlogPost>
+) : (
+  <Layout title={ui.notFound.title} locale={locale}>
+    <main>
+      <Section width="narrow" padding="lg" containerClass="text-center space-y-6">
+        <h1>{ui.notFound.title}</h1>
+        <p>{ui.notFound.description}</p>
+        <Button href={getPagePath(locale, "blog")}>{ui.blog.allPosts}</Button>
+      </Section>
+    </main>
+  </Layout>
+)}

@@ -1,19 +1,25 @@
 ---
-import { resolveSubmenuLink } from "@/lib/navigation";
-import type { PageProps } from "@/schemas";
+import { DEFAULT_LOCALE, getUi, type Locale } from "@/i18n";
+import { resolveNavLink, type NavSubmenuItem } from "@/lib/navigation";
 
-type Props = Pick<PageProps, "path" | "submenu"> & {
+interface Props {
+  path: string;
+  submenu?: NavSubmenuItem[];
+  locale?: Locale;
   class?: string;
-};
+}
 
-const { path, submenu = [], class: className = "" } = Astro.props;
+const { path, submenu = [], locale = DEFAULT_LOCALE, class: className = "" } = Astro.props;
+const ui = getUi(locale);
 ---
 
 {submenu.length > 0 && (
-  <nav aria-label="Sivun sisällys" class:list={["bg-surface hidden px-4 py-3 lg:block", className]}>
+  <nav
+    aria-label={ui.nav.pageNavLabel}
+    class:list={["bg-surface hidden px-4 py-3 lg:block", className]}>
     <ul class="flex flex-wrap justify-center gap-7">
       {submenu.map((anchor) => {
-        const { href, external } = resolveSubmenuLink(path, anchor);
+        const { href, external } = resolveNavLink(path, anchor);
         return (
           <li>
             <a

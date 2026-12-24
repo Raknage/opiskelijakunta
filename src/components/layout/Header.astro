@@ -1,10 +1,20 @@
 ---
 import logo from "@/assets/logo/tuo-logo.png";
 import Navigation from "@/components/layout/Navigation.astro";
+import { DEFAULT_LOCALE, getPagePath, getUi, type AlternateUrls, type Locale } from "@/i18n";
+
+interface Props {
+  locale?: Locale | undefined;
+  alternateUrls?: Partial<AlternateUrls> | undefined;
+}
+
+const { locale = DEFAULT_LOCALE, alternateUrls } = Astro.props;
+const ui = getUi(locale);
+const homeHref = getPagePath(locale, "home");
 ---
 
 <header class="bg-brand sticky top-0 z-30 flex w-full items-center justify-between px-4 text-base font-bold uppercase shadow-sm">
-  <a href="/" class="mr-6 flex shrink-0 items-center py-2">
+  <a href={homeHref} class="mr-6 flex shrink-0 items-center py-2">
     <img
       src={logo.src}
       width={logo.width}
@@ -13,10 +23,10 @@ import Navigation from "@/components/layout/Navigation.astro";
       fetchpriority="high"
       loading="eager"
       decoding="async"
-      alt="Turun ammattikorkeakoulun opiskelijakunta - TUO"
+      alt={ui.logoAlt}
     />
   </a>
   <div class="xl:flex xl:w-full xl:justify-center">
-    <Navigation />
+    <Navigation locale={locale} alternateUrls={alternateUrls} />
   </div>
 </header>

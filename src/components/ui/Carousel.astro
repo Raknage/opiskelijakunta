@@ -1,12 +1,15 @@
 ---
 import { ChevronLeft, ChevronRight } from "@lucide/astro";
 
+import { DEFAULT_LOCALE, getUi, type Locale } from "@/i18n";
+
 interface Props {
   variant?: "single" | "strip";
   buttons?: boolean;
   autoplay?: boolean;
   delay?: number;
   loop?: boolean;
+  locale?: Locale;
   class?: string;
 }
 
@@ -16,8 +19,11 @@ const {
   autoplay = true,
   delay = 3500,
   loop = true,
+  locale = DEFAULT_LOCALE,
   class: className = "",
 } = Astro.props;
+
+const ui = getUi(locale);
 ---
 
 <div
@@ -44,14 +50,14 @@ const {
       <button
         type="button"
         data-carousel-prev
-        aria-label="Edellinen"
+        aria-label={ui.carousel.prev}
         class="bg-brand/90 text-brand-accent hover:bg-brand-hover shadow-tuo-md absolute top-1/2 left-2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors">
         <ChevronLeft size={22} aria-hidden="true" />
       </button>
       <button
         type="button"
         data-carousel-next
-        aria-label="Seuraava"
+        aria-label={ui.carousel.next}
         class="bg-brand/90 text-brand-accent hover:bg-brand-hover shadow-tuo-md absolute top-1/2 right-2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors">
         <ChevronRight size={22} aria-hidden="true" />
       </button>

@@ -1,11 +1,28 @@
-import type { PagePropsOutput } from "@/schemas";
+export interface NavSubmenuItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
 
-export type SubmenuItem = PagePropsOutput["submenu"][number];
+export interface NavPageItem {
+  title: string;
+  url: string;
+  navOrder: number;
+  submenu: NavSubmenuItem[];
+}
 
-export function resolveSubmenuLink(pagePath: string, item: SubmenuItem) {
-  const normalizedBase = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
-  if ("id" in item) {
-    return { href: `${normalizedBase}/${item.id}`, external: false as const };
+export function resolveNavLink(pagePath: string, item: { href: string; external?: boolean }) {
+  const isExternal =
+    item.external === true || item.href.startsWith("http://") || item.href.startsWith("https://");
+
+  if (isExternal) {
+    return { href: item.href, external: true as const };
   }
-  return { href: item.url, external: true as const };
+
+  if (item.href.startsWith("#")) {
+    const normalizedBase = pagePath === "/" ? "" : pagePath.replace(/\/$/, "");
+    return { href: `${normalizedBase}/${item.href}`, external: false as const };
+  }
+
+  return { href: item.href, external: false as const };
 }
