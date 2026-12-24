@@ -3,6 +3,7 @@ import BaseHead from "@/components/layout/BaseHead.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import DesignReference from "@/components/sections/DesignReference.astro";
+import BackToTop from "@/components/ui/BackToTop.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
 
 const isDev = import.meta.env.DEV;
@@ -14,12 +15,13 @@ const { title = SITE_TITLE } = Astro.props;
   <head>
     <BaseHead title={`${title} | TUO`} description={SITE_DESCRIPTION} />
   </head>
-  <body class="flex min-h-dvh flex-col">
+  <body id="top" class="flex min-h-dvh flex-col">
     <Header />
     <div class="flex-1">
       <slot />
     </div>
     <Footer />
+    <BackToTop />
     {isDev && <DesignReference />}
   </body>
 </html>

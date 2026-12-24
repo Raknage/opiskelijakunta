@@ -1,0 +1,116 @@
+---
+import { ArrowUp } from "@lucide/astro";
+
+interface Props {
+  href?: string;
+  label?: string;
+}
+
+const { href = "#top", label = "Takaisin ylös" } = Astro.props;
+---
+
+<a
+  href={href}
+  aria-label={label}
+  title={label}
+  class="back-to-top bg-brand text-brand-accent hover:bg-brand-hover shadow-tuo-lg hover:shadow-tuo-xl fixed right-5 bottom-5 z-20 inline-flex size-12 items-center justify-center rounded-full transition-[background-color,box-shadow] sm:right-6 sm:bottom-6">
+  <svg
+    class="pointer-events-none absolute inset-0 size-full -rotate-90"
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden="true">
+    <circle
+      cx="24"
+      cy="24"
+      r="22"
+      stroke="currentColor"
+      stroke-opacity="0.25"
+      stroke-width="3"></circle>
+    <circle
+      class="back-to-top-progress"
+      cx="24"
+      cy="24"
+      r="22"
+      pathLength="100"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"></circle>
+  </svg>
+  <ArrowUp size={22} stroke-width={2.5} aria-hidden="true" />
+</a>
+
+<style>
+  .back-to-top-progress {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .back-to-top {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      animation: back-to-top-reveal linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 200px 360px;
+    }
+
+    .back-to-top-progress {
+      stroke-dashoffset: 100;
+      animation: back-to-top-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @keyframes back-to-top-reveal {
+    0% {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(0.75rem);
+    }
+
+    1% {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    100% {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes back-to-top-progress {
+    from {
+      stroke-dashoffset: 100;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes back-to-top-reveal {
+      0% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      1% {
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      100% {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
+  }
+</style>
