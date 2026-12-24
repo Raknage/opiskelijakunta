@@ -26,11 +26,11 @@ const { title, date, featuredImage } = Astro.props;
         <div class="mb-8 overflow-hidden rounded-lg">
           <Image
             class="h-auto w-full object-cover"
-            width={1020}
-            height={510}
             src={featuredImage.node.guid}
             alt={featuredImage.node.title || title}
-            loading="eager"
+            sizes="(min-width: 896px) 816px, 92vw"
+            priority
+            inferSize
           />
         </div>
       )}

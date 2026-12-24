@@ -1,12 +1,15 @@
 ---
+import type { ImageMetadata } from "astro";
+
 import Section from "@/components/layout/Section.astro";
 import MediaImage from "@/components/ui/MediaImage.astro";
 
 interface Props {
   id?: string;
   title?: string;
-  img?: string;
+  img?: ImageMetadata | string;
   alt?: string;
+  priority?: boolean;
   reverse?: boolean;
   reverseMobile?: boolean;
   mediaWidth?: "half" | "third" | "two-thirds";
@@ -20,6 +23,7 @@ const {
   title,
   img,
   alt = "",
+  priority = false,
   reverse = false,
   reverseMobile = false,
   mediaWidth = "half",
@@ -39,6 +43,11 @@ const gridColsMap = {
     ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
     : "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]",
 };
+const mediaSizesMap = {
+  half: "(min-width: 1280px) 616px, (min-width: 1024px) 45vw, 92vw",
+  third: "(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 92vw",
+  "two-thirds": "(min-width: 1280px) 832px, (min-width: 1024px) 60vw, 92vw",
+} as const;
 ---
 
 <Section id={id} surface={surface} class={className}>
@@ -59,7 +68,11 @@ const gridColsMap = {
           reverseMobile && "order-first",
           reverse ? "lg:order-last" : "lg:order-first",
         ]}>
-        <slot name="media">{img && <MediaImage src={img} alt={alt} />}</slot>
+        <slot name="media">
+          {img && (
+            <MediaImage src={img} alt={alt} sizes={mediaSizesMap[mediaWidth]} priority={priority} />
+          )}
+        </slot>
       </div>
     </div>
   ) : (

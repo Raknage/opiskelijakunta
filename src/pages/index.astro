@@ -112,12 +112,11 @@ const partnerSlides = [
               rel={item.external ? "noopener noreferrer" : undefined}
               class="bg-surface-elevated rounded-card shadow-tuo-md hover:shadow-tuo-lg block aspect-square overflow-hidden transition-all duration-200 hover:-translate-y-0.5">
               <Image
-                height={250}
-                width={250}
-                decoding="async"
                 src={item.src}
                 alt={item.alt}
+                sizes="(min-width: 1024px) 235px, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 55vw"
                 class="h-full w-full object-contain"
+                inferSize
               />
             </a>
           </div>

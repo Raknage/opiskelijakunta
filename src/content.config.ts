@@ -1,7 +1,7 @@
 import { file } from "astro/loaders";
 import { defineCollection } from "astro:content";
 
-import { partnersSchema, peopleSchema } from "./lib/schemas";
+import { createPartnersSchema, peopleSchema } from "./lib/schemas";
 import { wpPostsLoader } from "./lib/wordpress/loaders";
 import { postSchema } from "./lib/wordpress/schemas";
 
@@ -16,6 +16,6 @@ export const collections = {
   }),
   partners: defineCollection({
     loader: file("src/content/kumppanit.yml"),
-    schema: partnersSchema,
+    schema: ({ image }) => createPartnersSchema(image),
   }),
 };

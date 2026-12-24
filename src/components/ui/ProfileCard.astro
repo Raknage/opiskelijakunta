@@ -1,9 +1,10 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
 interface Props {
   name: string;
-  image: string;
+  image: ImageMetadata | string;
   subtitle?: string | undefined;
   description?: string | undefined;
   email?: string | undefined;
@@ -24,6 +25,17 @@ const {
   imageClass = "",
   class: className = "",
 } = Astro.props;
+
+const avatarSizes = "(min-width: 640px) 288px, 256px";
+const avatarWidths = [288, 576];
+const linkedImageClasses = [
+  "shadow-tuo-md mb-4 aspect-square w-full rounded-full object-cover transition-transform duration-200 group-hover:scale-103",
+  imageClass,
+];
+const plainImageClasses = [
+  "shadow-tuo-md mb-4 aspect-square w-full rounded-full object-cover",
+  imageClass,
+];
 ---
 
 <div class:list={["flex w-64 max-w-full flex-col items-center text-center sm:w-72", className]}>
@@ -32,30 +44,47 @@ const {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      class="group flex flex-col items-center text-center">
-      <Image
-        loading="lazy"
-        decoding="async"
-        src={image}
-        alt={name}
-        class:list={[
-          "shadow-tuo-md mb-4 rounded-full transition-transform duration-200 group-hover:scale-103",
-          imageClass,
-        ]}
-        inferSize
-      />
+      class="group flex w-full flex-col items-center text-center">
+      {typeof image === "string" ? (
+        <Image
+          src={image}
+          alt={name}
+          widths={avatarWidths}
+          sizes={avatarSizes}
+          class:list={linkedImageClasses}
+          inferSize
+        />
+      ) : (
+        <Image
+          src={image}
+          alt={name}
+          widths={avatarWidths}
+          sizes={avatarSizes}
+          class:list={linkedImageClasses}
+        />
+      )}
       <h5 class="group-hover:text-link-hover uppercase transition-colors">{name}</h5>
     </a>
   ) : (
     <>
-      <Image
-        loading="lazy"
-        decoding="async"
-        src={image}
-        alt={name}
-        class:list={["shadow-tuo-md mb-4 rounded-full", imageClass]}
-        inferSize
-      />
+      {typeof image === "string" ? (
+        <Image
+          src={image}
+          alt={name}
+          widths={avatarWidths}
+          sizes={avatarSizes}
+          class:list={plainImageClasses}
+          inferSize
+        />
+      ) : (
+        <Image
+          src={image}
+          alt={name}
+          widths={avatarWidths}
+          sizes={avatarSizes}
+          class:list={plainImageClasses}
+        />
+      )}
       <h5 class="uppercase">{name}</h5>
     </>
   )}

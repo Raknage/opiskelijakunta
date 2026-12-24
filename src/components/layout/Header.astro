@@ -1,20 +1,22 @@
 ---
-import { Image } from "astro:assets";
-
+import logo from "@/assets/logo/tuo-logo.png";
 import Navigation from "@/components/layout/Navigation.astro";
 ---
 
 <header class="bg-brand sticky top-0 z-30 flex w-full items-center justify-between px-4 text-base font-bold uppercase shadow-sm">
   <a href="/" class="mr-6 flex shrink-0 items-center py-2">
-    <Image
+    <img
+      src={logo.src}
+      width={logo.width}
+      height={logo.height}
       class="w-60 sm:w-72"
-      inferSize
       fetchpriority="high"
+      loading="eager"
       decoding="async"
-      src="https://opiskelijakunta.net/wp-content/uploads/2022/08/tuo-logo-min-2.png"
       alt="Turun ammattikorkeakoulun opiskelijakunta - TUO"
     />
   </a>
-
-  <Navigation />
+  <div class="xl:flex xl:w-full xl:justify-center">
+    <Navigation />
+  </div>
 </header>

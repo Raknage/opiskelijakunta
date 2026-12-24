@@ -1,4 +1,5 @@
 import { z } from "astro/zod";
+import type { ImageFunction } from "astro:content";
 
 const personSchema = z.object({
   name: z.string(),
@@ -16,15 +17,16 @@ export type Person = z.infer<typeof personSchema>;
 export type People = z.infer<typeof peopleSchema>;
 export type Section = z.infer<typeof sectionSchema>;
 
-const partnerSchema = z.object({
-  name: z.string(),
-  image: z.string(),
-  link: z.url().optional(),
-});
+export const createPartnersSchema = (image: ImageFunction) =>
+  z.record(
+    z.string(),
+    z.object({
+      name: z.string(),
+      image: image(),
+      link: z.url().optional(),
+    }),
+  );
 
-export const partnersSchema = z.record(z.string(), partnerSchema);
-export const associationsSchema = z.record(z.string(), partnersSchema);
-
-export type Partner = z.infer<typeof partnerSchema>;
-export type Partners = z.infer<typeof partnersSchema>;
-export type Associations = z.infer<typeof associationsSchema>;
+export type Partners = z.infer<ReturnType<typeof createPartnersSchema>>;
+export type Partner = Partners[string];
+export type Associations = Record<string, Partners>;

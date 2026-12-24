@@ -227,10 +227,10 @@ export const props: PageProps = {
       <div slot="media" class="rounded-card shadow-tuo-md overflow-hidden">
         <Carousel>
           <Image
-            decoding="async"
             src="https://opiskelijakunta.net/wp-content/uploads/2025/09/HAALARIMERKIT-4.jpg"
             alt="Haalarimerkit"
-            inferSize={true}
+            sizes="(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 92vw"
+            inferSize
           />
         </Carousel>
       </div>

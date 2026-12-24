@@ -74,11 +74,14 @@ export default defineConfig({
 
   image: {
     domains: ["opiskelijakunta.net", "cms.raknage.com"],
+    layout: "constrained",
+    breakpoints: [320, 480, 640, 768, 1024, 1280, 1600, 1920],
+    responsiveStyles: false,
   },
 
   vite: {
     plugins: [tailwindcss()],
   },
 
-  adapter: cloudflare(),
+  adapter: cloudflare({ imageService: "compile" }),
 });
