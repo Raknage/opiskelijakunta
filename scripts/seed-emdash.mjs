@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generates and validates `.emdash/seed.json` (FI + EN pages, people, partners, blog posts),
- * and applies it directly to a local SQLite / Wrangler D1 database file when present.
+ * and applies it directly to a local SQLite / Cloudflare D1 database file when present.
  *
  * Usage:
  *   pnpm seed:emdash                 # Generate & validate .emdash/seed.json (+ apply if local DB exists)
@@ -58,10 +58,7 @@ function buildSeedFile() {
 }
 
 function findLocalD1SqliteFile(root) {
-  const candidates = [
-    join(root, ".wrangler", "state", "v3", "d1", "miniflare-D1DatabaseObject"),
-    join(root, ".cloudflare", "state", "v3", "d1", "miniflare-D1DatabaseObject"),
-  ];
+  const candidates = [join(root, ".cloudflare", "state", "v3", "d1", "miniflare-D1DatabaseObject")];
 
   for (const dir of candidates) {
     if (!existsSync(dir)) continue;

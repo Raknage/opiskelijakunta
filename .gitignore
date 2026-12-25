@@ -34,5 +34,6 @@ emdash-env.d.ts
 # jetbrains setting folder
 .idea/
 
-.wrangler/
-worker-configuration.d.ts
+# local Cloudflare secrets
+.dev.vars
+.dev.vars.*

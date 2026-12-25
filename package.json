@@ -46,8 +46,7 @@
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "0.8.1",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "wrangler": "^4.176.2"
+    "vite-plus": "catalog:"
   },
   "prettier": {
     "bracketSameLine": true,
