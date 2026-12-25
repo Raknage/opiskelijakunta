@@ -12,15 +12,10 @@ interface Props {
   class?: string | undefined;
 }
 
-const DEFAULT_IMAGES = {
-  home: "https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-12-min-1.jpg",
-  page: "https://opiskelijakunta.net/wp-content/uploads/2022/10/Nimeton-suunn.malli-9-min.jpg",
-} as const;
-
 const {
   title,
   variant = "page",
-  img = DEFAULT_IMAGES[variant],
+  img,
   overlay = variant !== "home",
   class: className = "",
 } = Astro.props;
@@ -32,26 +27,27 @@ const isOptimizable = isStringImg && isOptimizableRemoteImage(img);
 
 <section
   class:list={[
-    "relative isolate overflow-clip text-white",
+    "bg-brand relative isolate overflow-clip text-white",
     variant === "home"
       ? "pt-36 pb-20 sm:pt-44 sm:pb-24 lg:pt-52 lg:pb-28"
       : "pt-24 pb-10 sm:pt-32 sm:pb-12",
     className,
   ]}>
-  {!isStringImg ? (
-    <Image src={img} alt="" layout="full-width" priority class={imageClass} />
-  ) : isOptimizable ? (
-    <Image src={img} alt="" layout="full-width" priority class={imageClass} inferSize />
-  ) : (
-    <img
-      src={img}
-      alt=""
-      fetchpriority="high"
-      loading="eager"
-      decoding="async"
-      class={imageClass}
-    />
-  )}
+  {img &&
+    (!isStringImg ? (
+      <Image src={img} alt="" layout="full-width" priority class={imageClass} />
+    ) : isOptimizable ? (
+      <Image src={img} alt="" layout="full-width" priority class={imageClass} inferSize />
+    ) : (
+      <img
+        src={img}
+        alt=""
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+        class={imageClass}
+      />
+    ))}
   {overlay && (
     <div
       aria-hidden="true"

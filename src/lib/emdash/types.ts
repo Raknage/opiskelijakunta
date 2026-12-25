@@ -39,7 +39,6 @@ export interface BlogPostItem {
   featuredImageUrl?: string | undefined;
   featuredImageAlt?: string | undefined;
   portableText?: PortableTextBlock[] | undefined;
-  htmlContent?: string | undefined;
   alternateSlugs?: Partial<Record<Locale, string>> | undefined;
 }
 

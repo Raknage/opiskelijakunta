@@ -1,18 +1,17 @@
 ---
 import ProfileCard from "@/components/ui/ProfileCard.astro";
 import type { PartnerItem, PersonItem } from "@/lib/emdash/types";
-import type { Partners, People } from "@/lib/schemas";
 
 interface Props {
-  people?: People | PersonItem[];
-  partners?: Partners | PartnerItem[];
+  people?: PersonItem[];
+  partners?: PartnerItem[];
   contained?: boolean;
   class?: string;
 }
 
-const { people, partners, contained = true, class: className = "" } = Astro.props;
-const peopleList = people ? (Array.isArray(people) ? people : Object.values(people)) : [];
-const partnerList = partners ? (Array.isArray(partners) ? partners : Object.values(partners)) : [];
+const { people = [], partners = [], contained = true, class: className = "" } = Astro.props;
+const peopleList = people;
+const partnerList = partners;
 ---
 
 <div

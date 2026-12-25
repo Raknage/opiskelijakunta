@@ -1,4 +1,4 @@
-const OPTIMIZABLE_IMAGE_HOSTS = new Set(["opiskelijakunta.net", "cms.raknage.com"]);
+const OPTIMIZABLE_IMAGE_HOSTS = new Set(["opiskelijakunta.net"]);
 
 export function isOptimizableRemoteImage(src: string): boolean {
   try {

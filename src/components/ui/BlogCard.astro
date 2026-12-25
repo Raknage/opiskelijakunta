@@ -20,7 +20,7 @@ const ui = getUi(locale);
 const imageSrc = post.featuredImageUrl || FallbackImage;
 const imageAlt = post.featuredImageAlt || post.title;
 const postHref = getBlogPostPath(locale, post.slug);
-const rawExcerpt = post.excerpt || post.htmlContent || "";
+const rawExcerpt = post.excerpt || "";
 const excerpt = createExcerpt(rawExcerpt, variant === "overlay" ? 160 : 280);
 const cardSizes =
   "(min-width: 1280px) 410px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw";

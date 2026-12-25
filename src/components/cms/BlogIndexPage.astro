@@ -4,7 +4,8 @@ import Hero from "@/components/sections/Hero.astro";
 import BlogCard from "@/components/ui/BlogCard.astro";
 import { getUi, type Locale } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
-import { getBlogPosts, PRIMARY_MENU_CACHE_TAG } from "@/lib/emdash/content";
+import { getBlogPosts, getCmsPage, PRIMARY_MENU_CACHE_TAG } from "@/lib/emdash/content";
+import { resolveMediaImageUrl } from "@/lib/emdash/images";
 import type { BlogPostItem } from "@/lib/emdash/types";
 
 interface Props {
@@ -13,12 +14,14 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = getUi(locale);
-const posts = await getBlogPosts(locale);
+const [posts, newsPage] = await Promise.all([getBlogPosts(locale), getCmsPage("news", locale)]);
+const newsHeroBlock = newsPage?.layout.find((block) => block._type === "hero");
+const heroImg = newsHeroBlock ? resolveMediaImageUrl(newsHeroBlock.image) : undefined;
 
 Astro.cache.set({
   maxAge: 3600,
   swr: 86400,
-  tags: ["posts", PRIMARY_MENU_CACHE_TAG],
+  tags: ["posts", PRIMARY_MENU_CACHE_TAG, ...(newsPage ? ["pages", newsPage.id] : [])],
 });
 
 const BATCH_SIZE = 6;
@@ -32,7 +35,7 @@ for (let i = BATCH_SIZE; i < posts.length; i += BATCH_SIZE) {
 
 <Layout title={ui.blog.pageTitle} locale={locale}>
   <main>
-    <Hero title={ui.blog.pageTitle} />
+    <Hero title={ui.blog.pageTitle} img={heroImg} />
 
     <Section>
       {initialPosts.length > 0 ? (

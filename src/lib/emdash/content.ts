@@ -1,4 +1,3 @@
-import { getCollection } from "astro:content";
 import {
   extractPlainText,
   getEmDashCollection,
@@ -394,27 +393,6 @@ export async function getBlogPosts(locale: Locale, limit?: number): Promise<Blog
     console.warn(`[TUO EmDash] Failed to load blog posts (${locale}):`, error);
   }
 
-  // Optional fallback/supplement from WordPress collection when configured on Finnish locale
-  if (locale === "fi" && items.length === 0) {
-    try {
-      const wpPosts = await getCollection("posts");
-      for (const wp of wpPosts) {
-        items.push({
-          id: wp.id,
-          slug: wp.data.slug,
-          locale: "fi",
-          title: wp.data.title,
-          date: wp.data.date,
-          featuredImageUrl: wp.data.featuredImage?.node.guid,
-          featuredImageAlt: wp.data.featuredImage?.node.title || wp.data.title,
-          htmlContent: wp.data.content,
-        });
-      }
-    } catch {
-      // WordPress collection unavailable — ignore
-    }
-  }
-
   items.sort((a, b) => b.date.valueOf() - a.date.valueOf());
   return typeof limit === "number" ? items.slice(0, limit) : items;
 }
@@ -456,27 +434,6 @@ export async function getBlogPostBySlug(
     }
   } catch (error) {
     console.warn(`[TUO EmDash] Failed to load blog post "${slug}" (${locale}):`, error);
-  }
-
-  if (locale === "fi") {
-    try {
-      const wpPosts = await getCollection("posts");
-      const found = wpPosts.find((p) => p.data.slug === slug);
-      if (found) {
-        return {
-          id: found.id,
-          slug: found.data.slug,
-          locale: "fi",
-          title: found.data.title,
-          date: found.data.date,
-          featuredImageUrl: found.data.featuredImage?.node.guid,
-          featuredImageAlt: found.data.featuredImage?.node.title || found.data.title,
-          htmlContent: found.data.content,
-        };
-      }
-    } catch {
-      // Ignore
-    }
   }
 
   return null;

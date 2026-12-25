@@ -20,7 +20,6 @@ export async function GET(context) {
       pubDate: post.date,
       link: `${getBlogPostPath("fi", post.slug)}/`,
       description: blogPostToPlainDescription(post),
-      ...(post.htmlContent ? { content: post.htmlContent } : {}),
     })),
   });
 }

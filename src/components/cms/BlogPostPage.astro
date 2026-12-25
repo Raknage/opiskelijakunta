@@ -49,11 +49,9 @@ const alternateUrls: Partial<AlternateUrls> | undefined = post
     locale={locale}
     alternateUrls={alternateUrls}
     emdashContent={{ collection: "posts", id: post.id, slug: post.slug }}>
-    {post.portableText && post.portableText.length > 0 ? (
+    {post.portableText && post.portableText.length > 0 && (
       <PortableText value={post.portableText} />
-    ) : post.htmlContent ? (
-      <Fragment set:html={post.htmlContent} />
-    ) : null}
+    )}
   </BlogPost>
 ) : (
   <Layout title={ui.notFound.title} locale={locale}>
