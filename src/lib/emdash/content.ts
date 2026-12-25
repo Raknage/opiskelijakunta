@@ -13,6 +13,7 @@ import { PAGE_PATHS, PAGE_SLUGS, type Locale, type PageKey } from "@/i18n";
 import type { NavPageItem, NavSubmenuItem } from "@/lib/navigation";
 
 import { resolveMediaImageUrl } from "./images";
+import { mergeLocalizedPage } from "./locale-sync";
 import type {
   BlogPostItem,
   CmsBlock,
@@ -144,25 +145,42 @@ function mapRawPage(entry: { id: string; data: object }, locale: Locale): CmsPag
   };
 }
 
+async function fetchRawCmsPage(pageKey: PageKey, locale: Locale): Promise<CmsPageData | null> {
+  const expectedSlug = PAGE_SLUGS[pageKey][locale];
+  const { entry } = await getEmDashEntry("pages", expectedSlug, { locale });
+  if (entry) {
+    return mapRawPage(entry, locale);
+  }
+
+  const { entries } = await getEmDashCollection("pages", {
+    locale,
+    status: "published",
+    where: { page_key: pageKey },
+    limit: 1,
+  });
+  if (entries[0]) {
+    return mapRawPage(entries[0], locale);
+  }
+  return null;
+}
+
 export async function getCmsPage(pageKey: PageKey, locale: Locale): Promise<CmsPageData | null> {
   await ensureEmDashContentSeeded();
 
-  const expectedSlug = PAGE_SLUGS[pageKey][locale];
   try {
-    const { entry } = await getEmDashEntry("pages", expectedSlug, { locale });
-    if (entry) {
-      return mapRawPage(entry, locale);
+    if (locale === "fi") {
+      return await fetchRawCmsPage(pageKey, "fi");
     }
 
-    const { entries } = await getEmDashCollection("pages", {
-      locale,
-      status: "published",
-      where: { page_key: pageKey },
-      limit: 1,
-    });
-    if (entries[0]) {
-      return mapRawPage(entries[0], locale);
+    const [fiPage, enPage] = await Promise.all([
+      fetchRawCmsPage(pageKey, "fi"),
+      fetchRawCmsPage(pageKey, "en"),
+    ]);
+
+    if (fiPage && enPage) {
+      return mergeLocalizedPage(fiPage, enPage);
     }
+    return enPage ?? fiPage;
   } catch (error) {
     console.warn(`[TUO EmDash] Failed to load page "${pageKey}" (${locale}):`, error);
   }
@@ -207,15 +225,38 @@ export async function getNavPages(locale: Locale): Promise<NavPageItem[]> {
   await ensureEmDashContentSeeded();
 
   try {
-    const { entries, error } = await getEmDashCollection("pages", {
-      locale,
-      status: "published",
-      limit: 50,
-    });
+    const [localizedRes, fiRes] = await Promise.all([
+      getEmDashCollection("pages", {
+        locale,
+        status: "published",
+        limit: 50,
+      }),
+      locale === "fi"
+        ? Promise.resolve(null)
+        : getEmDashCollection("pages", {
+            locale: "fi",
+            status: "published",
+            limit: 50,
+          }),
+    ]);
 
-    if (!error && entries.length > 0) {
-      const items = entries
-        .map((entry) => mapRawPage(entry, locale))
+    const fiByKey = new Map<string, CmsPageData>();
+    if (fiRes && !fiRes.error) {
+      for (const entry of fiRes.entries) {
+        const mapped = mapRawPage(entry, "fi");
+        fiByKey.set(mapped.pageKey, mapped);
+      }
+    }
+
+    if (!localizedRes.error && localizedRes.entries.length > 0) {
+      const items = localizedRes.entries
+        .map((entry) => {
+          const page = mapRawPage(entry, locale);
+          const fiPage = fiByKey.get(page.pageKey);
+          return fiPage
+            ? { ...page, navOrder: fiPage.navOrder, showInNav: fiPage.showInNav }
+            : page;
+        })
         .filter((page) => page.showInNav && page.pageKey !== "home")
         .sort((a, b) => a.navOrder - b.navOrder)
         .map<NavPageItem>((page) => ({
@@ -238,50 +279,92 @@ export async function getNavPages(locale: Locale): Promise<NavPageItem[]> {
   return FALLBACK_NAV[locale];
 }
 
+function mapRawPerson(entry: { id: string; data: object }): PersonItem | null {
+  const data = entry.data as Record<string, unknown>;
+  const rawGroups = Array.isArray(data.groups) ? data.groups : [];
+  const groups = rawGroups.filter(
+    (g): g is PeopleGroup =>
+      g === "hallitus" ||
+      g === "henkilokunta" ||
+      g === "edustajisto" ||
+      g === "hairintayhdyshenkilo",
+  );
+
+  const image = resolveMediaImageUrl(
+    data.image as { src?: string } | null | undefined,
+    asOptionalString(data.image_url),
+  );
+  if (!image) return null;
+
+  return {
+    id: entry.id,
+    slug: asString(data.slug) || entry.id,
+    name: asString(data.name),
+    title: asString(data.title),
+    role: asOptionalString(data.role),
+    email: asOptionalString(data.email),
+    phone: asOptionalString(data.phone),
+    image,
+    groups,
+    sortOrder: asNumber(data.sort_order, 100),
+  };
+}
+
 export async function getPeopleByGroup(group: PeopleGroup, locale: Locale): Promise<PersonItem[]> {
   await ensureEmDashContentSeeded();
 
   try {
-    const { entries, error } = await getEmDashCollection("people", {
-      locale,
-      status: "published",
-      limit: 100,
-    });
+    const [fiRes, enRes] = await Promise.all([
+      getEmDashCollection("people", {
+        locale: "fi",
+        status: "published",
+        limit: 100,
+      }),
+      locale === "en"
+        ? getEmDashCollection("people", {
+            locale: "en",
+            status: "published",
+            limit: 100,
+          })
+        : Promise.resolve(null),
+    ]);
 
-    if (!error && entries.length > 0) {
-      return entries
+    const enBySlug = new Map<string, PersonItem>();
+    const enByName = new Map<string, PersonItem>();
+    if (enRes && !enRes.error) {
+      for (const entry of enRes.entries) {
+        const mapped = mapRawPerson(entry);
+        if (!mapped) continue;
+        enBySlug.set(mapped.slug, mapped);
+        if (mapped.name) enByName.set(mapped.name.toLowerCase(), mapped);
+      }
+    }
+
+    if (!fiRes.error && fiRes.entries.length > 0) {
+      return fiRes.entries
         .map((entry): PersonItem | null => {
-          const data = entry.data;
-          const rawGroups = Array.isArray(data.groups) ? data.groups : [];
-          const groups = rawGroups.filter(
-            (g): g is PeopleGroup =>
-              g === "hallitus" ||
-              g === "henkilokunta" ||
-              g === "edustajisto" ||
-              g === "hairintayhdyshenkilo",
-          );
-          if (!groups.includes(group)) return null;
+          const fiPerson = mapRawPerson(entry);
+          if (!fiPerson || !fiPerson.groups.includes(group)) return null;
+          if (locale === "fi") return fiPerson;
 
-          const image = resolveMediaImageUrl(
-            data.image as { src?: string } | null | undefined,
-            asOptionalString(data.image_url),
-          );
-          if (!image) return null;
+          const enPerson = enBySlug.get(fiPerson.slug) ?? enByName.get(fiPerson.name.toLowerCase());
+          if (!enPerson) return fiPerson;
 
           return {
-            id: entry.id,
-            slug: asString(data.slug) || entry.id,
-            name: asString(data.name),
-            title: asString(data.title),
-            role: asOptionalString(data.role),
-            email: asOptionalString(data.email),
-            phone: asOptionalString(data.phone),
-            image,
-            groups,
-            sortOrder: asNumber(data.sort_order, 100),
+            ...fiPerson,
+            id: enPerson.id,
+            title: enPerson.title || fiPerson.title,
+            role: enPerson.role ?? fiPerson.role,
           };
         })
         .filter((item): item is PersonItem => item !== null)
+        .sort((a, b) => a.sortOrder - b.sortOrder);
+    }
+
+    if (locale === "en" && enRes && !enRes.error && enRes.entries.length > 0) {
+      return enRes.entries
+        .map((entry) => mapRawPerson(entry))
+        .filter((item): item is PersonItem => item !== null && item.groups.includes(group))
         .sort((a, b) => a.sortOrder - b.sortOrder);
     }
   } catch (error) {
@@ -373,6 +456,16 @@ function mapEmDashPost(
   };
 }
 
+function hasUploadedFeaturedImage(entry: { data: object }): boolean {
+  const data = entry.data as Record<string, unknown>;
+  const media = data.featured_image as Record<string, unknown> | null | undefined;
+  if (!media || typeof media !== "object") return false;
+  if (typeof media.id === "string" && media.id.trim().length > 0) return true;
+  if (typeof media.src === "string" && media.src.trim().length > 0) return true;
+  const meta = media.meta as Record<string, unknown> | undefined;
+  return typeof meta?.storageKey === "string" && meta.storageKey.trim().length > 0;
+}
+
 export async function getBlogPosts(locale: Locale, limit?: number): Promise<BlogPostItem[]> {
   await ensureEmDashContentSeeded();
 
@@ -386,8 +479,39 @@ export async function getBlogPosts(locale: Locale, limit?: number): Promise<Blog
     });
 
     if (!error && entries.length > 0) {
+      let fiPostsBySlug: Map<string, BlogPostItem> | null = null;
+      if (locale === "en" && entries.some((entry) => !hasUploadedFeaturedImage(entry))) {
+        const fiRes = await getEmDashCollection("posts", {
+          locale: "fi",
+          status: "published",
+          limit: 500,
+        });
+        if (!fiRes.error && fiRes.entries.length > 0) {
+          fiPostsBySlug = new Map(
+            fiRes.entries.map((fiEntry) => {
+              const mapped = mapEmDashPost(fiEntry, "fi");
+              return [mapped.slug, mapped];
+            }),
+          );
+        }
+      }
+
       for (const entry of entries) {
-        items.push(mapEmDashPost(entry, locale));
+        const mapped = mapEmDashPost(entry, locale);
+        if (locale === "en" && fiPostsBySlug && !hasUploadedFeaturedImage(entry)) {
+          try {
+            const { translations } = await getTranslations("posts", entry.id);
+            const fiSibling = translations.find((t) => t.locale === "fi" && t.slug);
+            const fiPost = fiSibling?.slug ? fiPostsBySlug.get(fiSibling.slug) : undefined;
+            if (fiPost) {
+              mapped.featuredImageUrl = fiPost.featuredImageUrl ?? mapped.featuredImageUrl;
+              mapped.date = fiPost.date;
+            }
+          } catch {
+            // Ignore translation lookup errors
+          }
+        }
+        items.push(mapped);
       }
     }
   } catch (error) {
@@ -439,7 +563,22 @@ export async function getBlogPostBySlug(
       } catch {
         // Ignore translation lookup errors
       }
-      return mapEmDashPost(entry, locale, alternateSlugs);
+      const mapped = mapEmDashPost(entry, locale, alternateSlugs);
+      if (locale === "en" && alternateSlugs.fi && !hasUploadedFeaturedImage(entry)) {
+        try {
+          const { entry: fiEntry } = await getEmDashEntry("posts", alternateSlugs.fi, {
+            locale: "fi",
+          });
+          if (fiEntry) {
+            const fiPost = mapEmDashPost(fiEntry, "fi");
+            mapped.featuredImageUrl = fiPost.featuredImageUrl ?? mapped.featuredImageUrl;
+            mapped.date = fiPost.date;
+          }
+        } catch {
+          // Ignore FI sibling lookup errors
+        }
+      }
+      return mapped;
     }
   } catch (error) {
     console.warn(`[TUO EmDash] Failed to load blog post "${slug}" (${locale}):`, error);
