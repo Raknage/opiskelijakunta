@@ -32,7 +32,9 @@ const {
   class: className = "",
 } = Astro.props;
 
-const hasMedia = Boolean(img) || Astro.slots.has("media");
+const mediaSlotHtml = Astro.slots.has("media") ? (await Astro.slots.render("media")).trim() : "";
+const hasSlotMedia = mediaSlotHtml.length > 0;
+const hasMedia = Boolean(img) || hasSlotMedia;
 
 const gridColsMap = {
   half: "lg:grid-cols-2",
@@ -68,11 +70,13 @@ const mediaSizesMap = {
           reverseMobile && "order-first",
           reverse ? "lg:order-last" : "lg:order-first",
         ]}>
-        <slot name="media">
-          {img && (
+        {hasSlotMedia ? (
+          <Fragment set:html={mediaSlotHtml} />
+        ) : (
+          img && (
             <MediaImage src={img} alt={alt} sizes={mediaSizesMap[mediaWidth]} priority={priority} />
-          )}
-        </slot>
+          )
+        )}
       </div>
     </div>
   ) : (
