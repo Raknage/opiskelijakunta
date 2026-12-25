@@ -1,6 +1,7 @@
 // @ts-check
 
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
@@ -13,6 +14,10 @@ import emdash from "emdash/astro";
 export default defineConfig({
   output: "server",
   site: "https://opiskelijakunta.raknage.workers.dev/",
+
+  cache: {
+    provider: cacheCloudflare(),
+  },
 
   i18n: {
     locales: ["fi", "en"],

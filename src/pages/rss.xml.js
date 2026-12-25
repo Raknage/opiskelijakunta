@@ -6,6 +6,11 @@ import { blogPostToPlainDescription, getBlogPosts } from "@/lib/emdash/content";
 export async function GET(context) {
   const ui = getUi("fi");
   const posts = await getBlogPosts("fi");
+  context.cache.set({
+    maxAge: 3600,
+    swr: 86400,
+    tags: ["posts"],
+  });
   return rss({
     title: ui.siteTitle,
     description: ui.siteDescription,

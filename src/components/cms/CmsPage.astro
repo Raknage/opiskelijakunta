@@ -16,8 +16,21 @@ const ui = getUi(locale);
 const page = await getCmsPage(pageKey, locale);
 const pagePath = getPagePath(locale, pageKey);
 
-if (!page) {
+if (page) {
+  const tags = new Set<string>(["pages", page.id]);
+  for (const block of page.layout) {
+    if (block._type === "people_gallery") tags.add("people");
+    if (block._type === "partners_gallery") tags.add("partners");
+    if (block._type === "recent_blogs") tags.add("posts");
+  }
+  Astro.cache.set({
+    maxAge: 3600,
+    swr: 86400,
+    tags: [...tags],
+  });
+} else {
   Astro.response.status = 404;
+  Astro.cache.set(false);
 }
 ---
 

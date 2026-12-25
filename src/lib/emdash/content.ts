@@ -7,7 +7,6 @@ import {
   invalidateCollectionCache,
 } from "emdash";
 import { getDb } from "emdash/runtime";
-import { applySeed, loadSeed } from "emdash/seed";
 import type { PortableTextBlock } from "emdash/ui";
 
 import { PAGE_PATHS, PAGE_SLUGS, type Locale, type PageKey } from "@/i18n";
@@ -29,10 +28,12 @@ let autoSeedInFlight: Promise<void> | null = null;
 
 /**
  * Ensures initial FI/EN content from `.emdash/seed.json` is populated in a fresh
- * database (e.g. first `pnpm dev` boot on local Cloudflare D1) so all pages,
- * people, partners, and blog posts render immediately without manual steps.
+ * local dev database (e.g. first `pnpm dev` boot on local Cloudflare D1) so all
+ * pages, people, partners, and blog posts render immediately without manual steps.
+ * Disabled in production builds — seed remote D1 via CLI instead.
  */
 export async function ensureEmDashContentSeeded(): Promise<void> {
+  if (!import.meta.env.DEV) return;
   if (autoSeedCompleted) return;
   if (autoSeedInFlight) return autoSeedInFlight;
 
@@ -47,6 +48,7 @@ export async function ensureEmDashContentSeeded(): Promise<void> {
       const db = await getDb();
       if (!db) return;
 
+      const { applySeed, loadSeed } = await import("emdash/seed");
       const seed = await loadSeed();
       if (!seed) return;
 

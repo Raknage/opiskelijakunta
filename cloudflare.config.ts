@@ -7,6 +7,8 @@ export default defineConfig({
     compatibilityFlags: ["nodejs_compat"],
     cache: { enabled: true },
     env: {
+      // To bind the existing `opiskelijakunta-instagram` KV namespace (EU), add `id: "<namespace-id>"`
+      // from `pnpm exec cf kv namespaces list`.
       INSTAGRAM_CACHE: { type: "kv" },
       DB: { type: "d1", name: "opiskelijakunta-db", jurisdiction: "eu" },
       MEDIA: { type: "r2", name: "opiskelijakunta-media", jurisdiction: "eu" },

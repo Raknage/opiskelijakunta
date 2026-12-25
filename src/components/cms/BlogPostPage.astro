@@ -17,8 +17,15 @@ const { slug, locale } = Astro.props;
 const ui = getUi(locale);
 const post = await getBlogPostBySlug(slug, locale);
 
-if (!post) {
+if (post) {
+  Astro.cache.set({
+    maxAge: 3600,
+    swr: 86400,
+    tags: ["posts", post.id, "pages"],
+  });
+} else {
   Astro.response.status = 404;
+  Astro.cache.set(false);
 }
 
 const alternateUrls: Partial<AlternateUrls> | undefined = post
