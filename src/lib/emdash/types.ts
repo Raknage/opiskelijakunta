@@ -43,12 +43,6 @@ export interface BlogPostItem {
   alternateSlugs?: Partial<Record<Locale, string>> | undefined;
 }
 
-export interface CmsSubmenuItem {
-  label: string;
-  href: string;
-  external?: boolean | null | undefined;
-}
-
 export interface CmsPageData {
   id: string;
   slug: string;
@@ -56,9 +50,6 @@ export interface CmsPageData {
   pageKey: string;
   title: string;
   description?: string | undefined;
-  navOrder: number;
-  showInNav: boolean;
-  submenu: CmsSubmenuItem[];
   layout: CmsBlock[];
 }
 

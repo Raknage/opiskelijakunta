@@ -5,10 +5,17 @@ export interface NavSubmenuItem {
 }
 
 export interface NavPageItem {
+  id: string;
   title: string;
   url: string;
-  navOrder: number;
+  external?: boolean;
   submenu: NavSubmenuItem[];
+}
+
+export function normalizeNavPath(path: string): string {
+  const withoutQueryOrHash = path.split(/[?#]/)[0] ?? path;
+  if (withoutQueryOrHash === "/" || withoutQueryOrHash === "") return "/";
+  return withoutQueryOrHash.replace(/\/+$/, "");
 }
 
 export function resolveNavLink(pagePath: string, item: { href: string; external?: boolean }) {

@@ -298,8 +298,6 @@ export function mergeLocalizedPage(fiPage: CmsPageData, enPage: CmsPageData): Cm
 
   return {
     ...enPage,
-    navOrder: fiPage.navOrder,
-    showInNav: fiPage.showInNav,
     layout: mergedLayout,
   };
 }

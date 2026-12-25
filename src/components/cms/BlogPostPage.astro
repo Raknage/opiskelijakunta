@@ -6,7 +6,7 @@ import Button from "@/components/ui/Button.astro";
 import { getBlogPostPath, getPagePath, getUi, type AlternateUrls, type Locale } from "@/i18n";
 import BlogPost from "@/layouts/BlogPost.astro";
 import Layout from "@/layouts/Layout.astro";
-import { getBlogPostBySlug } from "@/lib/emdash/content";
+import { getBlogPostBySlug, PRIMARY_MENU_CACHE_TAG } from "@/lib/emdash/content";
 
 interface Props {
   slug: string;
@@ -21,7 +21,7 @@ if (post) {
   Astro.cache.set({
     maxAge: 3600,
     swr: 86400,
-    tags: ["posts", post.id, "pages"],
+    tags: ["posts", post.id, PRIMARY_MENU_CACHE_TAG],
   });
 } else {
   Astro.response.status = 404;

@@ -4,7 +4,7 @@ import Section from "@/components/layout/Section.astro";
 import Button from "@/components/ui/Button.astro";
 import { getPagePath, getUi, type Locale, type PageKey } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
-import { getCmsPage } from "@/lib/emdash/content";
+import { getCmsPage, PRIMARY_MENU_CACHE_TAG } from "@/lib/emdash/content";
 
 interface Props {
   pageKey: PageKey;
@@ -17,9 +17,10 @@ const page = await getCmsPage(pageKey, locale);
 const pagePath = getPagePath(locale, pageKey);
 
 if (page) {
-  const tags = new Set<string>(["pages", page.id]);
+  const tags = new Set<string>(["pages", page.id, PRIMARY_MENU_CACHE_TAG]);
   for (const block of page.layout) {
     if (block._type === "people_gallery") tags.add("people");
+    if (block._type === "split_section" && block.media_mode === "people") tags.add("people");
     if (block._type === "partners_gallery") tags.add("partners");
     if (block._type === "recent_blogs") tags.add("posts");
   }
@@ -41,7 +42,7 @@ if (page) {
     locale={locale}
     emdashContent={{ collection: "pages", id: page.id, slug: page.slug }}>
     <main class={page.pageKey === "home" ? "bg-surface" : ""}>
-      <PageBlocks blocks={page.layout} page={page} pagePath={pagePath} locale={locale} />
+      <PageBlocks blocks={page.layout} pagePath={pagePath} locale={locale} />
     </main>
   </Layout>
 ) : (

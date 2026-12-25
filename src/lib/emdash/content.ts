@@ -1,9 +1,16 @@
 import { getCollection } from "astro:content";
-import { extractPlainText, getEmDashCollection, getEmDashEntry, getTranslations } from "emdash";
+import {
+  extractPlainText,
+  getEmDashCollection,
+  getEmDashEntry,
+  getMenuWithCacheHint,
+  getTranslations,
+  type MenuItem,
+} from "emdash";
 import type { PortableTextBlock } from "emdash/ui";
 
-import { PAGE_PATHS, PAGE_SLUGS, type Locale, type PageKey } from "@/i18n";
-import type { NavPageItem, NavSubmenuItem } from "@/lib/navigation";
+import { PAGE_SLUGS, type Locale, type PageKey } from "@/i18n";
+import { normalizeNavPath, type NavPageItem, type NavSubmenuItem } from "@/lib/navigation";
 
 import { resolveMediaImageUrl } from "./images";
 import { mergeLocalizedPage } from "./locale-sync";
@@ -11,11 +18,13 @@ import type {
   BlogPostItem,
   CmsBlock,
   CmsPageData,
-  CmsSubmenuItem,
   PartnerItem,
   PeopleGroup,
   PersonItem,
 } from "./types";
+
+export const PRIMARY_MENU_NAME = "primary";
+export const PRIMARY_MENU_CACHE_TAG = `emdash:menu:${PRIMARY_MENU_NAME}`;
 
 function asString(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -27,40 +36,6 @@ function asOptionalString(value: unknown): string | undefined {
 
 function asNumber(value: unknown, fallback: number): number {
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;
-}
-
-function asBoolean(value: unknown, fallback: boolean): boolean {
-  return typeof value === "boolean" ? value : fallback;
-}
-
-function asSubmenu(value: unknown): CmsSubmenuItem[] {
-  if (!Array.isArray(value)) return [];
-  const items: CmsSubmenuItem[] = [];
-  for (const item of value) {
-    if (item && typeof item === "object") {
-      const record = item as Record<string, unknown>;
-      const label = asString(record.label).trim();
-      const href = asString(record.href).trim();
-      if (label && href) {
-        items.push({
-          label,
-          href,
-          external: Boolean(record.external),
-        });
-      }
-    }
-  }
-  return items;
-}
-
-function toPageUrl(locale: Locale, slug: string, pageKey?: string): string {
-  if (pageKey && pageKey in PAGE_PATHS) {
-    return PAGE_PATHS[pageKey as PageKey][locale];
-  }
-  if (slug === "etusivu" || slug === "home") {
-    return locale === "en" ? "/en/" : "/";
-  }
-  return locale === "en" ? `/en/${slug}` : `/${slug}`;
 }
 
 function mapRawPage(entry: { id: string; data: object }, locale: Locale): CmsPageData {
@@ -76,9 +51,6 @@ function mapRawPage(entry: { id: string; data: object }, locale: Locale): CmsPag
     pageKey,
     title: asString(data.title) || slug,
     description: asOptionalString(data.description),
-    navOrder: asNumber(data.nav_order, 99),
-    showInNav: asBoolean(data.show_in_nav, true),
-    submenu: asSubmenu(data.submenu),
     layout,
   };
 }
@@ -137,79 +109,63 @@ export async function getCmsPageBySlug(slug: string, locale: Locale): Promise<Cm
 
 const FALLBACK_NAV: Record<Locale, NavPageItem[]> = {
   fi: [
-    { title: "Opiskelijakunta", url: "/opiskelijakunta", navOrder: 1, submenu: [] },
-    { title: "Jäsenyys", url: "/jasenyys", navOrder: 2, submenu: [] },
-    { title: "Ajankohtaista", url: "/ajankohtaista", navOrder: 3, submenu: [] },
-    { title: "Edunvalvonta", url: "/edunvalvonta", navOrder: 4, submenu: [] },
-    { title: "Palvelut", url: "/palvelut", navOrder: 5, submenu: [] },
-    { title: "Yhteystiedot", url: "/yhteystiedot", navOrder: 6, submenu: [] },
-    { title: "UKK", url: "/ukk", navOrder: 7, submenu: [] },
+    { id: "fallback-fi-1", title: "Opiskelijakunta", url: "/opiskelijakunta", submenu: [] },
+    { id: "fallback-fi-2", title: "Jäsenyys", url: "/jasenyys", submenu: [] },
+    { id: "fallback-fi-3", title: "Ajankohtaista", url: "/ajankohtaista", submenu: [] },
+    { id: "fallback-fi-4", title: "Edunvalvonta", url: "/edunvalvonta", submenu: [] },
+    { id: "fallback-fi-5", title: "Palvelut", url: "/palvelut", submenu: [] },
+    { id: "fallback-fi-6", title: "Yhteystiedot", url: "/yhteystiedot", submenu: [] },
+    { id: "fallback-fi-7", title: "UKK", url: "/ukk", submenu: [] },
   ],
   en: [
-    { title: "Student Union", url: "/en/student-union", navOrder: 1, submenu: [] },
-    { title: "Membership", url: "/en/membership", navOrder: 2, submenu: [] },
-    { title: "News", url: "/en/news", navOrder: 3, submenu: [] },
-    { title: "Advocacy", url: "/en/advocacy", navOrder: 4, submenu: [] },
-    { title: "Services", url: "/en/services", navOrder: 5, submenu: [] },
-    { title: "Contact", url: "/en/contact", navOrder: 6, submenu: [] },
-    { title: "FAQ", url: "/en/faq", navOrder: 7, submenu: [] },
+    { id: "fallback-en-1", title: "Student Union", url: "/en/student-union", submenu: [] },
+    { id: "fallback-en-2", title: "Membership", url: "/en/membership", submenu: [] },
+    { id: "fallback-en-3", title: "News", url: "/en/news", submenu: [] },
+    { id: "fallback-en-4", title: "Advocacy", url: "/en/advocacy", submenu: [] },
+    { id: "fallback-en-5", title: "Services", url: "/en/services", submenu: [] },
+    { id: "fallback-en-6", title: "Contact", url: "/en/contact", submenu: [] },
+    { id: "fallback-en-7", title: "FAQ", url: "/en/faq", submenu: [] },
   ],
 };
 
+function isExternalUrl(url: string, target?: string): boolean {
+  return target === "_blank" || url.startsWith("http://") || url.startsWith("https://");
+}
+
+function mapMenuItemToNavPage(item: MenuItem): NavPageItem {
+  return {
+    id: item.id,
+    title: item.label,
+    url: item.url,
+    external: isExternalUrl(item.url, item.target),
+    submenu: (item.children ?? []).map<NavSubmenuItem>((child) => ({
+      label: child.label,
+      href: child.url,
+      external: isExternalUrl(child.url, child.target),
+    })),
+  };
+}
+
 export async function getNavPages(locale: Locale): Promise<NavPageItem[]> {
   try {
-    const [localizedRes, fiRes] = await Promise.all([
-      getEmDashCollection("pages", {
-        locale,
-        status: "published",
-        limit: 50,
-      }),
-      locale === "fi"
-        ? Promise.resolve(null)
-        : getEmDashCollection("pages", {
-            locale: "fi",
-            status: "published",
-            limit: 50,
-          }),
-    ]);
-
-    const fiByKey = new Map<string, CmsPageData>();
-    if (fiRes && !fiRes.error) {
-      for (const entry of fiRes.entries) {
-        const mapped = mapRawPage(entry, "fi");
-        fiByKey.set(mapped.pageKey, mapped);
-      }
-    }
-
-    if (!localizedRes.error && localizedRes.entries.length > 0) {
-      const items = localizedRes.entries
-        .map((entry) => {
-          const page = mapRawPage(entry, locale);
-          const fiPage = fiByKey.get(page.pageKey);
-          return fiPage
-            ? { ...page, navOrder: fiPage.navOrder, showInNav: fiPage.showInNav }
-            : page;
-        })
-        .filter((page) => page.showInNav && page.pageKey !== "home")
-        .sort((a, b) => a.navOrder - b.navOrder)
-        .map<NavPageItem>((page) => ({
-          title: page.title,
-          url: toPageUrl(locale, page.slug, page.pageKey),
-          navOrder: page.navOrder,
-          submenu: page.submenu.map<NavSubmenuItem>((sub) => ({
-            label: sub.label,
-            href: sub.href,
-            external: Boolean(sub.external),
-          })),
-        }));
-
-      if (items.length > 0) return items;
+    const { data: menu } = await getMenuWithCacheHint(PRIMARY_MENU_NAME, { locale });
+    if (menu && menu.items.length > 0) {
+      return menu.items.map(mapMenuItemToNavPage);
     }
   } catch (error) {
-    console.warn(`[TUO EmDash] Failed to load navigation (${locale}):`, error);
+    console.warn(`[TUO EmDash] Failed to load "${PRIMARY_MENU_NAME}" menu (${locale}):`, error);
   }
 
   return FALLBACK_NAV[locale];
+}
+
+export async function getPageSubmenu(pagePath: string, locale: Locale): Promise<NavSubmenuItem[]> {
+  const targetPath = normalizeNavPath(pagePath);
+  const navItems = await getNavPages(locale);
+  const match = navItems.find(
+    (item) => !item.external && normalizeNavPath(item.url) === targetPath,
+  );
+  return match?.submenu ?? [];
 }
 
 function mapRawPerson(entry: { id: string; data: object }): PersonItem | null {

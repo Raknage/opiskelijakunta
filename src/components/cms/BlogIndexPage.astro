@@ -4,7 +4,7 @@ import Hero from "@/components/sections/Hero.astro";
 import BlogCard from "@/components/ui/BlogCard.astro";
 import { getUi, type Locale } from "@/i18n";
 import Layout from "@/layouts/Layout.astro";
-import { getBlogPosts } from "@/lib/emdash/content";
+import { getBlogPosts, PRIMARY_MENU_CACHE_TAG } from "@/lib/emdash/content";
 import type { BlogPostItem } from "@/lib/emdash/types";
 
 interface Props {
@@ -18,7 +18,7 @@ const posts = await getBlogPosts(locale);
 Astro.cache.set({
   maxAge: 3600,
   swr: 86400,
-  tags: ["posts", "pages"],
+  tags: ["posts", PRIMARY_MENU_CACHE_TAG],
 });
 
 const BATCH_SIZE = 6;
