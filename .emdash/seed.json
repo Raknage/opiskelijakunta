@@ -294,10 +294,14 @@
               "validation": {
                 "subFields": [
                   {
+                    "slug": "image",
+                    "label": "Image (Media)",
+                    "type": "image"
+                  },
+                  {
                     "slug": "image_url",
-                    "label": "Image URL",
-                    "type": "url",
-                    "required": true
+                    "label": "Image URL (fallback)",
+                    "type": "url"
                   },
                   {
                     "slug": "alt",
@@ -572,10 +576,14 @@
               "validation": {
                 "subFields": [
                   {
+                    "slug": "image",
+                    "label": "Image (Media)",
+                    "type": "image"
+                  },
+                  {
                     "slug": "image_url",
-                    "label": "Image URL",
-                    "type": "url",
-                    "required": true
+                    "label": "Image URL (fallback)",
+                    "type": "url"
                   },
                   {
                     "slug": "alt",

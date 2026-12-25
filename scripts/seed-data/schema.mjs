@@ -184,7 +184,8 @@ export const blockTypes = [
             type: "repeater",
             validation: {
               subFields: [
-                { slug: "image_url", label: "Image URL", type: "url", required: true },
+                { slug: "image", label: "Image (Media)", type: "image" },
+                { slug: "image_url", label: "Image URL (fallback)", type: "url" },
                 { slug: "alt", label: "Alt text", type: "string" },
                 { slug: "href", label: "Link URL", type: "string" },
                 { slug: "external", label: "Open in new tab", type: "boolean" },
@@ -372,7 +373,8 @@ export const blockTypes = [
             type: "repeater",
             validation: {
               subFields: [
-                { slug: "image_url", label: "Image URL", type: "url", required: true },
+                { slug: "image", label: "Image (Media)", type: "image" },
+                { slug: "image_url", label: "Image URL (fallback)", type: "url" },
                 { slug: "alt", label: "Alt text", type: "string" },
                 { slug: "href", label: "Link URL", type: "string" },
                 { slug: "external", label: "Open in new tab", type: "boolean" },

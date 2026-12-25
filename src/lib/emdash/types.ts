@@ -123,7 +123,8 @@ export interface SplitSectionBlock {
   accordion_group?: string | null;
   accordion_items?: Array<{ title: string; content: string }> | null;
   carousel_slides?: Array<{
-    image_url: string;
+    image?: ImageValue | null;
+    image_url?: string | null;
     alt?: string | null;
     href?: string | null;
     external?: boolean | null;
@@ -176,7 +177,8 @@ export interface CarouselSectionBlock {
   delay?: number | null;
   surface?: "default" | "elevated" | "none" | null;
   slides?: Array<{
-    image_url: string;
+    image?: ImageValue | null;
+    image_url?: string | null;
     alt?: string | null;
     href?: string | null;
     external?: boolean | null;

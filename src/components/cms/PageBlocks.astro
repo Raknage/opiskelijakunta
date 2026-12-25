@@ -181,7 +181,17 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
           : [];
       const inlineAccordions = mediaMode === "carousel" ? (block.accordion_items ?? []) : [];
       const mediaAccordions = mediaMode === "accordion" ? (block.accordion_items ?? []) : [];
-      const carouselSlides = mediaMode === "carousel" ? (block.carousel_slides ?? []) : [];
+      const carouselSlides =
+        mediaMode === "carousel"
+          ? (block.carousel_slides ?? [])
+              .map((slide) => ({
+                ...slide,
+                resolvedImageUrl: resolveMediaImageUrl(slide.image, slide.image_url),
+              }))
+              .filter((slide): slide is typeof slide & { resolvedImageUrl: string } =>
+                Boolean(slide.resolvedImageUrl),
+              )
+          : [];
       const checklistItems = block.checklist_items ?? [];
 
       return (
@@ -252,16 +262,16 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
             <div slot="media" class="rounded-card shadow-tuo-md overflow-hidden">
               <Carousel locale={locale}>
                 {carouselSlides.map((slide) =>
-                  isOptimizableRemoteImage(slide.image_url) ? (
+                  isOptimizableRemoteImage(slide.resolvedImageUrl) ? (
                     <Image
-                      src={slide.image_url}
+                      src={slide.resolvedImageUrl}
                       alt={slide.alt || ""}
                       sizes="(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 92vw"
                       inferSize
                     />
                   ) : (
                     <img
-                      src={slide.image_url}
+                      src={slide.resolvedImageUrl}
                       alt={slide.alt || ""}
                       loading="lazy"
                       decoding="async"
@@ -335,7 +345,14 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
     }
 
     case "carousel_section": {
-      const slides = block.slides ?? [];
+      const slides = (block.slides ?? [])
+        .map((slide) => ({
+          ...slide,
+          resolvedImageUrl: resolveMediaImageUrl(slide.image, slide.image_url),
+        }))
+        .filter((slide): slide is typeof slide & { resolvedImageUrl: string } =>
+          Boolean(slide.resolvedImageUrl),
+        );
       if (slides.length === 0) return null;
       return (
         <Section
@@ -355,9 +372,9 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
                     target={slide.external ? "_blank" : undefined}
                     rel={slide.external ? "noopener noreferrer" : undefined}
                     class="bg-surface-elevated rounded-card shadow-tuo-md hover:shadow-tuo-lg block aspect-square overflow-hidden transition-all duration-200 hover:-translate-y-0.5">
-                    {isOptimizableRemoteImage(slide.image_url) ? (
+                    {isOptimizableRemoteImage(slide.resolvedImageUrl) ? (
                       <Image
-                        src={slide.image_url}
+                        src={slide.resolvedImageUrl}
                         alt={slide.alt || ""}
                         sizes="(min-width: 1024px) 235px, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 55vw"
                         class="h-full w-full object-contain"
@@ -365,7 +382,7 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
                       />
                     ) : (
                       <img
-                        src={slide.image_url}
+                        src={slide.resolvedImageUrl}
                         alt={slide.alt || ""}
                         loading="lazy"
                         decoding="async"
@@ -375,9 +392,9 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
                   </a>
                 ) : (
                   <div class="bg-surface-elevated rounded-card shadow-tuo-md block aspect-square overflow-hidden">
-                    {isOptimizableRemoteImage(slide.image_url) ? (
+                    {isOptimizableRemoteImage(slide.resolvedImageUrl) ? (
                       <Image
-                        src={slide.image_url}
+                        src={slide.resolvedImageUrl}
                         alt={slide.alt || ""}
                         sizes="(min-width: 1024px) 235px, (min-width: 768px) 23vw, (min-width: 640px) 31vw, 55vw"
                         class="h-full w-full object-contain"
@@ -385,7 +402,7 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
                       />
                     ) : (
                       <img
-                        src={slide.image_url}
+                        src={slide.resolvedImageUrl}
                         alt={slide.alt || ""}
                         loading="lazy"
                         decoding="async"
