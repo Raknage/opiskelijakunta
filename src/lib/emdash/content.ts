@@ -382,7 +382,7 @@ export async function getBlogPosts(locale: Locale, limit?: number): Promise<Blog
     const { entries, error } = await getEmDashCollection("posts", {
       locale,
       status: "published",
-      limit: limit ?? 100,
+      limit: limit ?? 500,
     });
 
     if (!error && entries.length > 0) {

@@ -12,7 +12,8 @@
     "check": "astro check && vp check",
     "prepare": "vp config",
     "generate-types": "cf workers types",
-    "seed:emdash": "node scripts/seed-emdash.mjs"
+    "seed:emdash": "node scripts/seed-emdash.mjs",
+    "import:wp": "node scripts/import-wp-wxr.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

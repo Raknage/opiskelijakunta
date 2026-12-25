@@ -12,12 +12,30 @@ export function isOptimizableRemoteImage(src: string): boolean {
   }
 }
 
+export interface EmDashMediaLike {
+  src?: string | null | undefined;
+  url?: string | null | undefined;
+  previewUrl?: string | null | undefined;
+  meta?:
+    | {
+        storageKey?: string | null | undefined;
+      }
+    | null
+    | undefined;
+}
+
 export function resolveMediaImageUrl(
-  media?: { src?: string | null; previewUrl?: string | null } | null,
+  media?: EmDashMediaLike | null,
   fallbackUrl?: string | null,
 ): string | undefined {
-  const fromMedia = media?.src?.trim() || media?.previewUrl?.trim();
+  const fromMedia = media?.src?.trim() || media?.url?.trim() || media?.previewUrl?.trim();
   if (fromMedia) return fromMedia;
+
+  const storageKey = media?.meta?.storageKey?.trim();
+  if (storageKey) {
+    return `/_emdash/api/media/file/${storageKey}`;
+  }
+
   const fromFallback = fallbackUrl?.trim();
   return fromFallback && fromFallback.length > 0 ? fromFallback : undefined;
 }
