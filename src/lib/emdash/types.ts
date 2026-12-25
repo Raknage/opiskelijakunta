@@ -69,7 +69,6 @@ export interface HeroBlock {
   title: string;
   variant?: "home" | "page" | null;
   image?: ImageValue | null;
-  image_url?: string | null;
   overlay?: boolean | null;
 }
 
@@ -107,7 +106,6 @@ export interface SplitSectionBlock {
   title?: string | null;
   body?: PortableTextBlock[] | null;
   image?: ImageValue | null;
-  image_url?: string | null;
   image_alt?: string | null;
   reverse?: boolean | null;
   align?: "center" | "start" | null;
@@ -124,7 +122,6 @@ export interface SplitSectionBlock {
   accordion_items?: Array<{ title: string; content: string }> | null;
   carousel_slides?: Array<{
     image?: ImageValue | null;
-    image_url?: string | null;
     alt?: string | null;
     href?: string | null;
     external?: boolean | null;
@@ -178,7 +175,6 @@ export interface CarouselSectionBlock {
   surface?: "default" | "elevated" | "none" | null;
   slides?: Array<{
     image?: ImageValue | null;
-    image_url?: string | null;
     alt?: string | null;
     href?: string | null;
     external?: boolean | null;

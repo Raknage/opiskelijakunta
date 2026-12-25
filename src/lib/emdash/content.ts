@@ -1,12 +1,5 @@
 import { getCollection } from "astro:content";
-import {
-  extractPlainText,
-  getEmDashCollection,
-  getEmDashEntry,
-  getTranslations,
-  invalidateCollectionCache,
-} from "emdash";
-import { getDb } from "emdash/runtime";
+import { extractPlainText, getEmDashCollection, getEmDashEntry, getTranslations } from "emdash";
 import type { PortableTextBlock } from "emdash/ui";
 
 import { PAGE_PATHS, PAGE_SLUGS, type Locale, type PageKey } from "@/i18n";
@@ -23,61 +16,6 @@ import type {
   PeopleGroup,
   PersonItem,
 } from "./types";
-
-let autoSeedCompleted = false;
-let autoSeedInFlight: Promise<void> | null = null;
-
-/**
- * Ensures initial FI/EN content from `.emdash/seed.json` is populated in a fresh
- * local dev database (e.g. first `pnpm dev` boot on local Cloudflare D1) so all
- * pages, people, partners, and blog posts render immediately without manual steps.
- * Disabled in production builds — seed remote D1 via CLI instead.
- */
-export async function ensureEmDashContentSeeded(): Promise<void> {
-  if (!import.meta.env.DEV) return;
-  if (autoSeedCompleted) return;
-  if (autoSeedInFlight) return autoSeedInFlight;
-
-  autoSeedInFlight = (async () => {
-    try {
-      const existing = await getEmDashCollection("pages", { limit: 1 });
-      if (!existing.error && existing.entries.length > 0) {
-        autoSeedCompleted = true;
-        return;
-      }
-
-      const db = await getDb();
-      if (!db) return;
-
-      const { applySeed, loadSeed } = await import("emdash/seed");
-      const seed = await loadSeed();
-      if (!seed) return;
-
-      const result = await applySeed(db, seed, {
-        includeContent: true,
-        onConflict: "skip",
-        skipMediaDownload: true,
-      });
-
-      if (result.content.created > 0 || result.content.updated > 0) {
-        invalidateCollectionCache("pages");
-        invalidateCollectionCache("people");
-        invalidateCollectionCache("partners");
-        invalidateCollectionCache("posts");
-        console.log(
-          `[TUO EmDash] Auto-seeded ${result.content.created} content entries (${result.collections.created} collections, ${result.blockTypes.created} block types).`,
-        );
-      }
-      autoSeedCompleted = true;
-    } catch (error) {
-      console.warn("[TUO EmDash] Auto-seed skipped:", error);
-    } finally {
-      autoSeedInFlight = null;
-    }
-  })();
-
-  return autoSeedInFlight;
-}
 
 function asString(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -165,8 +103,6 @@ async function fetchRawCmsPage(pageKey: PageKey, locale: Locale): Promise<CmsPag
 }
 
 export async function getCmsPage(pageKey: PageKey, locale: Locale): Promise<CmsPageData | null> {
-  await ensureEmDashContentSeeded();
-
   try {
     if (locale === "fi") {
       return await fetchRawCmsPage(pageKey, "fi");
@@ -188,7 +124,6 @@ export async function getCmsPage(pageKey: PageKey, locale: Locale): Promise<CmsP
 }
 
 export async function getCmsPageBySlug(slug: string, locale: Locale): Promise<CmsPageData | null> {
-  await ensureEmDashContentSeeded();
   try {
     const { entry } = await getEmDashEntry("pages", slug, { locale });
     if (entry) {
@@ -222,8 +157,6 @@ const FALLBACK_NAV: Record<Locale, NavPageItem[]> = {
 };
 
 export async function getNavPages(locale: Locale): Promise<NavPageItem[]> {
-  await ensureEmDashContentSeeded();
-
   try {
     const [localizedRes, fiRes] = await Promise.all([
       getEmDashCollection("pages", {
@@ -290,10 +223,7 @@ function mapRawPerson(entry: { id: string; data: object }): PersonItem | null {
       g === "hairintayhdyshenkilo",
   );
 
-  const image = resolveMediaImageUrl(
-    data.image as { src?: string } | null | undefined,
-    asOptionalString(data.image_url),
-  );
+  const image = resolveMediaImageUrl(data.image as { src?: string } | null | undefined);
   if (!image) return null;
 
   return {
@@ -311,8 +241,6 @@ function mapRawPerson(entry: { id: string; data: object }): PersonItem | null {
 }
 
 export async function getPeopleByGroup(group: PeopleGroup, locale: Locale): Promise<PersonItem[]> {
-  await ensureEmDashContentSeeded();
-
   try {
     const [fiRes, enRes] = await Promise.all([
       getEmDashCollection("people", {
@@ -375,8 +303,6 @@ export async function getPeopleByGroup(group: PeopleGroup, locale: Locale): Prom
 }
 
 export async function getPartners(category = "kumppaniyhdistykset"): Promise<PartnerItem[]> {
-  await ensureEmDashContentSeeded();
-
   try {
     const { entries, error } = await getEmDashCollection("partners", {
       locale: "fi",
@@ -391,10 +317,7 @@ export async function getPartners(category = "kumppaniyhdistykset"): Promise<Par
           const entryCategory = asString(data.category) || "kumppaniyhdistykset";
           if (category && entryCategory !== category) return null;
 
-          const image = resolveMediaImageUrl(
-            data.image as { src?: string } | null | undefined,
-            asOptionalString(data.image_url),
-          );
+          const image = resolveMediaImageUrl(data.image as { src?: string } | null | undefined);
           if (!image) return null;
 
           return {
@@ -448,7 +371,6 @@ function mapEmDashPost(
     excerpt,
     featuredImageUrl: resolveMediaImageUrl(
       data.featured_image as { src?: string } | null | undefined,
-      asOptionalString(data.featured_image_url),
     ),
     featuredImageAlt: asOptionalString(data.featured_image_alt) || asString(data.title),
     portableText,
@@ -467,8 +389,6 @@ function hasUploadedFeaturedImage(entry: { data: object }): boolean {
 }
 
 export async function getBlogPosts(locale: Locale, limit?: number): Promise<BlogPostItem[]> {
-  await ensureEmDashContentSeeded();
-
   const items: BlogPostItem[] = [];
 
   try {
@@ -547,8 +467,6 @@ export async function getBlogPostBySlug(
   slug: string,
   locale: Locale,
 ): Promise<BlogPostItem | null> {
-  await ensureEmDashContentSeeded();
-
   try {
     const { entry } = await getEmDashEntry("posts", slug, { locale });
     if (entry) {

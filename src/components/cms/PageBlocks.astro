@@ -108,7 +108,7 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
 {blocks.map((block) => {
   switch (block._type) {
     case "hero": {
-      const heroImg = resolveMediaImageUrl(block.image, block.image_url);
+      const heroImg = resolveMediaImageUrl(block.image);
       const variant = block.variant === "home" ? "home" : "page";
       return (
         <Hero
@@ -173,8 +173,7 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
 
     case "split_section": {
       const mediaMode = block.media_mode ?? "image";
-      const imageUrl =
-        mediaMode === "image" ? resolveMediaImageUrl(block.image, block.image_url) : undefined;
+      const imageUrl = mediaMode === "image" ? resolveMediaImageUrl(block.image) : undefined;
       const people =
         mediaMode === "people" && block.people_group
           ? (peopleByGroup.get(block.people_group) ?? [])
@@ -186,7 +185,7 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
           ? (block.carousel_slides ?? [])
               .map((slide) => ({
                 ...slide,
-                resolvedImageUrl: resolveMediaImageUrl(slide.image, slide.image_url),
+                resolvedImageUrl: resolveMediaImageUrl(slide.image),
               }))
               .filter((slide): slide is typeof slide & { resolvedImageUrl: string } =>
                 Boolean(slide.resolvedImageUrl),
@@ -348,7 +347,7 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
       const slides = (block.slides ?? [])
         .map((slide) => ({
           ...slide,
-          resolvedImageUrl: resolveMediaImageUrl(slide.image, slide.image_url),
+          resolvedImageUrl: resolveMediaImageUrl(slide.image),
         }))
         .filter((slide): slide is typeof slide & { resolvedImageUrl: string } =>
           Boolean(slide.resolvedImageUrl),

@@ -17,7 +17,7 @@ pnpm-debug.log*
 .env
 .env.production
 
-# local EmDash sqlite, generated migration manifest, generated types & uploads (keep .emdash/seed.json committed)
+# local EmDash sqlite, generated migration manifest, generated types & uploads
 data.db
 data.db-shm
 data.db-wal

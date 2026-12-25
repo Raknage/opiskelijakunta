@@ -24,10 +24,7 @@ export interface EmDashMediaLike {
     | undefined;
 }
 
-export function resolveMediaImageUrl(
-  media?: EmDashMediaLike | null,
-  fallbackUrl?: string | null,
-): string | undefined {
+export function resolveMediaImageUrl(media?: EmDashMediaLike | null): string | undefined {
   const fromMedia = media?.src?.trim() || media?.url?.trim() || media?.previewUrl?.trim();
   if (fromMedia) return fromMedia;
 
@@ -36,6 +33,5 @@ export function resolveMediaImageUrl(
     return `/_emdash/api/media/file/${storageKey}`;
   }
 
-  const fromFallback = fallbackUrl?.trim();
-  return fromFallback && fromFallback.length > 0 ? fromFallback : undefined;
+  return undefined;
 }

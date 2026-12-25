@@ -4,7 +4,6 @@ import type { CmsBlock, CmsPageData } from "./types";
 
 interface SlideLike {
   image?: ImageValue | null;
-  image_url?: string | null;
   alt?: string | null;
   href?: string | null;
   external?: boolean | null;
@@ -22,23 +21,20 @@ function hasMedia(img?: ImageValue | null): boolean {
 
 /**
  * Resolve shared media between the Finnish master block and an English translation:
- * - An explicit EmDash Media upload on the English block wins (allows language-specific graphics).
- * - Otherwise, an EmDash Media upload on the Finnish block takes precedence over any fallback URL.
- * - Otherwise, fall back to the Finnish URL (or English URL if Finnish has none).
+ * - An explicit EmDash Media selection on the English block wins (allows language-specific graphics).
+ * - Otherwise, inherit the Finnish block's EmDash Media selection.
  */
 function pickSharedMedia(
   fiImage?: ImageValue | null,
-  fiUrl?: string | null,
   enImage?: ImageValue | null,
-  enUrl?: string | null,
-): { image: ImageValue | null; image_url: string | null } {
+): ImageValue | null {
   if (hasMedia(enImage)) {
-    return { image: enImage ?? null, image_url: enUrl ?? fiUrl ?? null };
+    return enImage ?? null;
   }
   if (hasMedia(fiImage)) {
-    return { image: fiImage ?? null, image_url: fiUrl ?? null };
+    return fiImage ?? null;
   }
-  return { image: null, image_url: fiUrl || enUrl || null };
+  return null;
 }
 
 function isInternalPath(href?: string | null): boolean {
@@ -55,12 +51,7 @@ function mergeSlides(
 
   return fiList.map((fiSlide, idx) => {
     const enSlide = enList[idx];
-    const media = pickSharedMedia(
-      fiSlide.image,
-      fiSlide.image_url,
-      enSlide?.image,
-      enSlide?.image_url,
-    );
+    const image = pickSharedMedia(fiSlide.image, enSlide?.image);
     // Keep English localized internal links (e.g. /en/student-union/#associations),
     // otherwise always sync href from Finnish.
     const href =
@@ -69,8 +60,7 @@ function mergeSlides(
         : (fiSlide.href ?? enSlide?.href ?? null);
 
     return {
-      image: media.image,
-      image_url: media.image_url,
+      image,
       alt: enSlide?.alt || fiSlide.alt || null,
       href,
       external: fiSlide.external ?? enSlide?.external ?? null,
@@ -84,13 +74,11 @@ function mergeBlock(fiBlock: CmsBlock, enBlock: CmsBlock): CmsBlock {
   switch (fiBlock._type) {
     case "hero": {
       const en = enBlock as typeof fiBlock;
-      const media = pickSharedMedia(fiBlock.image, fiBlock.image_url, en.image, en.image_url);
       return {
         ...en,
         variant: fiBlock.variant ?? en.variant ?? null,
         overlay: fiBlock.overlay ?? en.overlay ?? null,
-        image: media.image,
-        image_url: media.image_url,
+        image: pickSharedMedia(fiBlock.image, en.image),
       };
     }
 
@@ -131,7 +119,6 @@ function mergeBlock(fiBlock: CmsBlock, enBlock: CmsBlock): CmsBlock {
 
     case "split_section": {
       const en = enBlock as typeof fiBlock;
-      const media = pickSharedMedia(fiBlock.image, fiBlock.image_url, en.image, en.image_url);
       return {
         ...en,
         reverse: fiBlock.reverse ?? en.reverse ?? null,
@@ -141,8 +128,7 @@ function mergeBlock(fiBlock: CmsBlock, enBlock: CmsBlock): CmsBlock {
         media_mode: fiBlock.media_mode ?? en.media_mode ?? null,
         people_group: fiBlock.people_group ?? en.people_group ?? null,
         cta_external: fiBlock.cta_external ?? en.cta_external ?? null,
-        image: media.image,
-        image_url: media.image_url,
+        image: pickSharedMedia(fiBlock.image, en.image),
         carousel_slides: mergeSlides(fiBlock.carousel_slides, en.carousel_slides),
       };
     }
