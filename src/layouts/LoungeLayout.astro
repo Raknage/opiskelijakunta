@@ -1,0 +1,25 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  background?: string | undefined;
+}
+
+const { title, background = "#000000" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <title>{title}</title>
+  </head>
+  <body class="m-0 h-dvh w-dvw overflow-hidden p-0" style={`background-color: ${background};`}>
+    <slot />
+  </body>
+</html>
