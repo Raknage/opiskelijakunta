@@ -1,0 +1,46 @@
+---
+interface Props {
+  id?: string | undefined;
+  surface?: "none" | "default" | "elevated" | "brand";
+  padding?: "none" | "sm" | "md" | "lg";
+  width?: "default" | "narrow" | "wide" | "full";
+  class?: string;
+  containerClass?: string;
+}
+
+const {
+  id,
+  surface = "none",
+  padding = "md",
+  width = "default",
+  class: className = "",
+  containerClass = "",
+} = Astro.props;
+
+const surfaceClasses = {
+  none: "",
+  default: "bg-surface text-ink",
+  elevated: "bg-surface-elevated text-ink",
+  brand: "bg-brand text-brand-ink",
+};
+
+const paddingClasses = {
+  none: "",
+  sm: "py-6",
+  md: "py-10",
+  lg: "py-14",
+};
+
+const widthClasses = {
+  narrow: "mx-auto w-11/12 max-w-4xl",
+  default: "mx-auto w-11/12 max-w-7xl",
+  wide: "mx-5 lg:mx-20",
+  full: "w-full",
+};
+---
+
+<section id={id} class:list={[surfaceClasses[surface], paddingClasses[padding], className]}>
+  <div class:list={[widthClasses[width], containerClass]}>
+    <slot />
+  </div>
+</section>

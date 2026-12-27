@@ -1,0 +1,26 @@
+---
+import Panel from "@/components/ui/Panel.astro";
+
+interface StatItem {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  items: StatItem[];
+  class?: string;
+}
+
+const { items, class: className = "" } = Astro.props;
+---
+
+<Panel class:list={["mx-auto my-8 w-11/12 max-w-6xl tracking-wider", className]}>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
+    {items.map((item) => (
+      <div class="flex flex-col items-center justify-start px-6 py-6 text-center lg:py-8">
+        <p class="text-heading text-6xl font-black lg:text-7xl">{item.value}</p>
+        <h3 class="mt-2 font-bold uppercase">{item.label}</h3>
+      </div>
+    ))}
+  </div>
+</Panel>

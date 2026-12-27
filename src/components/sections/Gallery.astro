@@ -1,0 +1,45 @@
+---
+import ProfileCard from "@/components/ui/ProfileCard.astro";
+import type { PartnerItem, PersonItem } from "@/lib/emdash/types";
+
+interface Props {
+  people?: PersonItem[];
+  partners?: PartnerItem[];
+  contained?: boolean;
+  class?: string;
+}
+
+const { people = [], partners = [], contained = true, class: className = "" } = Astro.props;
+const peopleList = people;
+const partnerList = partners;
+---
+
+<div
+  class:list={[
+    contained
+      ? "mx-auto flex w-11/12 max-w-7xl flex-wrap justify-center gap-x-10 gap-y-6 py-10"
+      : "grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2",
+    className,
+  ]}>
+  {peopleList.map((person) => (
+    <ProfileCard
+      name={person.name}
+      image={person.image}
+      subtitle={person.title}
+      description={person.role}
+      email={person.email}
+      phone={person.phone}
+    />
+  ))}
+
+  {partnerList.map((partner) => (
+    <ProfileCard
+      name={partner.name}
+      image={partner.image}
+      href={partner.link}
+      imageClass="bg-white"
+    />
+  ))}
+
+  <slot />
+</div>

@@ -1,0 +1,112 @@
+---
+import "@/styles/global.css";
+import type { ImageMetadata } from "astro";
+import { Font } from "astro:assets";
+import type { PublicPageContext } from "emdash";
+import { EmDashHead } from "emdash/ui";
+
+import FallbackImage from "@/assets/blog-placeholder-1.jpg";
+import { DEFAULT_LOCALE, getAlternatePaths, getUi, type AlternateUrls, type Locale } from "@/i18n";
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+  locale?: Locale | undefined;
+  alternateUrls?: Partial<AlternateUrls> | undefined;
+  emdashPage?: PublicPageContext | undefined;
+  image?: ImageMetadata | undefined;
+}
+
+const {
+  title,
+  locale = DEFAULT_LOCALE,
+  alternateUrls,
+  emdashPage,
+  image = FallbackImage,
+} = Astro.props;
+
+const ui = getUi(locale);
+const description = Astro.props.description ?? ui.siteDescription;
+const siteBase = Astro.site ?? Astro.url;
+const canonicalURL = new URL(Astro.url.pathname, siteBase);
+const alternates = getAlternatePaths(Astro.url.pathname, alternateUrls);
+const fiAlternateURL = new URL(alternates.fi, siteBase);
+const enAlternateURL = new URL(alternates.en, siteBase);
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#00AEC7" />
+
+<script is:inline>
+  (() => {
+    try {
+      const stored = localStorage.getItem("tuo-theme");
+      const prefersMore = window.matchMedia("(prefers-contrast: more)").matches;
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme =
+        stored === "accessible" || stored === "dark" || stored === "default"
+          ? stored
+          : prefersMore
+            ? "accessible"
+            : prefersDark
+              ? "dark"
+              : "default";
+      document.documentElement.dataset.theme = theme;
+      const themeColors = {
+        default: "#00AEC7",
+        dark: "#005C69",
+        accessible: "#005260",
+      };
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", themeColors[theme]);
+    } catch {
+      // Ignore storage errors
+    }
+  })();
+</script>
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={ui.siteTitle}
+  href={new URL(ui.rssPath, siteBase)}
+/>
+<meta name="generator" content={Astro.generator} />
+
+<Font cssVariable="--font-bobby-jones" />
+<Font cssVariable="--font-lato" />
+<Font cssVariable="--font-open-sans" />
+<Font cssVariable="--font-montserrat" />
+<Font cssVariable="--font-mano-negra" />
+
+<!-- Canonical & Alternate Locale URLs -->
+<link rel="canonical" href={canonicalURL} />
+<link rel="alternate" hreflang="fi" href={fiAlternateURL} />
+<link rel="alternate" hreflang="en" href={enAlternateURL} />
+<link rel="alternate" hreflang="x-default" href={fiAlternateURL} />
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="description" content={description} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={ui.ogLocale} />
+<meta property="og:locale:alternate" content={ui.ogAlternateLocale} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(image.src, siteBase)} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+
+{emdashPage && <EmDashHead page={emdashPage} />}

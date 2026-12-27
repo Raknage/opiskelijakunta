@@ -1,47 +1,90 @@
 ---
 import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
 
-import BaseHead from "../components/BaseHead.astro";
-import FormattedDate from "../components/FormattedDate.astro";
-import TUOFooter from "../components/TUOFooter.astro";
-import Header from "../components/TUOHeader.astro";
+import Button from "@/components/ui/Button.astro";
+import FormattedDate from "@/components/ui/FormattedDate.astro";
+import { DEFAULT_LOCALE, getPagePath, getUi, type AlternateUrls, type Locale } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { isOptimizableRemoteImage } from "@/lib/emdash/images";
 
-type Props = CollectionEntry<"posts">["data"];
-const updatedDate = "";
+interface Props {
+  title: string;
+  date: Date;
+  featuredImageUrl?: string | undefined;
+  featuredImageAlt?: string | undefined;
+  locale?: Locale | undefined;
+  alternateUrls?: Partial<AlternateUrls> | undefined;
+  emdashContent?:
+    | {
+        collection: string;
+        id: string;
+        slug: string | null;
+      }
+    | undefined;
+}
 
-const { title, date, featuredImage } = Astro.props;
+const {
+  title,
+  date,
+  featuredImageUrl,
+  featuredImageAlt,
+  locale = DEFAULT_LOCALE,
+  alternateUrls,
+  emdashContent,
+} = Astro.props;
+
+const ui = getUi(locale);
+const blogIndexHref = getPagePath(locale, "blog");
 ---
 
-<html lang="fi">
-  <head>
-    <BaseHead title={title} description={title} />
-  </head>
+<Layout title={title} locale={locale} alternateUrls={alternateUrls} emdashContent={emdashContent}>
+  <main class="mx-auto w-11/12 max-w-4xl py-10">
+    <div class="mb-6">
+      <a
+        href={blogIndexHref}
+        class="text-link hover:text-link-hover inline-flex items-center gap-2 font-bold transition-colors">
+        {ui.blog.backToBlog}
+      </a>
+    </div>
 
-  <body class="selection:bg-tuo-dark-blue selection:text-tuo-yellow">
-    <Header />
-    <main class="">
-      <article class="grid place-content-center">
-        <div class="hero-image">
-          {featuredImage && (
-            <Image width={1020} height={510} src={featuredImage.node.guid} alt="" />
+    <article class="rounded-card shadow-tuo-md bg-surface-elevated p-6 md:p-10">
+      {featuredImageUrl && (
+        <div class="mb-8 overflow-hidden rounded-lg">
+          {isOptimizableRemoteImage(featuredImageUrl) ? (
+            <Image
+              class="h-auto w-full object-cover"
+              src={featuredImageUrl}
+              alt={featuredImageAlt || title}
+              sizes="(min-width: 896px) 816px, 92vw"
+              priority
+              inferSize
+            />
+          ) : (
+            <img
+              class="h-auto w-full object-cover"
+              src={featuredImageUrl}
+              alt={featuredImageAlt || title}
+              loading="eager"
+              decoding="async"
+            />
           )}
         </div>
-        <div class="prose max-w-255">
-          <div class="">
-            <FormattedDate date={date} />
-            {updatedDate && (
-              <div class="">
-                Last updated on <FormattedDate date={updatedDate} />
-              </div>
-            )}
-            <!-- <h1>{title}</h1>
-            <hr /> -->
-          </div>
-          <slot />
-        </div>
-      </article>
-    </main>
-    <TUOFooter />
-  </body>
-</html>
+      )}
+
+      <header class="border-border mb-8 border-b pb-6">
+        <p class="text-ink-muted text-sm font-bold uppercase">
+          <FormattedDate date={date} locale={locale} />
+        </p>
+        <h1 class="text-heading mt-2 text-3xl leading-tight font-black md:text-5xl">{title}</h1>
+      </header>
+
+      <div class="prose prose-neutral prose-headings:text-heading prose-a:text-link hover:prose-a:text-link-hover prose-img:rounded-card text-ink max-w-none">
+        <slot />
+      </div>
+    </article>
+
+    <div class="mt-8 flex justify-center">
+      <Button href={blogIndexHref}>{ui.blog.allPosts}</Button>
+    </div>
+  </main>
+</Layout>

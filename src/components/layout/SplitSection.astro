@@ -1,0 +1,88 @@
+---
+import type { ImageMetadata } from "astro";
+
+import Section from "@/components/layout/Section.astro";
+import MediaImage from "@/components/ui/MediaImage.astro";
+
+interface Props {
+  id?: string | undefined;
+  title?: string | undefined;
+  img?: ImageMetadata | string | undefined;
+  alt?: string | undefined;
+  priority?: boolean | undefined;
+  reverse?: boolean | undefined;
+  reverseMobile?: boolean | undefined;
+  mediaWidth?: "half" | "third" | "two-thirds" | undefined;
+  surface?: "none" | "default" | "elevated" | "brand" | undefined;
+  align?: "center" | "start" | undefined;
+  class?: string | undefined;
+}
+
+const {
+  id,
+  title,
+  img,
+  alt = "",
+  priority = false,
+  reverse = false,
+  reverseMobile = false,
+  mediaWidth = "half",
+  surface = "elevated",
+  align = "center",
+  class: className = "",
+} = Astro.props;
+
+const mediaSlotHtml = Astro.slots.has("media") ? (await Astro.slots.render("media")).trim() : "";
+const hasSlotMedia = mediaSlotHtml.length > 0;
+const hasMedia = Boolean(img) || hasSlotMedia;
+
+const gridColsMap = {
+  half: "lg:grid-cols-2",
+  third: reverse
+    ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+    : "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]",
+  "two-thirds": reverse
+    ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+    : "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]",
+};
+const mediaSizesMap = {
+  half: "(min-width: 1280px) 616px, (min-width: 1024px) 45vw, 92vw",
+  third: "(min-width: 1280px) 400px, (min-width: 1024px) 30vw, 92vw",
+  "two-thirds": "(min-width: 1280px) 832px, (min-width: 1024px) 60vw, 92vw",
+} as const;
+---
+
+<Section id={id} surface={surface} class={className}>
+  {hasMedia ? (
+    <div
+      class:list={[
+        "grid grid-cols-1 gap-8 lg:gap-12",
+        align === "center" ? "items-center" : "items-start",
+        gridColsMap[mediaWidth],
+      ]}>
+      <div class="min-w-0 space-y-4">
+        {title && <h2>{title}</h2>}
+        <slot />
+      </div>
+      <div
+        class:list={[
+          "min-w-0",
+          reverseMobile && "order-first",
+          reverse ? "lg:order-last" : "lg:order-first",
+        ]}>
+        {hasSlotMedia ? (
+          <Fragment set:html={mediaSlotHtml} />
+        ) : (
+          img && (
+            <MediaImage src={img} alt={alt} sizes={mediaSizesMap[mediaWidth]} priority={priority} />
+          )
+        )}
+      </div>
+    </div>
+  ) : (
+    <div class="mx-auto max-w-4xl space-y-4">
+      {title && <h2>{title}</h2>}
+      <slot />
+    </div>
+  )}
+</Section>

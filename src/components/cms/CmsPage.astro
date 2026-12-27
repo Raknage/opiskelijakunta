@@ -1,0 +1,58 @@
+---
+import PageBlocks from "@/components/cms/PageBlocks.astro";
+import Section from "@/components/layout/Section.astro";
+import Button from "@/components/ui/Button.astro";
+import { getPagePath, getUi, type Locale, type PageKey } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getCmsPage, PRIMARY_MENU_CACHE_TAG } from "@/lib/emdash/content";
+
+interface Props {
+  pageKey: PageKey;
+  locale: Locale;
+}
+
+const { pageKey, locale } = Astro.props;
+const ui = getUi(locale);
+const page = await getCmsPage(pageKey, locale);
+const pagePath = getPagePath(locale, pageKey);
+
+if (page) {
+  const tags = new Set<string>(["pages", page.id, PRIMARY_MENU_CACHE_TAG]);
+  for (const block of page.layout) {
+    if (block._type === "people_gallery") tags.add("people");
+    if (block._type === "split_section" && block.media_mode === "people") tags.add("people");
+    if (block._type === "partners_gallery") tags.add("partners");
+    if (block._type === "recent_blogs") tags.add("posts");
+  }
+  Astro.cache.set({
+    maxAge: 3600,
+    swr: 86400,
+    tags: [...tags],
+  });
+} else {
+  Astro.response.status = 404;
+  Astro.cache.set(false);
+}
+---
+
+{page ? (
+  <Layout
+    title={page.title}
+    description={page.description}
+    locale={locale}
+    emdashContent={{ collection: "pages", id: page.id, slug: page.slug }}>
+    <main class={page.pageKey === "home" ? "bg-surface" : ""}>
+      <PageBlocks blocks={page.layout} pagePath={pagePath} locale={locale} />
+    </main>
+  </Layout>
+) : (
+  <Layout title={ui.notFound.title} locale={locale}>
+    <main>
+      <Section width="narrow" padding="lg" containerClass="text-center space-y-6">
+        <h1>{ui.notFound.title}</h1>
+        <p>{ui.notFound.description}</p>
+        <Button href={getPagePath(locale, "home")}>{ui.notFound.backHome}</Button>
+      </Section>
+    </main>
+  </Layout>
+)}

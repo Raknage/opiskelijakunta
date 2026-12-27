@@ -1,0 +1,109 @@
+---
+import { Facebook, Instagram, Youtube } from "simple-icons-astro";
+
+import logo from "@/assets/logo/tuo-logo.png";
+import { DEFAULT_LOCALE, getPagePath, getUi, type Locale } from "@/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const ui = getUi(locale);
+const homeHref = getPagePath(locale, "home");
+const privacyHref = getPagePath(locale, "privacy-policy");
+const size = 48;
+---
+
+<footer class="bg-brand w-full">
+  <div class="text-brand-ink mx-auto grid w-11/12 max-w-7xl items-center gap-6 py-8 lg:grid-cols-3">
+    <div class="flex flex-col items-center justify-center text-center">
+      <h4 class="text-brand-accent pb-2">{ui.footer.contactHeading}</h4>
+      <p>{ui.footer.emailLabel}: tuo@opiskelijakunta.net</p>
+      <p>{ui.footer.addressLabel}: Joukahaisenkatu 7, 20520 Turku</p>
+      <ul class="flex flex-wrap items-center justify-center gap-6 pt-4">
+        <li>
+          <a
+            href="https://www.facebook.com/opiskelijakunta"
+            title={ui.footer.followFacebook}
+            aria-label={ui.footer.followFacebook}
+            target="_blank"
+            rel="noopener noreferrer">
+            <Facebook size={size} class="text-[#0866FF]" />
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/opiskelijakunta_tuo/"
+            title={ui.footer.followInstagram}
+            aria-label={ui.footer.followInstagram}
+            target="_blank"
+            rel="noopener noreferrer">
+            <Instagram size={size} class="text-[#FF0069]" />
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.youtube.com/channel/UCfN4E_jr2WYM1IulBUJBkDw/featured"
+            title={ui.footer.followYoutube}
+            aria-label={ui.footer.followYoutube}
+            target="_blank"
+            rel="noopener noreferrer">
+            <Youtube size={size} class="text-[#FF0000]" />
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://kide.app/community/b7ba5770-37be-47e6-bafa-d0dd10fc520e"
+            title={ui.footer.followKide}
+            aria-label={ui.footer.followKide}
+            target="_blank"
+            rel="noopener noreferrer">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={size}
+              height={size}
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true">
+              <path
+                d="M17.4489 8.91603V6.6054H15.0617L9.32105 12.382L9.33241 2.2758L7.70422 0.000488281L6 2.2758V14.094L8.09445 16.3493C8.09445 16.3493 10.4445 15.9351 10.4943 15.9133C10.5442 15.8915 17.4489 8.91603 17.4489 8.91603Z"
+                fill="#5E35B1"></path>
+              <path
+                d="M17.4482 21.6893L12.5457 16.207L11.4616 17.2425L9.3916 17.7438L15.0448 24H17.4482V21.6893Z"
+                fill="#5E35B1"></path>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <a href={homeHref} class="flex items-center justify-center">
+      <img
+        src={logo.src}
+        width={logo.width}
+        height={logo.height}
+        class="w-full max-w-100"
+        loading="lazy"
+        decoding="async"
+        alt={ui.logoAlt}
+      />
+    </a>
+
+    <div class="space-y-2">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1654.7017825542307!2d22.296170053041916!3d60.44879560864229!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x468c76e7f172df75%3A0xc6da0c1f4bf1fee1!2sJoukahaisenkatu%207%2C%2020520%20Turku!5e0!3m2!1sen!2sfi!4v1785874165567!5m2!1sen!2sfi"
+        title={ui.footer.mapTitle}
+        class="h-50 w-full rounded-md border-0"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="text-sm">
+        {ui.footer.copyright} |{" "}
+        <a href={privacyHref} class="hover:text-brand-accent underline underline-offset-2">
+          {ui.footer.privacyPolicy}
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

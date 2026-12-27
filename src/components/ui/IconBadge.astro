@@ -1,0 +1,24 @@
+---
+interface Props {
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { size = "lg", class: className = "" } = Astro.props;
+
+const sizeClasses = {
+  sm: "h-9 w-9",
+  md: "h-14 w-14",
+  lg: "h-22.5 w-22.5",
+};
+---
+
+<div
+  aria-hidden="true"
+  class:list={[
+    "bg-brand text-brand-accent flex shrink-0 items-center justify-center rounded-full",
+    sizeClasses[size],
+    className,
+  ]}>
+  <slot />
+</div>

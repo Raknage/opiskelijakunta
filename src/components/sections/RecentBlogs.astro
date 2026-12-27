@@ -1,0 +1,41 @@
+---
+import Section from "@/components/layout/Section.astro";
+import BlogCard from "@/components/ui/BlogCard.astro";
+import Button from "@/components/ui/Button.astro";
+import { DEFAULT_LOCALE, getPagePath, getUi, type Locale } from "@/i18n";
+import { getBlogPosts } from "@/lib/emdash/content";
+
+interface Props {
+  locale?: Locale | undefined;
+  limit?: number | undefined;
+  showCta?: boolean | undefined;
+  ctaHref?: string | undefined;
+  ctaText?: string | undefined;
+  class?: string | undefined;
+}
+
+const { locale = DEFAULT_LOCALE, limit = 3, showCta = true, class: className = "" } = Astro.props;
+
+const ui = getUi(locale);
+const ctaHref = Astro.props.ctaHref ?? getPagePath(locale, "blog");
+const ctaText = Astro.props.ctaText ?? ui.blog.seeAll;
+const posts = await getBlogPosts(locale, limit);
+---
+
+<Section surface="default" padding="md" class={className}>
+  {posts.length > 0 ? (
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => (
+        <BlogCard variant="overlay" post={post} locale={locale} />
+      ))}
+    </div>
+  ) : (
+    <p class="text-ink-muted text-center">{ui.blog.empty}</p>
+  )}
+
+  {showCta && (
+    <div class="mt-8 flex justify-center">
+      <Button href={ctaHref}>{ctaText}</Button>
+    </div>
+  )}
+</Section>

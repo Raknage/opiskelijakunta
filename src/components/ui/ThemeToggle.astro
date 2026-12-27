@@ -1,0 +1,146 @@
+---
+import { Contrast, Moon, Sun } from "@lucide/astro";
+
+import { DEFAULT_LOCALE, getUi, type Locale } from "@/i18n";
+
+interface Props {
+  variant?: "desktop" | "mobile";
+  locale?: Locale;
+  class?: string;
+}
+
+const { variant = "desktop", locale = DEFAULT_LOCALE, class: className = "" } = Astro.props;
+const ui = getUi(locale);
+const themeMetaJson = JSON.stringify(ui.theme);
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-active-theme="default"
+  data-theme-meta={themeMetaJson}
+  aria-label={ui.theme.default.ariaLabel}
+  title={ui.theme.default.title}
+  class:list={[
+    "rounded-control border-brand-accent/70 text-brand-ink hover:bg-brand-hover hover:text-brand-accent data-[active-theme=accessible]:bg-accent data-[active-theme=accessible]:text-accent-ink data-[active-theme=accessible]:border-accent data-[active-theme=dark]:bg-brand-hover data-[active-theme=dark]:text-brand-accent data-[active-theme=dark]:border-brand-accent inline-flex cursor-pointer items-center gap-2 border text-sm font-bold tracking-wide uppercase transition-colors",
+    variant === "desktop" ? "px-3 py-1.5" : "w-full justify-center px-4 py-3",
+    className,
+  ]}>
+  <Sun size={18} aria-hidden="true" data-theme-icon="default" />
+  <Moon size={18} aria-hidden="true" data-theme-icon="dark" class="hidden" />
+  <Contrast size={18} aria-hidden="true" data-theme-icon="accessible" class="hidden" />
+  <span data-theme-toggle-label>{ui.theme.default.label}</span>
+</button>
+
+<script>
+  const STORAGE_KEY = "tuo-theme";
+  const THEMES = ["default", "dark", "accessible"] as const;
+  type ThemeName = (typeof THEMES)[number];
+
+  interface ThemeMetaEntry {
+    color: string;
+    label: string;
+    ariaLabel: string;
+    title: string;
+  }
+
+  type ThemeMetaMap = Record<ThemeName, ThemeMetaEntry>;
+
+  const FALLBACK_THEME_META: ThemeMetaMap = {
+    default: {
+      color: "#00AEC7",
+      label: "Vaalea",
+      ariaLabel: "Teema: Vaalea – vaihda tummaan teemaan",
+      title: "Teema: Vaalea – vaihda tummaan teemaan",
+    },
+    dark: {
+      color: "#005C69",
+      label: "Tumma",
+      ariaLabel: "Teema: Tumma – vaihda korkeakontrastiseen teemaan",
+      title: "Teema: Tumma – vaihda korkeakontrastiseen teemaan",
+    },
+    accessible: {
+      color: "#005260",
+      label: "Kontrasti",
+      ariaLabel: "Teema: Korkea kontrasti – vaihda vaaleaan teemaan",
+      title: "Teema: Korkea kontrasti – vaihda vaaleaan teemaan",
+    },
+  };
+
+  function isThemeName(value: string | undefined): value is ThemeName {
+    return value === "default" || value === "dark" || value === "accessible";
+  }
+
+  function getActiveTheme(): ThemeName {
+    const current = document.documentElement.dataset.theme;
+    return isThemeName(current) ? current : "default";
+  }
+
+  function getNextTheme(current: ThemeName): ThemeName {
+    const idx = THEMES.indexOf(current);
+    return THEMES[(idx + 1) % THEMES.length] ?? "default";
+  }
+
+  function readButtonThemeMeta(btn: HTMLButtonElement): ThemeMetaMap {
+    const raw = btn.dataset.themeMeta;
+    if (!raw) return FALLBACK_THEME_META;
+    try {
+      const parsed = JSON.parse(raw) as Partial<ThemeMetaMap>;
+      if (parsed.default && parsed.dark && parsed.accessible) {
+        return parsed as ThemeMetaMap;
+      }
+    } catch {
+      // Fallback to defaults
+    }
+    return FALLBACK_THEME_META;
+  }
+
+  function applyTheme(theme: ThemeName, persist = false) {
+    document.documentElement.dataset.theme = theme;
+
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch {
+        // Ignore storage errors in private browsing modes
+      }
+    }
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", FALLBACK_THEME_META[theme].color);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
+      const themeMeta = readButtonThemeMeta(btn);
+      const config = themeMeta[theme];
+      btn.dataset.activeTheme = theme;
+      btn.setAttribute("aria-label", config.ariaLabel);
+      btn.setAttribute("title", config.title);
+
+      const labelEl = btn.querySelector("[data-theme-toggle-label]");
+      if (labelEl) {
+        labelEl.textContent = config.label;
+      }
+
+      btn.querySelectorAll<SVGElement>("[data-theme-icon]").forEach((icon) => {
+        icon.classList.toggle("hidden", icon.dataset.themeIcon !== theme);
+      });
+    });
+  }
+
+  function initThemeToggles() {
+    applyTheme(getActiveTheme(), false);
+
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((btn) => {
+      if (btn.dataset.themeBound === "true") return;
+      btn.dataset.themeBound = "true";
+      btn.addEventListener("click", () => {
+        applyTheme(getNextTheme(getActiveTheme()), true);
+      });
+    });
+  }
+
+  initThemeToggles();
+  document.addEventListener("astro:after-swap", initThemeToggles);
+</script>

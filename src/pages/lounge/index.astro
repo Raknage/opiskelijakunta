@@ -1,0 +1,34 @@
+---
+import LoungePlayer from "@/components/lounge/LoungePlayer";
+import LoungeLayout from "@/layouts/LoungeLayout.astro";
+import {
+  getLoungePlaylist,
+  LOUNGE_DISPLAYS_COLLECTION,
+  LOUNGE_SLIDES_COLLECTION,
+} from "@/lib/lounge/content";
+
+const { playlist } = await getLoungePlaylist();
+
+if (playlist) {
+  Astro.cache.set({
+    maxAge: 30,
+    swr: 120,
+    tags: [LOUNGE_DISPLAYS_COLLECTION, LOUNGE_SLIDES_COLLECTION],
+  });
+} else {
+  Astro.response.status = 404;
+  Astro.cache.set(false);
+}
+---
+
+<LoungeLayout
+  title={playlist ? `${playlist.display.name} — TUO Lounge` : "TUO Lounge"}
+  background={playlist?.display.background}>
+  {playlist ? (
+    <LoungePlayer client:only="react" initialPlaylist={playlist} pollUrl="/api/lounge.json" />
+  ) : (
+    <main class="flex h-dvh w-dvw items-center justify-center bg-neutral-950 p-8 text-center text-white">
+      <p class="text-lg text-white/70">No lounge display configured.</p>
+    </main>
+  )}
+</LoungeLayout>

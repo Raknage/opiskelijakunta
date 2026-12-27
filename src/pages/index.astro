@@ -1,17 +1,5 @@
 ---
-import Blurb from "@/components/Blurb.astro";
-import Hero from "@/components/Hero.astro";
-import RecentBlogs from "@/components/RecentBlogs.astro";
-import Slider from "@/components/Slider.astro";
-
-import Layout from "../layouts/Layout.astro";
+import CmsPage from "@/components/cms/CmsPage.astro";
 ---
 
-<Layout>
-  <main class="bg-tuo-bg">
-    <Hero title="Luomassa parempaa opiskelijaelämää" />
-    <Blurb />
-    <RecentBlogs />
-    <Slider size={250} />
-  </main>
-</Layout>
+<CmsPage pageKey="home" locale="fi" />

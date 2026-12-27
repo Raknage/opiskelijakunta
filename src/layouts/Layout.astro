@@ -1,22 +1,74 @@
 ---
-import BaseHead from "@/components/BaseHead.astro";
-import DesignReference from "@/components/DesignReference.astro";
-import TUOFooter from "@/components/TUOFooter.astro";
-import TUOHeader from "@/components/TUOHeader.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/consts";
+import type { PublicPageContext } from "emdash";
+import { EmDashBodyEnd, EmDashBodyStart } from "emdash/ui";
+
+import BaseHead from "@/components/layout/BaseHead.astro";
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import DesignReference from "@/components/sections/DesignReference.astro";
+import BackToTop from "@/components/ui/BackToTop.astro";
+import { getLocaleFromUrl, getUi, type AlternateUrls, type Locale } from "@/i18n";
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+  locale?: Locale | undefined;
+  alternateUrls?: Partial<AlternateUrls> | undefined;
+  emdashContent?:
+    | {
+        collection: string;
+        id: string;
+        slug: string | null;
+      }
+    | undefined;
+}
 
 const isDev = import.meta.env.DEV;
+const locale = Astro.props.locale ?? getLocaleFromUrl(Astro.url);
+const ui = getUi(locale);
+const title = Astro.props.title ?? ui.siteTitle;
+const description = Astro.props.description ?? ui.siteDescription;
+const fullTitle = title.includes("TUO") ? title : `${title} | TUO`;
+const siteBase = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).href;
+
+const emdashPage: PublicPageContext = {
+  url: canonicalUrl,
+  path: Astro.url.pathname,
+  locale,
+  kind: Astro.props.emdashContent ? "content" : "custom",
+  pageType: Astro.props.emdashContent ? Astro.props.emdashContent.collection : "page",
+  title: fullTitle,
+  pageTitle: title,
+  description,
+  canonical: canonicalUrl,
+  image: null,
+  siteName: ui.siteTitle,
+  siteUrl: siteBase.origin,
+  ...(Astro.props.emdashContent ? { content: Astro.props.emdashContent } : {}),
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <BaseHead
+      title={fullTitle}
+      description={description}
+      locale={locale}
+      alternateUrls={Astro.props.alternateUrls}
+      emdashPage={emdashPage}
+    />
   </head>
-  <body class="flex h-screen flex-col content-center justify-between">
-    <TUOHeader />
-    <slot />
-    <TUOFooter />
+  <body id="top" class="flex min-h-dvh flex-col">
+    <EmDashBodyStart page={emdashPage} />
+    <Header locale={locale} alternateUrls={Astro.props.alternateUrls} />
+    <div class="flex-1">
+      <slot />
+    </div>
+    <Footer locale={locale} />
+    <BackToTop locale={locale} />
     {isDev && <DesignReference />}
+    <EmDashBodyEnd page={emdashPage} />
   </body>
 </html>
