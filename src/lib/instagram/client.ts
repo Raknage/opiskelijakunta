@@ -1,8 +1,6 @@
 import { beholdFeedResponseSchema, type BeholdSize, type InstagramPost } from "./schemas";
 
-export async function getInstagramPosts(
-  feedUrl: string | undefined = import.meta.env.BEHOLD_FEED_URL,
-): Promise<InstagramPost[]> {
+export async function getInstagramPosts(feedUrl: string | undefined): Promise<InstagramPost[]> {
   if (!feedUrl) {
     return [];
   }

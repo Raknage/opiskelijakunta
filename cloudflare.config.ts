@@ -13,8 +13,6 @@ export default defineConfig({
       DB: { type: "d1", name: "opiskelijakunta-db", jurisdiction: "eu" },
       MEDIA: { type: "r2", name: "opiskelijakunta-media", jurisdiction: "eu" },
       EMDASH_ENCRYPTION_KEY: { type: "secret" },
-      BEHOLD_FEED_URL: { type: "secret" },
-      INSTAGRAM_CACHE_TTL: { type: "text", value: "21600" },
     },
   },
 });

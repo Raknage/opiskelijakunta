@@ -11,7 +11,6 @@ import {
   Users,
 } from "@lucide/astro";
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import { PortableText } from "emdash/ui";
 
 import PageNav from "@/components/layout/PageNav.astro";
@@ -47,7 +46,6 @@ const ui = getUi(locale);
 // Collect referenced people groups and partner categories upfront so they load in parallel
 const neededPeopleGroups = new Set<PeopleGroup>();
 const neededPartnerCategories = new Set<string>();
-let needsInstagramFallback = false;
 let needsMenuSubmenu = false;
 
 for (const block of blocks) {
@@ -63,9 +61,6 @@ for (const block of blocks) {
   if (block._type === "partners_gallery") {
     neededPartnerCategories.add(block.category || "kumppaniyhdistykset");
   }
-  if (block._type === "instagram_feed") {
-    needsInstagramFallback = true;
-  }
 }
 
 const peopleByGroup = new Map<PeopleGroup, PersonItem[]>();
@@ -80,10 +75,6 @@ const [menuSubmenu] = await Promise.all([
     partnersByCategory.set(category, await getPartners(category));
   }),
 ]);
-
-const fallbackInstagramPosts = needsInstagramFallback
-  ? (await getCollection("instagram")).map((entry) => entry.data)
-  : [];
 
 const ICON_COMPONENTS = {
   heart: Heart,
@@ -435,11 +426,15 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
     }
 
     case "instagram_feed": {
+      const feedUrl = block.feed_url?.trim() || undefined;
+
       return (
         <InstagramFeed
           server:defer
           locale={locale}
           id={block.section_id || undefined}
+          feedUrl={feedUrl}
+          cacheTtl={block.cache_ttl ?? undefined}
           limit={block.limit ?? 6}
           title={block.title || undefined}
           handle={block.handle || undefined}
@@ -447,7 +442,7 @@ function parseColumns(value: string | null | undefined): 1 | 2 | 3 {
           <InstagramFeedView
             slot="fallback"
             locale={locale}
-            posts={fallbackInstagramPosts}
+            posts={[]}
             id={block.section_id || undefined}
             limit={block.limit ?? 6}
             title={block.title || undefined}

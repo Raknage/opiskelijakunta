@@ -201,6 +201,8 @@ function mergeBlock(fiBlock: CmsBlock, enBlock: CmsBlock): CmsBlock {
       const en = enBlock as typeof fiBlock;
       return {
         ...en,
+        feed_url: fiBlock.feed_url?.trim() || en.feed_url?.trim() || null,
+        cache_ttl: fiBlock.cache_ttl ?? en.cache_ttl ?? null,
         limit: fiBlock.limit ?? en.limit ?? null,
         handle: fiBlock.handle ?? en.handle ?? null,
         show_cta: fiBlock.show_cta ?? en.show_cta ?? null,

@@ -189,6 +189,8 @@ export interface InstagramFeedBlock {
   _version: number;
   _key: string;
   section_id?: string | null;
+  feed_url?: string | null;
+  cache_ttl?: number | null;
   limit?: number | null;
   title?: string | null;
   handle?: string | null;
