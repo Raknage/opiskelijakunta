@@ -11,7 +11,8 @@
     "lint": "vp lint",
     "check": "astro check && vp check",
     "prepare": "vp config",
-    "generate-types": "cf workers types"
+    "generate-types": "cf workers types",
+    "export-seed": "emdash export-seed --with-content=all > .emdash/seed.json"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
